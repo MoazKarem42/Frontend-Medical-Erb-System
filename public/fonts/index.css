@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "CircularStd";
+  font-weight: 400;
+  font-style: normal;
+  src:
+    local("CircularStd"),
+    url("CircularStd-Book.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "CircularStd";
+  font-weight: 500;
+  font-style: normal;
+  src:
+    local("CircularStd"),
+    url("CircularStd-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "CircularStd";
+  font-weight: 700;
+  font-style: normal;
+  src:
+    local("CircularStd"),
+    url("CircularStd-Bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Vermin Vibes V";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("Vermin Vibes V"),
+    url("Vermin Vibes V.otf") format("opentype");
+}

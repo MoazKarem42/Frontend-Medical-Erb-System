@@ -1,0 +1,211 @@
+/* scrollbar */
+@import "simplebar-react/dist/simplebar.min.css";
+
+/* lazy image */
+@import "react-lazy-load-image-component/src/effects/blur.css";
+
+/* map */
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+/* editor */
+/* @import 'react-quill/dist/quill.snow.css'; */
+
+/* carousel */
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+/* lightbox */
+@import "yet-another-react-lightbox/styles.css";
+@import "yet-another-react-lightbox/plugins/captions.css";
+@import "yet-another-react-lightbox/plugins/thumbnails.css";
+
+:root {
+  --primary-color: #8000ff;
+  --text-primary: #112b3c;
+  --text-secondary: #6b7280;
+}
+body {
+  overflow: visible !important;
+  padding-right: 0!important;
+  padding-left: 0!important;
+}
+
+
+[dir=rtl] .arrow-icon{
+  transform: rotate(180deg);
+}
+
+.react-datepicker__tab-loop {
+  position: relative;
+  z-index: 99;
+}
+
+.react-datepicker__header.react-datepicker__header--time {
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* Remove Chrome autofill background and text color */
+
+/* SimpleBar scrollbar styles - Hidden by default, only show during active scrolling */
+.simplebar-scrollbar {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease-in-out !important;
+}
+
+.simplebar-scrollbar.simplebar-visible {
+  opacity: 1 !important;
+}
+
+/* Fallback for native scrollbars (if SimpleBar is not used) */
+/* Horizontal scrollbars: Always visible */
+/* Vertical scrollbars: Hidden by default, show only when scrolling */
+*:not(html):not(body) {
+  /* For Firefox: thin scrollbars */
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+  /* For IE and Edge: always show scrollbars */
+  -ms-overflow-style: scroll !important;
+}
+
+/* All scrollbars: vertical hidden by default, horizontal always visible */
+*:not(html):not(body)::-webkit-scrollbar {
+  display: block !important;
+  width: 0 !important; /* Vertical scrollbar: hidden by default */
+  height: 0 !important; /* Horizontal scrollbar: hidden by default, will be shown for has-horizontal-scroll */
+  background: transparent !important;
+}
+
+/* Horizontal scrollbars: always visible */
+.has-horizontal-scroll::-webkit-scrollbar {
+  height: 8px !important; /* Horizontal scrollbar: always visible */
+}
+
+*:not(html):not(body)::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*:not(html):not(body)::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-radius: 4px !important;
+  transition: background 0.2s ease-in-out, width 0.2s ease-in-out !important;
+}
+
+*:not(html):not(body)::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Show vertical scrollbar only when scrolling */
+.is-scrolling::-webkit-scrollbar {
+  width: 8px !important; /* Show vertical scrollbar when scrolling */
+  height: 8px !important; /* Keep horizontal scrollbar visible */
+}
+
+.is-scrolling {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+}
+
+/* OLD overflowX scrollbar code - commented for potential revert */
+/* 
+*:not(html):not(body) {
+  scrollbar-width: none !important;
+  scrollbar-color: transparent transparent !important;
+  -ms-overflow-style: none !important;
+}
+*:not(html):not(body)::-webkit-scrollbar {
+  display: block !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+.has-horizontal-scroll {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+}
+.has-horizontal-scroll::-webkit-scrollbar {
+  display: block !important;
+  height: 8px !important;
+  width: 0 !important;
+  background: transparent !important;
+}
+.has-horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-radius: 4px !important;
+  transition: background 0.2s ease-in-out !important;
+}
+.has-horizontal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+*/
+
+/* OLD overflowX scrollbar code - commented for potential revert */
+/* 
+*:not(html):not(body) {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*:not(html):not(body)::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+*/
+
+/* OLD is-scrolling code - commented for potential revert */
+/* Previously showed scrollbars only when scrolling */
+/* 
+.is-scrolling {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+  -ms-overflow-style: auto !important;
+}
+.is-scrolling::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+  height: 0 !important;
+}
+.has-horizontal-scroll.is-scrolling::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+.is-scrolling::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-radius: 4px !important;
+  transition: background 0.2s ease-in-out !important;
+}
+.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+*/
+
+/* Dark mode support for native scrollbars */
+@media (prefers-color-scheme: dark) {
+  *:not(html):not(body) {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent !important;
+  }
+  
+  *:not(html):not(body)::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  *:not(html):not(body)::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .is-scrolling {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent !important;
+  }
+}
+
+
+::spelling-error {
+  text-decoration: 2px underline solid crimson;
+  }

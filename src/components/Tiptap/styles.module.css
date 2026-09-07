@@ -1,0 +1,14 @@
+.MuiDrawer-root,
+.MuiDialog-root,
+.MuiBackdrop-root,
+.MuiPopover-root {
+  z-index: 9998 !important;
+  overflow: hidden;
+}
+
+.MuiTooltip-tooltip,
+.MuiPaper-root,
+.MuiList-root {
+  z-index: 9999 !important;
+  overflow: hidden;
+}
