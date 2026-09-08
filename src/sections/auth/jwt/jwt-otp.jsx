@@ -10,7 +10,6 @@ import { useTheme } from '@mui/material/styles';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import Iconify from 'src/components/iconify';
 import { useRouter } from 'src/routes/hooks';
-import { setServerErrors } from 'src/helpers';
 import Cookies from 'js-cookie';
 
 import {
@@ -25,7 +24,6 @@ import {
 import AuthApiEndpoints from '@/services/auth/api';
 import { useSnackbar } from 'notistack';
 import { paths } from '@/routes/paths';
-import { useAuthContext } from '@/auth/hooks';
 import { useTranslate } from '@/locales';
 
 export default function JwtOtpView() {
@@ -44,38 +42,43 @@ export default function JwtOtpView() {
 
   const methods = useForm({
     resolver: yupResolver(Schema),
+    defaultValues: {
+      email: '',
+      otp: '',
+    },
   });
 
-  const { handleSubmit, setError } = methods;
+  const { handleSubmit } = methods;
   const { enqueueSnackbar } = useSnackbar();
-  const { login } = useAuthContext();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
   const onSubmit = handleSubmit(async (formValues) => {
     setLoading(true);
-    AuthApiEndpoints.addOtp(formValues)
-      .then((res) => {
-        enqueueSnackbar(t(`${p}.toast.otp_added_successfully`));
-        Cookies.set('access_token', res.access);
-        Cookies.set('refresh_token', res.refresh);
-        localStorage.setItem('token', res.access);
+    setErrorMsg('');
 
-        router.push(paths.auth.jwt.changePassword);
-      })
-      .catch((error) => {
-        if (error?.response?.data?.error) {
-          enqueueSnackbar(error?.response?.data?.error, { variant: 'error' });
-          return;
-        } else {
-          const responseErrors = error.response.data;
-          setServerErrors(responseErrors, setError);
-          enqueueSnackbar(t('common.toast_err'), { variant: 'error' });
-          return;
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+    try {
+      const response = await AuthApiEndpoints.verifyOtp({
+        email: formValues.email,
+        otp: formValues.otp,
       });
+
+      enqueueSnackbar(t(`${p}.toast.otp_added_successfully`), { variant: 'success' });
+
+      const token = response?.data?.token;
+      if (token) {
+        Cookies.set('access_token', token);
+        localStorage.setItem('token', token);
+      }
+
+      router.push(paths.auth.jwt.changePassword);
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error.message || t('common.toast_err');
+      setErrorMsg(errorMessage);
+      enqueueSnackbar(errorMessage, { variant: 'error' });
+    } finally {
+      setLoading(false);
+    }
   });
 
   return (
@@ -111,7 +114,14 @@ export default function JwtOtpView() {
           type="number"
         />
 
-        <Button type="submit" fullWidth variant="contained" size="small" sx={buttonStyles(theme)}>
+        <Button
+          type="submit"
+          fullWidth
+          variant="contained"
+          size="small"
+          disabled={loading}
+          sx={buttonStyles(theme)}
+        >
           {t(`${p}.submit`)}
         </Button>
       </Stack>

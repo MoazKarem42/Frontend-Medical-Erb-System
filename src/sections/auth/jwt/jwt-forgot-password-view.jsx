@@ -12,7 +12,6 @@ import Typography from '@mui/material/Typography';
 import { RouterLink } from 'src/routes/components';
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-import { setServerErrors } from 'src/helpers';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import Iconify from 'src/components/iconify';
@@ -25,10 +24,6 @@ import {
   LogoText,
   returnToLoginStyles,
   Subtitle,
-  successIconColor,
-  successIconContainerStyles,
-  successIconStyles,
-  successStackStyles,
   Title,
 } from './index';
 import AuthApiEndpoints from '@/services/auth/api';
@@ -42,6 +37,7 @@ export default function JwtForgotPasswordView() {
   const theme = useTheme();
   const [errorMsg, setErrorMsg] = useState('');
   const { enqueueSnackbar } = useSnackbar();
+  
   const Schema = Yup.object().shape({
     email: Yup.string()
       .required(t(`${p}.errors.email_required`))
@@ -50,35 +46,32 @@ export default function JwtForgotPasswordView() {
 
   const methods = useForm({
     resolver: yupResolver(Schema),
+    defaultValues: {
+      email: '',
+    },
   });
 
-  const { handleSubmit, setError } = methods;
+  const { handleSubmit } = methods;
 
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const onSubmit = handleSubmit((formValues) => {
+
+  const onSubmit = handleSubmit(async (formValues) => {
     setLoading(true);
+    setErrorMsg('');
 
-    AuthApiEndpoints.forgetPassword(formValues)
-      .then(() => {
-        enqueueSnackbar(t(`${p}.toast.otp_sent_successfully`));
-
-        router.push(paths.auth.jwt.otp);
-      })
-      .catch((error) => {
-        if (error?.response?.data?.error) {
-          enqueueSnackbar(error?.response?.data?.error, { variant: 'error' });
-          return;
-        } else {
-          const responseErrors = error.response.data;
-          setServerErrors(responseErrors, setError);
-          enqueueSnackbar(t('common.toast_err'), { variant: 'error' });
-          return;
-        }
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    try {
+      const response = await AuthApiEndpoints.forgetPassword({ email: formValues.email });
+      
+      enqueueSnackbar(t(`${p}.toast.otp_sent_successfully`), { variant: 'success' });
+      router.push(paths.auth.jwt.otp);
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error.message || t('common.toast_err');
+      setErrorMsg(errorMessage);
+      enqueueSnackbar(errorMessage, { variant: 'error' });
+    } finally {
+      setLoading(false);
+    }
   });
 
   return (
@@ -107,7 +100,14 @@ export default function JwtForgotPasswordView() {
           }}
         />
 
-        <Button type="submit" fullWidth variant="contained" size="small" sx={buttonStyles(theme)}>
+        <Button 
+          type="submit" 
+          fullWidth 
+          variant="contained" 
+          size="small" 
+          disabled={loading}
+          sx={buttonStyles(theme)}
+        >
           {t(`${p}.submit`)}
         </Button>
 

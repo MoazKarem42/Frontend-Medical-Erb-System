@@ -21,11 +21,9 @@ import {
 } from './index';
 import AuthApiEndpoints from '@/services/auth/api';
 import { useSnackbar } from 'notistack';
-import { Path } from '@react-pdf/renderer';
 import { paths } from '@/routes/paths';
 import { useBoolean } from '@/hooks/use-boolean';
 import { IconButton } from '@mui/material';
-import { setServerErrors } from 'src/helpers';
 import { useTranslate } from '@/locales';
 
 export default function JwtChangePasswordView() {
@@ -36,45 +34,45 @@ export default function JwtChangePasswordView() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const Schema = Yup.object().shape({
+    email: Yup.string()
+      .required(t('auth.forgot_password.errors.email_required'))
+      .email(t('auth.forgot_password.errors.invalid_email')),
     password: Yup.string().required(t(`${p}.errors.password_required`)),
-
-    confirm_password: Yup.string()
-      .oneOf([Yup.ref('password'), null], t(`${p}.errors.passwords_must_match`))
-      .required(t(`${p}.errors.confirm_password_required`)),
   });
 
   const methods = useForm({
     resolver: yupResolver(Schema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
   });
 
-  const { handleSubmit, setError } = methods;
+  const { handleSubmit } = methods;
   const { enqueueSnackbar } = useSnackbar();
   const password = useBoolean();
-  const confirmPassword = useBoolean();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const onSubmit = handleSubmit((formValues) => {
-    setLoading(true);
-    AuthApiEndpoints.changePasswordOtp(formValues)
-      .then(() => {
-        enqueueSnackbar(t(`${p}.toast.password_changed_successfully`));
 
-        router.push(paths.dashboard.root);
-      })
-      .catch((error) => {
-        if (error?.response?.data?.error) {
-          enqueueSnackbar(error?.response?.data?.error, { variant: 'error' });
-          return;
-        } else {
-          const responseErrors = error.response.data;
-          setServerErrors(responseErrors, setError);
-          enqueueSnackbar(t('common.toast_err'), { variant: 'error' });
-          return;
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+  const onSubmit = handleSubmit(async (formValues) => {
+    setLoading(true);
+    setErrorMsg('');
+
+    try {
+      await AuthApiEndpoints.resetPassword({
+        email: formValues.email,
+        password: formValues.password,
       });
+
+      enqueueSnackbar(t(`${p}.toast.password_changed_successfully`), { variant: 'success' });
+      router.push(paths.auth.jwt.login);
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error.message || t('common.toast_err');
+      setErrorMsg(errorMessage);
+      enqueueSnackbar(errorMessage, { variant: 'error' });
+    } finally {
+      setLoading(false);
+    }
   });
 
   return (
@@ -89,6 +87,19 @@ export default function JwtChangePasswordView() {
         <Subtitle>{t(`${p}.subtitle`)}</Subtitle>
 
         {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+
+        <RHFTextField
+          name="email"
+          label={t('auth.forgot_password.fields.email.label')}
+          placeholder={t('auth.forgot_password.fields.email.placeholder')}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="eva:email-outline" />
+              </InputAdornment>
+            ),
+          }}
+        />
 
         <RHFTextField
           name="password"
@@ -110,29 +121,14 @@ export default function JwtChangePasswordView() {
           }}
         />
 
-        <RHFTextField
-          name="confirm_password"
-          label={t(`${p}.fields.confirm_password.label`)}
-          type={confirmPassword.value ? 'text' : 'password'}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="eva:lock-outline" />
-              </InputAdornment>
-            ),
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={confirmPassword.onToggle} edge="end">
-                  <Iconify
-                    icon={confirmPassword.value ? 'eva:eye-outline' : 'eva:eye-off-outline'}
-                  />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
-
-        <Button type="submit" fullWidth variant="contained" size="small" sx={buttonStyles(theme)}>
+        <Button
+          type="submit"
+          fullWidth
+          variant="contained"
+          size="small"
+          disabled={loading}
+          sx={buttonStyles(theme)}
+        >
           {t(`${p}.submit`)}
         </Button>
       </Stack>
