@@ -2,7 +2,7 @@ import InputBase from '@mui/material/InputBase';
 import { alpha, styled } from '@mui/material/styles';
 
 import { palette } from 'src/theme/palette';
-import { useUserAppearance } from '@/hooks/useUserAppearance';
+
 export const HEADER = {
   H_MOBILE: 64,
   H_DESKTOP: 52,
@@ -13,6 +13,7 @@ export const NAV = {
   W_VERTICAL: 280,
   W_MINI: 88,
 };
+
 export function createHeaderStyles(theme) {
   const pallet = palette(theme.palette.mode);
 
@@ -65,16 +66,12 @@ export function createHeaderStyles(theme) {
     height: '28px',
   });
 
-  const { appearanceData } = useUserAppearance();
-
   const fallbackLogo = theme.palette.mode === 'dark' ? '/logo/logo-white.png' : '/logo/logo.png';
-
-  const logoImage = appearanceData?.appearance?.logo_url || fallbackLogo;
 
   const LogoImage = styled('div')({
     width: '100px',
     height: '40px',
-    background: `url(${logoImage}) no-repeat center center / contain`,
+    background: `url(${fallbackLogo}) no-repeat center center / contain`,
     margin: '0 -1px',
   });
 
@@ -125,7 +122,6 @@ export function createHeaderStyles(theme) {
 
   const toolbarStyles = {
     minHeight: `${HEADER.H_DESKTOP}px !important`,
-    // minHeight: "52px !important",
   };
 
   const mobileMenuButtonStyles = {

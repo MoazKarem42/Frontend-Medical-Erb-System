@@ -13,7 +13,6 @@ import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 import { bgBlur } from 'src/theme/css';
 import AccountPopover from '../common/account-popover';
-import NotificationPopover from '../common/notification-popover';
 import { createHeaderStyles } from '../config-layout';
 import LanguageSwitcher from '@/components/shared/LanguageSwitcher';
 
@@ -65,12 +64,6 @@ function Header({ onOpenNav }) {
       open={isMobileMenuOpen}
       onClose={handleMobileMenuClose}
     >
-      {/* <MenuItem>
-        <IconButton size="large" aria-label="calendar" color="inherit">
-          <Iconify icon="eva:calendar-outline" />
-        </IconButton>
-        <p>Calendar</p>
-      </MenuItem> */}
       <MenuItem>
         <IconButton size="large" aria-label="settings" color="inherit">
           <Iconify icon="eva:settings-outline" />
@@ -90,7 +83,6 @@ function Header({ onOpenNav }) {
         }}
       >
         <Toolbar sx={headerStyles.toolbarStyles}>
-          {/* Menu Button for Mobile - Before Logo */}
           {onOpenNav && (
             <IconButton
               color="inherit"
@@ -103,61 +95,22 @@ function Header({ onOpenNav }) {
             </IconButton>
           )}
 
-          {/* ✅ Custom Logo + Text */}
           <headerStyles.LogoBlock>
             <headerStyles.LogoImage />
             <headerStyles.LogoText>Lunixes</headerStyles.LogoText>
           </headerStyles.LogoBlock>
 
-          {/* <headerStyles.Search className="">
-            <headerStyles.SearchIconWrapper>
-              <Iconify icon="eva:search-fill" />
-            </headerStyles.SearchIconWrapper>
-            <headerStyles.StyledInputBase
-              placeholder="Search…"
-              inputProps={{ "aria-label": "search" }}
-            />
-          </headerStyles.Search> */}
-
           <Box sx={{ flexGrow: 1 }} />
 
           <Box gap={1} sx={{ display: { xs: 'none', md: 'flex' } }} alignItems="center">
-            {/* Calendar Icon */}
-            {/* <IconButton
-              size="medium"
-              aria-label="calendar"
-              color="inherit"
-              sx={headerStyles.iconButtonStyles}
-            >
-              <Iconify icon="eva:calendar-outline" width={20} height={20} />
-            </IconButton> */}
-
-            {/* Settings Icon */}
-            {/* <IconButton
-              size="medium"
-              aria-label="settings"
-              color="inherit"
-              sx={headerStyles.iconButtonStyles}
-            
-            >
-              <Iconify icon="eva:settings-outline" width={20} height={20} />
-            </IconButton> */}
-
-            {/* Change Language */}
             <LanguageSwitcher />
-
-            {/* Notification Popover */}
-            <NotificationPopover />
 
             <AccountPopover />
           </Box>
 
-          {/* Mobile Menu Button and Popovers */}
           <Box sx={{ display: { xs: 'flex', md: 'none' } }} alignItems="center" gap={1}>
-            {/* Change Language */}
             <LanguageSwitcher />
 
-            <NotificationPopover />
             <AccountPopover />
             <IconButton
               size="medium"
@@ -186,7 +139,6 @@ Header.propTypes = {
   onOpenNav: PropTypes.func,
 };
 
-// ✅ Spacer component
 export function HeaderOffset() {
   const theme = useTheme();
   const headerStyles = createHeaderStyles(theme);

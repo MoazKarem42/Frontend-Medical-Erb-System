@@ -27,12 +27,8 @@ import {
   LogoImage,
   LogoText,
   headStackStyles,
-  rememberMeBoxStyles,
-  rememberMeContainerStyles,
 } from './index';
-import { Link } from 'react-router-dom';
-import { Checkbox, Typography } from '@mui/material';
-import { RouterLink } from '@/routes/components';
+import { Typography } from '@mui/material';
 import { paths } from '@/routes/paths';
 import { useTranslate } from '@/locales';
 
@@ -65,15 +61,18 @@ export default function LoginForm({
   const returnTo = searchParams.get('returnTo');
 
   const password = useBoolean();
-  const rememberMe = useBoolean();
 
   const LoginSchema = Yup.object().shape({
-    identifier: Yup.string().required(t(`${p}.errors.email_required`)),
+    email: Yup.string().required(t(`${p}.errors.email_required`)),
     password: Yup.string().required(t(`${p}.errors.password_required`)),
   });
 
   const methods = useForm({
     resolver: yupResolver(LoginSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
   });
 
   const {
@@ -84,7 +83,7 @@ export default function LoginForm({
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await login?.(data.identifier, data.password);
+      await login?.(data.email, data.password);
 
       if (onSuccess) {
         onSuccess(data);
@@ -94,15 +93,13 @@ export default function LoginForm({
       reset();
     } catch (error) {
       const errorMessage =
-        typeof error === 'string' ? error : error?.response?.data?.error || error.message;
+        typeof error === 'string' ? error : error?.response?.data?.message || error.message;
 
       setErrorMsg(errorMessage);
 
       if (onError) {
         onError(error, errorMessage);
       }
-
-      // reset();
     }
   });
 
@@ -124,7 +121,7 @@ export default function LoginForm({
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
       <RHFTextField
-        name="identifier"
+        name="email"
         label={t(`${p}.fields.email.label`)}
         placeholder={t(`${p}.fields.email.placeholder`)}
         InputProps={{
@@ -156,7 +153,6 @@ export default function LoginForm({
         }}
       />
 
-      {/* Custom fields */}
       {customFields.map((field, index) => (
         <RHFTextField
           key={index}

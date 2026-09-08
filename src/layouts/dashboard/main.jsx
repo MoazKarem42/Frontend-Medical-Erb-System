@@ -7,7 +7,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { useSettingsContext } from 'src/components/settings';
 
 import { HEADER, NAV } from '../config-layout';
-import { useUserAppearance } from '@/hooks/useUserAppearance';
+
 // ----------------------------------------------------------------------
 
 const SPACING = 8;
@@ -41,10 +41,7 @@ export default function Main({ children, sx, ...other }) {
       </Box>
     );
   }
-  const { appearanceData } = useUserAppearance();
 
-  // const {appearance} = appearanceData
-  // console.log(appearance?.watermark_position , 'position')
   return (
     <Box
       component="main"
@@ -69,23 +66,6 @@ export default function Main({ children, sx, ...other }) {
       }}
       {...other}
     >
-      {appearanceData?.appearance?.watermark_url && (
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            backgroundImage: `url(${appearanceData.appearance.watermark_url})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: '100% 100%',
-            backgroundPosition: 'center',
-            backgroundAttachment: 'fixed',
-            opacity: appearanceData.appearance.watermark_opacity || 0.15,
-            zIndex: -1,
-          }}
-        />
-      )}
-
       {children}
     </Box>
   );

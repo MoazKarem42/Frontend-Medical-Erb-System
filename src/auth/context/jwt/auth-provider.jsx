@@ -4,18 +4,10 @@ import { useCallback, useEffect, useMemo, useReducer } from 'react';
 
 import AuthApiEndpoints from 'src/services/auth/api';
 
-import { useGetCurrentUserPermissionsList } from '@/services/user/queries';
-import { useGetTenantFeatures } from '@/services/tenants/queries';
 import i18next from 'i18next';
 import { useGetProfileData } from 'src/services/auth/queries';
 import { AuthContext } from './auth-context';
 import { setSession } from './utils';
-
-// ----------------------------------------------------------------------
-
-// NOTE:
-// We only build demo at basic level.
-// Customer will need to do some extra handling yourself if you want to extend the logic and other features...
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +17,7 @@ const initialState = {
 };
 
 const reducer = (state, action) => {
-  console.log('state, action', state, action)
+  console.log('state, action', state, action);
   if (action.type === 'INITIAL') {
     return {
       loading: false,
@@ -35,7 +27,6 @@ const reducer = (state, action) => {
   if (action.type === 'LOGIN') {
     return {
       ...state,
-      // user: action.payload.user,
     };
   }
   if (action.type === 'REGISTER') {
@@ -61,15 +52,7 @@ export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const profileData = useGetProfileData(i18next.language);
 
-
-  const access_token = Cookies.get("access_token");
-
-  // get user permissions
-  const { isLoading: isUserPermissionsLoading, data: userPermissionsList } = useGetCurrentUserPermissionsList(i18next.language, Boolean(profileData?.data?.id), { user_id: profileData?.data?.id });
-
-  // get tenant features (called when user is logged in)
-  const { data: tenantFeatures } = useGetTenantFeatures(!!access_token);
-
+  const access_token = Cookies.get('access_token');
 
   useEffect(() => {
     if (profileData?.data) {
@@ -78,8 +61,6 @@ export function AuthProvider({ children }) {
         payload: {
           user: {
             ...profileData.data,
-            userPermissionsList: userPermissionsList ?? null,
-            tenantFeatures: tenantFeatures ?? null,
           },
         },
       });
@@ -92,41 +73,35 @@ export function AuthProvider({ children }) {
         },
       });
     }
-  }, [profileData?.data, access_token, userPermissionsList?.length, tenantFeatures]);
+  }, [profileData?.data, access_token]);
 
   // LOGIN
-  const login = useCallback(async (identifier, password) => {
+  const login = useCallback(async (email, password) => {
     const data = {
-      identifier,
+      email,
       password,
     };
-    console.error(password, 'xxxxxxxxxxxxxxxx', identifier);
 
-    // const response = await axios.post(endpoints.auth.login, data);
     const response = await AuthApiEndpoints.login(data);
 
-    localStorage.setItem('token', response?.access);
-    localStorage.setItem('user', JSON.stringify(response?.user_data));
-    Cookies.set("access_token", response?.access);
-    Cookies.set("refresh_token", response?.refresh);
-    setSession(response?.access);
+    const token = response?.data?.token;
+    const userData = response?.data;
+
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(userData));
+    Cookies.set('access_token', token);
+    setSession(token);
 
     dispatch({
       type: 'LOGIN',
-      payload: {
-        // user: {
-        //   // user: response?.user_data,
-        //   // accessToken: response?.access,
-        // },
-      },
+      payload: {},
     });
   }, []);
 
   // LOGOUT
   const logout = useCallback(async () => {
     setSession(null);
-    Cookies.remove("access_token");
-    Cookies.remove("refresh_token");
+    Cookies.remove('access_token');
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     dispatch({
@@ -147,7 +122,6 @@ export function AuthProvider({ children }) {
       loading: status === 'loading',
       authenticated: status === 'authenticated',
       unauthenticated: status === 'unauthenticated',
-      //
       login,
       logout,
     }),

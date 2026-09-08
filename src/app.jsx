@@ -26,7 +26,7 @@ import { useSnackbar } from "notistack";
 import { useEffect } from "react";
 import { io } from "socket.io-client";
 import { AuthProvider } from "src/auth/context/jwt";
-import { CrmColorProvider } from "src/contexts/crm-color-context";
+// import { CrmColorProvider } from "src/contexts/crm-color-context";
 import HttpHelpers from "./services/helpers";
 import { queryClient } from "./utils/react-query";
 
