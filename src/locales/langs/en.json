@@ -16,6 +16,7 @@
     "appointments": "Appointments",
     "ads_management": "Ads Management",
     "branches": "Branches",
+    "doctors": "Doctors",
     "assignees": "Assignees",
     "communication": "Communication",
     "content_publish": "Content publish",
@@ -41,6 +42,8 @@
   "pages": {
     "app_title": "CRM Dashboard: App",
     "branch_list_title": "Dashboard: Branch List",
+    "doctor_list_title": "Dashboard: Doctor List",
+    "doctor_details_title": "Dashboard: Doctor Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -450,6 +453,130 @@
       "wednesday": "Wednesday",
       "thursday": "Thursday",
       "friday": "Friday"
+    }
+  },
+  "doctors": {
+    "title": "Doctors",
+    "new_doctor": "New Doctor",
+    "search_placeholder": "Search by doctor name or specialty...",
+    "not_found": "No doctors found",
+    "toast": {
+      "doctor_created_toast": "Doctor created successfully",
+      "doctor_updated_toast": "Doctor updated successfully",
+      "doctor_deleted_toast": "Doctor deleted successfully"
+    },
+    "table": {
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "specialty": "Specialty",
+      "phone": "Phone",
+      "email": "Email",
+      "fees": "Fees",
+      "consultation_fee": "Consultation",
+      "follow_up_fee": "Follow-Up",
+      "working_hours": "Working Hours",
+      "working_days": "Working Days",
+      "status": "Status"
+    },
+    "filter_popup": {
+      "title": "Filter Doctors",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "specialty": {
+          "label": "Specialty",
+          "placeholder": "Enter Specialty"
+        },
+        "status": {
+          "label": "Status",
+          "placeholder": "Select Status"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Doctor",
+      "delete_message": "Are you sure you want to deactivate/delete this doctor? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_doctor": "Add New Doctor",
+      "edit_doctor": "Edit Doctor",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "name": "Doctor Name",
+      "specialty": "Specialty",
+      "email": "Email",
+      "phone": "Phone",
+      "qualification": "Qualification",
+      "license_number": "License Number",
+      "gender": "Gender",
+      "gender_placeholder": "Select Gender",
+      "male": "Male",
+      "female": "Female",
+      "date_of_birth": "Date of Birth",
+      "address": "Address",
+      "bio": "Bio / Description",
+      "consultation_fee": "Consultation Fee",
+      "follow_up_fee": "Follow-Up Fee",
+      "working_days": "Working Days",
+      "work_start_time": "Work Start Time",
+      "work_end_time": "Work End Time",
+      "create_login_account": "Create Login Account for Doctor",
+      "password": "Password",
+      "is_active": "Active Status",
+      "add_new_doctor_btn": "Add New Doctor",
+      "doctor_created_successfully": "Doctor created successfully",
+      "doctor_updated_successfully": "Doctor updated successfully",
+      "phone_invalid": "Invalid Egyptian phone number",
+      "password_min_6": "Password must be at least 6 characters",
+      "email_required_for_account": "Email is required when creating an account",
+      "password_required_for_account": "Password is required when creating an account"
+    },
+    "details": {
+      "title": "Doctor Details",
+      "name": "Doctor Name",
+      "branch": "Branch",
+      "specialty": "Specialty",
+      "email": "Email",
+      "phone": "Phone",
+      "qualification": "Qualification",
+      "license_number": "License Number",
+      "gender": "Gender",
+      "date_of_birth": "Date of Birth",
+      "address": "Address",
+      "bio": "Bio",
+      "consultation_fee": "Consultation Fee",
+      "follow_up_fee": "Follow-Up Fee",
+      "working_days": "Working Days",
+      "working_hours": "Working Hours",
+      "status": "Status",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
     }
   },
 

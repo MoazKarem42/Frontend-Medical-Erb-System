@@ -83,6 +83,10 @@ export const paths = {
       root: '/branches',
       details: (id) => `/branches/${id}`,
     },
+    doctors: {
+      root: '/doctors',
+      details: (id) => `/doctors/${id}`,
+    },
     leads: {
       root: '/leads',
       details: (id) => `/leads/${id}`,

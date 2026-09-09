@@ -16,6 +16,7 @@
     "appointments": "المواعيد",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
+    "doctors": "الأطباء",
     "assignees": "المُعيَّنون",
     "communication": "التواصل",
     "content_publish": "نشر المحتوى",
@@ -41,6 +42,8 @@
   "pages": {
     "app_title": "لوحة تحكم CRM: الرئيسية",
     "branch_list_title": "لوحة التحكم: قائمة الفروع",
+    "doctor_list_title": "لوحة التحكم: قائمة الأطباء",
+    "doctor_details_title": "لوحة التحكم: تفاصيل الطبيب",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -449,6 +452,130 @@
       "wednesday": "الأربعاء",
       "thursday": "الخميس",
       "friday": "الجمعة"
+    }
+  },
+  "doctors": {
+    "title": "الأطباء",
+    "new_doctor": "طبيب جديد",
+    "search_placeholder": "البحث باسم الطبيب أو التخصص...",
+    "not_found": "لم يتم العثور على أطباء",
+    "toast": {
+      "doctor_created_toast": "تم إنشاء الطبيب بنجاح",
+      "doctor_updated_toast": "تم تحديث بيانات الطبيب بنجاح",
+      "doctor_deleted_toast": "تم حذف الطبيب بنجاح"
+    },
+    "table": {
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "specialty": "التخصص",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "fees": "الرسوم",
+      "consultation_fee": "الكشف",
+      "follow_up_fee": "الإعادة",
+      "working_hours": "ساعات العمل",
+      "working_days": "أيام العمل",
+      "status": "الحالة"
+    },
+    "filter_popup": {
+      "title": "تصفية الأطباء",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "specialty": {
+          "label": "التخصص",
+          "placeholder": "أدخل التخصص"
+        },
+        "status": {
+          "label": "الحالة",
+          "placeholder": "اختر الحالة"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "حذف الطبيب",
+      "delete_message": "هل أنت متأكد من رغبتك في إلغاء تفعيل/حذف هذا الطبيب؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، حذف"
+    },
+    "form": {
+      "add_new_doctor": "إضافة طبيب جديد",
+      "edit_doctor": "تعديل بيانات الطبيب",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "name": "اسم الطبيب",
+      "specialty": "التخصص",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "qualification": "المؤهل العلمي",
+      "license_number": "رقم الترخيص",
+      "gender": "الجنس",
+      "gender_placeholder": "اختر الجنس",
+      "male": "ذكر",
+      "female": "أنثى",
+      "date_of_birth": "تاريخ الميلاد",
+      "address": "العنوان",
+      "bio": "نبذة / وصف",
+      "consultation_fee": "سعر الكشف",
+      "follow_up_fee": "سعر الإعادة",
+      "working_days": "أيام العمل",
+      "work_start_time": "بداية العمل",
+      "work_end_time": "نهاية العمل",
+      "create_login_account": "إنشاء حساب تسجيل دخول للطبيب",
+      "password": "كلمة المرور",
+      "is_active": "الحالة النشطة",
+      "add_new_doctor_btn": "إضافة طبيب",
+      "doctor_created_successfully": "تمت إضافة الطبيب بنجاح",
+      "doctor_updated_successfully": "تم تحديث الطبيب بنجاح",
+      "phone_invalid": "رقم هاتف مصري غير صالح",
+      "password_min_6": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+      "email_required_for_account": "البريد الإلكتروني مطلوب عند إنشاء حساب",
+      "password_required_for_account": "كلمة المرور مطلوبة عند إنشاء حساب"
+    },
+    "details": {
+      "title": "تفاصيل الطبيب",
+      "name": "اسم الطبيب",
+      "branch": "الفرع",
+      "specialty": "التخصص",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "qualification": "المؤهل",
+      "license_number": "رقم الترخيص",
+      "gender": "الجنس",
+      "date_of_birth": "تاريخ الميلاد",
+      "address": "العنوان",
+      "bio": "نبذة",
+      "consultation_fee": "سعر الكشف",
+      "follow_up_fee": "سعر الإعادة",
+      "working_days": "أيام العمل",
+      "working_hours": "ساعات العمل",
+      "status": "الحالة",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الأحد",
+      "monday": "الإثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
     }
   },
 

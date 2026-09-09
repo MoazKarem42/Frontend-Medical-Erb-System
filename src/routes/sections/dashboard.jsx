@@ -12,6 +12,7 @@ import { LoadingScreen } from 'src/components/loading-screen';
 const UserListPage = lazy(() => import('src/pages/dashboard/user/list'));
 const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
 const BranchListPage = lazy(() => import('src/pages/dashboard/branch/list'));
+const DoctorListPage = lazy(() => import('src/pages/dashboard/doctor/list'));
 
 // ----------------------------------------------------------------------
 
@@ -42,6 +43,15 @@ export const dashboardRoutes = [
         children: [
           {
             element: <BranchListPage />,
+            index: true,
+          },
+        ],
+      },
+      {
+        path: 'doctors',
+        children: [
+          {
+            element: <DoctorListPage />,
             index: true,
           },
         ],
