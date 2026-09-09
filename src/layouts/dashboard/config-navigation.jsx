@@ -126,6 +126,16 @@ export function useNavData() {
     [t]
   );
 
+  const branchesList = useMemo(
+    () => ({
+      title: t('navigation.branches'),
+      path: paths.dashboard.branches.root,
+      icon: ICONS.branches,
+      iconActive: ICONS.branchesActive,
+    }),
+    [t]
+  );
+
   const usersList = useMemo(
     () => ({
       title: t('navigation.users'),
@@ -148,11 +158,12 @@ export function useNavData() {
             iconActive: ICONS.homeActive,
           },
           ...(clinicsList ? [clinicsList] : []),
+          ...(branchesList ? [branchesList] : []),
           ...(usersList ? [usersList] : []),
         ],
       },
     ],
-    [t, clinicsList, usersList]
+    [t, clinicsList, branchesList, usersList]
   );
 
   return data;

@@ -40,6 +40,7 @@
   },
   "pages": {
     "app_title": "لوحة تحكم CRM: الرئيسية",
+    "branch_list_title": "لوحة التحكم: قائمة الفروع",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -367,6 +368,88 @@
       "taxNumber": "الرقم الضريبي",
       "created_at": "تاريخ الإنشاء",
       "updated_at": "تاريخ التحديث"
+    }
+  },
+  "branches": {
+    "title": "الفروع",
+    "new_branch": "فرع جديد",
+    "search_placeholder": "البحث باسم الفرع...",
+    "not_found": "لم يتم العثور على فروع",
+    "toast": {
+      "branch_created_toast": "تم إنشاء الفرع بنجاح",
+      "branch_updated_toast": "تم تحديث الفرع بنجاح",
+      "branch_deleted_toast": "تم حذف الفرع بنجاح"
+    },
+    "table": {
+      "branch": "الفرع",
+      "clinic": "العيادة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "working_hours": "ساعات العمل",
+      "working_days": "أيام العمل"
+    },
+    "filter_popup": {
+      "title": "تصفية الفروع",
+      "fields": {
+        "clinic": {
+          "label": "العيادة",
+          "placeholder": "اختر العيادة"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "حذف الفرع",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذا الفرع نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، حذف"
+    },
+    "form": {
+      "add_new_branch": "إضافة فرع جديد",
+      "edit_branch": "تعديل الفرع",
+      "clinic": "العيادة",
+      "clinic_placeholder": "اختر العيادة",
+      "name": "اسم الفرع",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "working_days": "أيام العمل",
+      "work_start_time": "وقت بدء العمل",
+      "work_end_time": "وقت انتهاء العمل",
+      "add_new_branch_btn": "إضافة فرع جديد",
+      "branch_created_successfully": "تم إنشاء الفرع بنجاح",
+      "branch_updated_successfully": "تم تحديث الفرع بنجاح",
+      "phone_invalid": "رقم هاتف مصري غير صالح"
+    },
+    "details": {
+      "title": "تفاصيل الفرع",
+      "name": "اسم الفرع",
+      "clinic": "العيادة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "working_days": "أيام العمل",
+      "working_hours": "ساعات العمل",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الأحد",
+      "monday": "الإثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة"
     }
   },
   "content_publish": {

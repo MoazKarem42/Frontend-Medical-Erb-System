@@ -40,6 +40,7 @@
   },
   "pages": {
     "app_title": "CRM Dashboard: App",
+    "branch_list_title": "Dashboard: Branch List",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -367,6 +368,88 @@
       "taxNumber": "Tax Number",
       "created_at": "Created At",
       "updated_at": "Updated At"
+    }
+  },
+  "branches": {
+    "title": "Branches",
+    "new_branch": "New Branch",
+    "search_placeholder": "Search by branch name...",
+    "not_found": "No branches found",
+    "toast": {
+      "branch_created_toast": "Branch created successfully",
+      "branch_updated_toast": "Branch updated successfully",
+      "branch_deleted_toast": "Branch deleted successfully"
+    },
+    "table": {
+      "branch": "Branch",
+      "clinic": "Clinic",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "working_hours": "Working Hours",
+      "working_days": "Working Days"
+    },
+    "filter_popup": {
+      "title": "Filter Branches",
+      "fields": {
+        "clinic": {
+          "label": "Clinic",
+          "placeholder": "Select Clinic"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Branch",
+      "delete_message": "Are you sure you want to permanently delete this branch? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_branch": "Add New Branch",
+      "edit_branch": "Edit Branch",
+      "clinic": "Clinic",
+      "clinic_placeholder": "Select Clinic",
+      "name": "Branch Name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "working_days": "Working Days",
+      "work_start_time": "Work Start Time",
+      "work_end_time": "Work End Time",
+      "add_new_branch_btn": "Add New Branch",
+      "branch_created_successfully": "Branch created successfully",
+      "branch_updated_successfully": "Branch updated successfully",
+      "phone_invalid": "Invalid Egyptian phone number"
+    },
+    "details": {
+      "title": "Branch Details",
+      "name": "Branch Name",
+      "clinic": "Clinic",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "working_days": "Working Days",
+      "working_hours": "Working Hours",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday"
     }
   },
   "content_publish": {
