@@ -4,11 +4,41 @@ import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useSnackbar } from 'notistack';
 import i18next from 'i18next';
+import dayjs from 'dayjs';
 
 import { useTranslate } from 'src/locales';
 import BranchApiEndpoints from 'src/services/branch/api';
 import { useGetAllClinics } from 'src/services/clinic/queries';
 import { queryClient } from 'src/utils/react-query';
+
+const parseTimeStringToDate = (timeStr) => {
+  if (!timeStr) return null;
+  if (timeStr instanceof Date) return timeStr;
+  if (dayjs(timeStr).isValid() && String(timeStr).includes('T')) {
+    return dayjs(timeStr).toDate();
+  }
+  const match = String(timeStr).match(/^(\d{1,2}):(\d{2})/);
+  if (match) {
+    const [, hours, minutes] = match;
+    const d = new Date();
+    d.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
+    return d;
+  }
+  return dayjs(timeStr).isValid() ? dayjs(timeStr).toDate() : null;
+};
+
+const formatTime = (time) => {
+  if (!time) return '';
+  if (time instanceof Date || dayjs.isDayjs(time)) {
+    return dayjs(time).format('HH:mm');
+  }
+  if (typeof time === 'string') {
+    if (/^\d{2}:\d{2}/.test(time)) return time.substring(0, 5);
+    if (dayjs(time).isValid()) return dayjs(time).format('HH:mm');
+    return time;
+  }
+  return '';
+};
 
 export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   const { t } = useTranslate();
@@ -68,8 +98,8 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
           }),
         address: Yup.string().nullable().notRequired(),
         workingDays: Yup.array().of(Yup.string()).nullable().notRequired(),
-        workStartTime: Yup.string().nullable().notRequired(),
-        workEndTime: Yup.string().nullable().notRequired(),
+        workStartTime: Yup.mixed().nullable().notRequired(),
+        workEndTime: Yup.mixed().nullable().notRequired(),
       }),
     [t]
   );
@@ -83,14 +113,15 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
       email: '',
       address: '',
       workingDays: [],
-      workStartTime: '',
-      workEndTime: '',
+      workStartTime: null,
+      workEndTime: null,
     },
   });
 
   const {
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = methods;
 
@@ -109,8 +140,8 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
           email: data.email || '',
           address: data.address || '',
           workingDays: Array.isArray(data.workingDays) ? data.workingDays : [],
-          workStartTime: data.workStartTime || '',
-          workEndTime: data.workEndTime || '',
+          workStartTime: parseTimeStringToDate(data.workStartTime),
+          workEndTime: parseTimeStringToDate(data.workEndTime),
         });
       } else {
         reset({
@@ -120,8 +151,8 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
           email: '',
           address: '',
           workingDays: [],
-          workStartTime: '',
-          workEndTime: '',
+          workStartTime: null,
+          workEndTime: null,
         });
       }
     }
@@ -141,8 +172,8 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
       ...(formValues.workingDays && formValues.workingDays.length > 0
         ? { workingDays: formValues.workingDays }
         : { workingDays: [] }),
-      ...(formValues.workStartTime ? { workStartTime: formValues.workStartTime } : {}),
-      ...(formValues.workEndTime ? { workEndTime: formValues.workEndTime } : {}),
+      ...(formValues.workStartTime ? { workStartTime: formatTime(formValues.workStartTime) } : {}),
+      ...(formValues.workEndTime ? { workEndTime: formatTime(formValues.workEndTime) } : {}),
     };
 
     (data
@@ -174,9 +205,11 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
     t,
     loading,
     methods,
+    control,
     errors,
     clinicOptions,
     weekdayOptions,
     onSubmit,
   };
 }
+

@@ -9,13 +9,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import BranchDropdownActions from '../../branch-dropdown-actions';
 import useBranchTableRow from '../../hooks/use-table-row';
 
-export default function BranchTableRow({
-  row,
-  selected,
-  onEdit,
-  onViewDetails,
-  onDelete,
-}) {
+export default function BranchTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
   const {
     t,
     name,
@@ -37,10 +31,7 @@ export default function BranchTableRow({
     <>
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
-        <TableCell
-          sx={{ cursor: 'pointer', fontWeight: 600 }}
-          onClick={() => onViewDetails(row)}
-        >
+        <TableCell sx={{ cursor: 'pointer', fontWeight: 600 }} onClick={() => onViewDetails(row)}>
           {name || '~'}
         </TableCell>
         <TableCell>{clinicName || '~'}</TableCell>
@@ -49,17 +40,28 @@ export default function BranchTableRow({
         <TableCell>{address || '~'}</TableCell>
         <TableCell>{workingHours || '~'}</TableCell>
         <TableCell>
-          <Stack direction="row" spacing={0.5} flexWrap="wrap" sx={{ maxWidth: 200 }}>
+          <Stack
+            direction="row"
+            spacing={0.5}
+            alignItems="center"
+            flexWrap="wrap"
+            sx={{ maxWidth: 200 }}
+          >
             {Array.isArray(workingDays) && workingDays.length > 0 ? (
-              workingDays.map((day) => (
+              <>
                 <Chip
-                  key={day}
-                  label={t(`branches.days.${day}`) || day}
+                  key={workingDays[0]}
+                  label={t(`branches.days.${workingDays[0]}`) || workingDays[0]}
                   size="small"
                   variant="outlined"
                   sx={{ textTransform: 'capitalize', my: 0.25 }}
                 />
-              ))
+                {workingDays.length > 1 && (
+                  <Typography variant="body2" color="text.secondary" fontWeight={600}>
+                    ... (+{workingDays.length - 1})
+                  </Typography>
+                )}
+              </>
             ) : (
               <Typography variant="body2" color="text.secondary">
                 ~

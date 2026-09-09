@@ -43,7 +43,13 @@ export default function RHFDate(props) {
     isAssignee = false,
     ...rest
   } = props;
-  const theme = useTheme();
+  const isTimeOnly = Boolean(showTimeSelectOnly || props.showTimeOnly);
+  const effectiveShowTimeSelect = showTimeSelect !== undefined ? showTimeSelect : isTimeOnly;
+  const effectiveDateFormat =
+    dateFormat || (isTimeOnly ? 'HH:mm' : effectiveShowTimeSelect ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
+
+    const theme = useTheme()
+
   return (
     <Box
       width="100%"
@@ -51,7 +57,7 @@ export default function RHFDate(props) {
         mainDateInputStyles(
           theme,
           sx,
-          showTimeSelectOnly,
+          isTimeOnly,
           isAvailableTime,
           isAppointmentCalender,
           removeDisableTime
@@ -60,7 +66,7 @@ export default function RHFDate(props) {
     >
       <Box
         width="100%"
-        sx={() => mainDateInputStyles(theme, sx, showTimeSelectOnly, isAvailableTime, removeDisableTime)}
+        sx={() => mainDateInputStyles(theme, sx, isTimeOnly, isAvailableTime, removeDisableTime)}
       >
         <FormControl fullWidth error={!!errors?.[name]} variant="standard">
           {label && (
@@ -94,8 +100,8 @@ export default function RHFDate(props) {
               name={name}
               render={({ field: { onChange, value } }) => (
                 <ReactDatePicker
-                  showTimeSelect={showTimeSelect}
-                  dateFormat={dateFormat || (showTimeSelect ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd')}
+                  showTimeSelect={effectiveShowTimeSelect}
+                  dateFormat={effectiveDateFormat}
                   maxDate={maxDate}
                   minDate={minDate}
                   selectsRange={selectsRange}
@@ -110,7 +116,7 @@ export default function RHFDate(props) {
                       handleDateChange(val);
                     }
                   }}
-                  showTimeSelectOnly={showTimeSelectOnly}
+                  showTimeSelectOnly={isTimeOnly}
                   {...(!isAssignee && {
                     inputMode: 'none',
                     onFocus: (e) => {
@@ -120,7 +126,13 @@ export default function RHFDate(props) {
                       e.preventDefault();
                     },
                   })}
-                  selected={value && dayjs(value).isValid() ? dayjs(value).toDate() : selected}
+                  selected={
+                    value && dayjs(value).isValid()
+                      ? dayjs(value).toDate()
+                      : typeof value === 'string' && /^\d{1,2}:\d{2}/.test(value)
+                      ? dayjs(`2000-01-01T${value.length === 5 ? value : value.substring(0, 5)}`).toDate()
+                      : selected
+                  }
                   disabledKeyboardNavigation
                   placeholderText={placeholder}
                   wrapperClassName="w-full"
@@ -151,7 +163,12 @@ export default function RHFDate(props) {
               }}
             >
               {!isAppointmentCalender && (
-                <Iconify icon="mdi:calendar" width={16} height={16} color="grey.900" />
+                <Iconify
+                  icon={isTimeOnly ? 'solar:clock-circle-outline' : 'mdi:calendar'}
+                  width={16}
+                  height={16}
+                  color="grey.900"
+                />
               )}
             </Box>
           </Box>

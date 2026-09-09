@@ -5,7 +5,12 @@ import Typography from '@mui/material/Typography';
 import { LoadingButton } from '@mui/lab';
 
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
-import FormProvider, { RHFSelect, RHFTextField, RHFWeekdayToggle } from 'src/components/hook-form';
+import FormProvider, {
+  RHFDate,
+  RHFSelect,
+  RHFTextField,
+  RHFWeekdayToggle,
+} from 'src/components/hook-form';
 
 import useBranchCreateEditPopup from './hooks/use-create-edit-branch';
 
@@ -16,6 +21,8 @@ const BranchCreateEditPopup = (props) => {
     t,
     loading,
     methods,
+    control,
+    errors,
     clinicOptions,
     weekdayOptions,
     onSubmit,
@@ -60,19 +67,31 @@ const BranchCreateEditPopup = (props) => {
           </Stack>
 
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFTextField
+            <RHFDate
               name="workStartTime"
+              control={control}
+              errors={errors}
               label={t('branches.form.work_start_time')}
-              type="time"
-              InputLabelProps={{ shrink: true }}
-              inputProps={{ step: 300 }}
+              placeholder={t('branches.form.work_start_time') || '09:00'}
+              showTimeSelect
+              showTimeSelectOnly
+              showTimeOnly
+              timeIntervals={15}
+              timeFormat="HH:mm"
+              dateFormat="HH:mm"
             />
-            <RHFTextField
+            <RHFDate
               name="workEndTime"
+              control={control}
+              errors={errors}
               label={t('branches.form.work_end_time')}
-              type="time"
-              InputLabelProps={{ shrink: true }}
-              inputProps={{ step: 300 }}
+              placeholder={t('branches.form.work_end_time') || '17:00'}
+              showTimeSelect
+              showTimeSelectOnly
+              showTimeOnly
+              timeIntervals={15}
+              timeFormat="HH:mm"
+              dateFormat="HH:mm"
             />
           </Stack>
         </Stack>
