@@ -15,10 +15,11 @@ import useChangeUserPasswordPopup from './hooks/use-change-password';
 const ChangeUerPasswordPopup = (props) => {
   const { handleClose, open, data } = props;
 
-  const { t, loading, password, methods, onSubmit } = useChangeUserPasswordPopup({
-    handleClose,
-    data,
-  });
+  const { t, loading, password, methods, onSubmit } =
+    useChangeUserPasswordPopup({
+      handleClose,
+      data,
+    });
 
   return (
     <PopupModal
@@ -31,13 +32,15 @@ const ChangeUerPasswordPopup = (props) => {
         <Stack spacing={3}>
           <RHFTextField
             name="password"
-            label={t('users.password_popup.label')}
+            label={t('users.password_popup_new_label')}
             type={password.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={password.onToggle} edge="end">
-                    <Iconify icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                    <Iconify
+                      icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'}
+                    />
                   </IconButton>
                 </InputAdornment>
               ),
@@ -46,7 +49,7 @@ const ChangeUerPasswordPopup = (props) => {
         </Stack>
 
         <Stack direction="row" gap={2} my={3} pt={6} justifyContent="end">
-          <Button onClick={handleClose} variant="outlined" type="button" sx={{}}>
+          <Button onClick={handleClose} variant="outlined" type="button">
             {t('common.cancel')}
           </Button>
           <LoadingButton loading={loading} variant="contained" sx={{ py: 1.25 }} type="submit">

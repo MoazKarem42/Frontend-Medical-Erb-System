@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { useTranslate } from 'src/locales';
 
-// ----------------------------------------------------------------------
-
 export default function useUserTableRow({ row }) {
   const { t } = useTranslate();
-  const { name, avatar, gender, email, is_active, username } = row;
+  const { name, avatar, email, role, isActive , phone } = row;
   const [loading, setLoading] = useState(false);
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -30,23 +28,16 @@ export default function useUserTableRow({ row }) {
     setMousePos(null);
   };
 
-  const genderLabel =
-    gender === 'm'
-      ? t('users.gender.male')
-      : gender === 'f'
-        ? t('users.gender.female')
-        : t('users.gender.unknown');
-
-  const statusLabel = is_active ? t('users.status.activated') : t('users.status.deactivated');
+  const statusLabel = isActive ? t('users.status.activated') : t('users.status.deactivated');
 
   return {
     t,
     name,
     avatar,
-    gender,
     email,
-    is_active,
-    username,
+    phone ,
+    role,
+    isActive,
     loading,
     setLoading,
     anchorEl,
@@ -54,7 +45,6 @@ export default function useUserTableRow({ row }) {
     handleContextMenu,
     handleIconClick,
     handleClose,
-    genderLabel,
     statusLabel,
   };
 }

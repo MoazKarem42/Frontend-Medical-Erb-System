@@ -11,30 +11,26 @@ import { mainCardStyle } from 'src/shared';
 import UseDropdownActions from '../../user-dropdown-actions';
 import useUserCard from '../../hooks/use-user-card';
 
-// from hooks
-
 const UserCard = ({
   row,
   onEdit,
   onViewDetails,
   onPassword,
-  onPermissions,
-  onAssignToGroup,
   onDeactivate,
   onDelete,
   onReactivate,
 }) => {
   const {
-    username,
+    name,
     email,
+    role,
     avatar,
-    is_active,
+    isActive,
     anchorEl,
     mousePos,
     handleContextMenu,
     handleIconClick,
     handleClose,
-    genderLabel,
     statusLabel,
   } = useUserCard({ row });
 
@@ -45,15 +41,20 @@ const UserCard = ({
           onClick={() => onViewDetails(row)}
           direction="row"
           spacing={1}
-          sx={{ flex: 1, cursor: 'pointer' }}
+          sx={{ flex: 1, cursor: 'pointer', alignItems: 'center' }}
         >
           <Avatar sx={{ width: { xs: 38, md: 48 }, height: { xs: 38, md: 48 } }} src={avatar} />
           <Box>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              {username}
+              {name}
             </Typography>
-            <Typography variant="body2" fontSize={13} color="textSecondary">
-              {genderLabel}
+            <Typography
+              variant="body2"
+              fontSize={13}
+              color="textSecondary"
+              sx={{ textTransform: 'capitalize' }}
+            >
+              {role}
             </Typography>
           </Box>
         </Stack>
@@ -64,8 +65,6 @@ const UserCard = ({
             onEdit,
             onViewDetails,
             onPassword,
-            onPermissions,
-            onAssignToGroup,
             onDeactivate,
             onDelete,
             onReactivate,
@@ -95,7 +94,7 @@ const UserCard = ({
       </Stack>
 
       <Status
-        status={is_active ? 'Activated' : 'Deactivated'}
+        status={isActive ? 'Activated' : 'Deactivated'}
         labelStatus={statusLabel}
         sx={{
           mt: 2,

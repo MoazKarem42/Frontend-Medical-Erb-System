@@ -8,18 +8,22 @@ import { useGetAllUsers } from 'src/services/user/queries';
 import { useTranslate } from 'src/locales';
 import { useTable } from 'src/components/table';
 
-// ----------------------------------------------------------------------
-
 export default function useUsersListView(props) {
   const { t } = useTranslate();
-  const { searchValue, debouncedSearchValue, sort } = props;
-  const [filters, setFilters] = useState();
+  const { searchValue, debouncedSearchValue, sort, filters } = props;
+  const [internalFilters, setInternalFilters] = useState(filters);
+
+  useEffect(() => {
+    setInternalFilters(filters);
+    setPage(1);
+  }, [filters]);
 
   const TABLE_HEAD = useMemo(
     () => [
-      { id: 'username', label: t('users.table.user'), width: 220 },
-      { id: 'gender', label: t('users.table.gender'), width: 120 },
+      { id: 'name', label: t('users.table.user'), width: 220 },
       { id: 'email', label: t('users.table.email'), width: 200 },
+      { id: 'phone', label: t('users.table.phone'), width: 200 },
+      { id: 'role', label: t('users.table.role'), width: 120 },
       { id: 'status', label: t('users.table.status'), width: 120 },
       { id: '', width: 88 },
     ],
@@ -41,11 +45,10 @@ export default function useUsersListView(props) {
     tableData,
     setTableData,
   } = useTable({
-    defaultOrderBy: 'username',
+    defaultOrderBy: 'name',
   });
 
   const denseHeight = dense ? 60 : 80;
-  const [currentTab, setCurrentTab] = useState('users');
 
   useEffect(() => {
     if (searchValue !== null && searchValue !== undefined) {
@@ -55,41 +58,49 @@ export default function useUsersListView(props) {
 
   useEffect(() => {
     setPage(1);
-  }, [sort.by, sort.dir]);
+  }, [sort?.by, sort?.dir]);
 
   const queryEnabled = page === 1 || !debouncedSearchValue;
   const queryPage = debouncedSearchValue ? 1 : page;
 
+  // تنقية الفلاتر بحيث لا يتم إرسال القيم الفارغة
+  const cleanedFilters = useMemo(() => {
+    if (!internalFilters) return {};
+    const filtered = {};
+    Object.keys(internalFilters).forEach((key) => {
+      const value = internalFilters[key];
+      if (value !== '' && value !== null && value !== undefined) {
+        filtered[key] = value;
+      }
+    });
+    return filtered;
+  }, [internalFilters]);
+
   const usersData = useGetAllUsers(i18next.language, queryEnabled, {
-    key: 'all-users',
     page: queryPage,
-    page_size: rowsPerPage,
+    limit: rowsPerPage,
     search: debouncedSearchValue || '',
-    ...(sort.by && { sort_by: sort.by }),
-    ...(sort.by && sort.dir && { sort_dir: sort.dir }),
-    ...filters,
+    ...cleanedFilters,
   });
 
   useEffect(() => {
-    if (usersData?.data) {
+    if (usersData?.data?.meta) {
       setPaginationData({
-        count: usersData?.data?.count,
-        previous: usersData?.data?.previous,
-        total_pages: usersData?.data?.total_pages,
-        next: usersData?.data?.next,
+        count: usersData.data.meta.total,
+        total_pages: usersData.data.meta.totalPages,
       });
     }
-    if (usersData?.data?.results?.length > 0) {
-      setTableData(usersData?.data?.results);
+    if (usersData?.data?.data && Array.isArray(usersData.data.data)) {
+      setTableData(usersData.data.data);
     } else {
       setTableData([]);
     }
-  }, [usersData?.data?.results]);
+  }, [usersData?.data]);
 
   return {
     t,
-    filters,
-    setFilters,
+    filters: internalFilters,
+    setFilters: setInternalFilters,
     TABLE_HEAD,
     dense,
     order,
@@ -105,8 +116,6 @@ export default function useUsersListView(props) {
     tableData,
     setTableData,
     denseHeight,
-    currentTab,
-    setCurrentTab,
     usersData,
   };
 }

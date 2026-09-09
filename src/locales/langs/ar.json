@@ -150,17 +150,21 @@
   "users": {
     "title": "المستخدمون",
     "new_user": "مستخدم جديد",
-    "search_placeholder": "البحث باسم المستخدم أو البريد الإلكتروني أو الاسم الأول/الأخير",
+    "search_placeholder":"ابحث بالاسم والايميل" ,
     "sort_by": "ترتيب حسب",
     "direction": "الاتجاه",
     "ascending": "تصاعدي",
     "descending": "تنازلي",
     "not_found": "لايوجد مستخدمين",
+    "password_popup_current_label":"الباسورد الحالى" ,
+    "password_popup_new_label":"الباسورد الجديد",
     "table": {
       "user": "المستخدم",
       "gender": "الجنس",
       "email": "البريد الإلكتروني",
-      "status": "الحالة"
+      "status": "الحالة" ,
+      "role":"المسؤوليه" ,
+      "phone":"الموبايل"
     },
     "gender": {
       "male": "ذكر",
@@ -185,6 +189,24 @@
       "user_reactivate_toast": "تم تفعيل المستخدم بنجاح",
       "user_deleted_toast": "تم حذف اليوزر بنجاح"
     },
+    "filter_popup": {
+    "title": "تصفية المستخدمين",
+    "fields": {
+      "role": {
+        "label": "الدور / الصلاحية",
+        "placeholder": "اختر الدور"
+      },
+      "status": {
+        "label": "الحالة",
+        "placeholder": "اختر الحالة"
+      }
+    },
+    "buttons": {
+      "clear_all": "مسح الكل",
+      "cancel": "إلغاء",
+      "filter": "تطبيق الفلتر"
+    }
+  },
     "actions": {
       "view_details": "عرض التفاصيل",
       "activate": "تفعيل",
@@ -192,7 +214,9 @@
       "deactivate": "تعطيل",
       "edit": "تعديل",
       "assign_to_group": "تعيين إلى مجموعة",
-      "change_password": "تغيير كلمة المرور"
+      "change_password": "تغيير كلمة المرور" ,
+      "delete":"حذف" 
+      
     },
     "confirm": {
       "delete_title": "تأكيد الحذف",
@@ -205,21 +229,18 @@
       "reactivate_message": "هل أنت متأكد أنك تريد إعادة تفعيل هذا المستخدم؟",
       "yes_reactivate": "نعم، أعد التفعيل"
     },
-    "form": {
-      "add_new_user": "إضافة مستخدم جديد",
-      "edit_user": "تعديل المستخدم",
-      "assign_to_groups_title": "تعيين إلى مجموعات",
-      "full_name": "الاسم الكامل",
-      "username": "اسم المستخدم",
-      "email": "البريد الإلكتروني",
-      "password": "كلمة المرور",
-      "gender": "الجنس",
-      "assign_to_groups": "تعيين إلى مجموعات",
-      "update_groups": "تحديث المجموعات",
-      "add_new_user_btn": "إضافة مستخدم جديد",
-      "user_created_successfully": "تم إنشاء المستخدم بنجاح",
-      "user_updated_successfully": "تم تحديث المستخدم بنجاح"
-    },
+"form": {
+  "add_new_user": "إضافة مستخدم جديد",
+  "edit_user": "تعديل المستخدم",
+  "name": "الاسم",
+  "email": "البريد الإلكتروني",
+  "phone": "رقم الهاتف",
+  "password": "كلمة المرور",
+  "role": "الصلاحية / الدور",
+  "add_new_user_btn": "إضافة مستخدم جديد",
+  "user_created_successfully": "تم إنشاء المستخدم بنجاح",
+  "user_updated_successfully": "تم تحديث المستخدم بنجاح"
+},
     "filter": {
       "search_placeholder": "البحث باسم المستخدم...",
       "sort_by_date": "ترتيب حسب التاريخ",
@@ -235,6 +256,12 @@
       "branches_label": "الفروع",
       "departments_label": "الأقسام",
       "availability": "التوفر",
+      "title": "تفاصيل المستخدم",
+    "branch": "الفرع",
+    "last_login": "آخر تسجيل دخول",
+    "password_changed_at": "تاريخ تغيير كلمة المرور",
+    "created_at": "تاريخ الإنشاء",
+    "updated_at": "تاريخ التحديث",
       "days": {
         "saturday": "السبت",
         "sunday": "الأحد",

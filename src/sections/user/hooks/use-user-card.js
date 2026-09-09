@@ -1,10 +1,9 @@
 import { useState } from 'react';
-// from components
 import { useTranslate } from 'src/locales';
 
 export default function useUserCard({ row }) {
   const { t } = useTranslate();
-  const { username, email, avatar, gender, is_active } = row;
+  const { name, email, role, avatar, isActive } = row;
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [mousePos, setMousePos] = useState(null);
@@ -28,27 +27,20 @@ export default function useUserCard({ row }) {
     setMousePos(null);
   };
 
-  const genderLabel =
-    gender === 'm'
-      ? t('users.gender.male')
-      : gender === 'f'
-        ? t('users.gender.female')
-        : t('users.gender.unknown');
-
-  const statusLabel = is_active ? t('users.status.activated') : t('users.status.deactivated');
+  const statusLabel = isActive ? t('users.status.activated') : t('users.status.deactivated');
 
   return {
     t,
-    username,
+    name,
     email,
+    role,
     avatar,
-    is_active,
+    isActive,
     anchorEl,
     mousePos,
     handleContextMenu,
     handleIconClick,
     handleClose,
-    genderLabel,
     statusLabel,
   };
 }

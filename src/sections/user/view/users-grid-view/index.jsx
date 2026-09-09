@@ -11,8 +11,6 @@ import LoaderOverlay from '@/components/shared/LoaderOverlay';
 import UserCard from './user-card';
 import useUsersGridView from '../../hooks/use-grid-view';
 
-// from hooks
-
 const UsersGridView = ({
   searchValue,
   filters,
@@ -20,8 +18,6 @@ const UsersGridView = ({
   onEdit,
   onViewDetails,
   onPassword,
-  onPermissions,
-  onAssignToGroup,
   onDeactivate,
   onDelete,
   onReactivate,
@@ -39,8 +35,6 @@ const UsersGridView = ({
   return (
     <>
       <Grid spacing={2} container>
-        {/* {usersData}         */}
-
         {isLoading && !isFetching && (
           <Grid size={12}>
             <LoaderOverlay height="100%" />
@@ -51,15 +45,13 @@ const UsersGridView = ({
           !isFetching &&
           resultsToShow?.length > 0 &&
           resultsToShow?.map((row) => (
-            <Grid key={row.id} size={{ xs: 12, md: 6, lg: 4 }}>
+            <Grid key={row._id} size={{ xs: 12, md: 6, lg: 4 }}>
               <UserCard
                 {...{
                   row,
                   onEdit,
                   onViewDetails,
                   onPassword,
-                  onPermissions,
-                  onAssignToGroup,
                   onDeactivate,
                   onDelete,
                   onReactivate,
@@ -73,16 +65,16 @@ const UsersGridView = ({
         )}
       </Grid>
 
-      {usersData?.next && resultsToShow?.length > 0 && (
+      {usersData?.meta?.totalPages > usersData?.meta?.page && resultsToShow?.length > 0 && (
         <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5, mb: 3 }}>
           <Button
             variant="outlined"
             onClick={handleLoadMore}
-            bgcolor={theme.palette.background.paper}
-            borderColor={theme.palette.system.greyLight}
             sx={{
               gap: 0.5,
               boxShadow: theme.customShadows.primary,
+              bgcolor: theme.palette.background.paper,
+              borderColor: theme.palette.system?.greyLight || 'divider',
             }}
           >
             {t('common.load_more')}

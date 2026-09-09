@@ -9,9 +9,6 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import Status from 'src/components/status/Status';
 import UseDropdownActions from '../../user-dropdown-actions';
 import useUserTableRow from '../../hooks/use-table-row';
-// from hooks
-
-// ----------------------------------------------------------------------
 
 export default function UserTableRow({
   row,
@@ -19,8 +16,6 @@ export default function UserTableRow({
   onEdit,
   onViewDetails,
   onPassword,
-  onPermissions,
-  onAssignToGroup,
   onDeactivate,
   onDelete,
   onReactivate,
@@ -30,15 +25,15 @@ export default function UserTableRow({
     name,
     avatar,
     email,
-    username,
-    is_active,
+    phone ,
+    role,
+    isActive,
     loading,
     anchorEl,
     mousePos,
     handleContextMenu,
     handleIconClick,
     handleClose,
-    genderLabel,
     statusLabel,
   } = useUserTableRow({ row });
 
@@ -51,14 +46,15 @@ export default function UserTableRow({
           onClick={() => onViewDetails(row)}
         >
           <Avatar alt={name} src={avatar ?? '/public/assets/avatar.jpg'} sx={{ mr: 2 }} />
-          {username}
+          {name || "~"}
         </TableCell>
-        <TableCell>{genderLabel}</TableCell>
-        <TableCell>{email}</TableCell>
+        <TableCell>{email || "~"}</TableCell>
+        <TableCell>{phone || "~"}</TableCell>
+        <TableCell>{role || "~"}</TableCell>
 
         <TableCell>
           <Status
-            status={is_active ? t('common.activated') : t('common.deactivated')}
+            status={isActive ? t('common.activated') : t('common.deactivated')}
             labelStatus={statusLabel}
           />
         </TableCell>
@@ -70,8 +66,6 @@ export default function UserTableRow({
               onEdit,
               onViewDetails,
               onPassword,
-              onPermissions,
-              onAssignToGroup,
               onDeactivate,
               onDelete,
               onReactivate,
@@ -93,8 +87,6 @@ UserTableRow.propTypes = {
   onEdit: PropTypes.func,
   onViewDetails: PropTypes.func,
   onPassword: PropTypes.func,
-  onPermissions: PropTypes.func,
-  onAssignToGroup: PropTypes.func,
   onDeactivate: PropTypes.func,
   onDelete: PropTypes.func,
   onReactivate: PropTypes.func,

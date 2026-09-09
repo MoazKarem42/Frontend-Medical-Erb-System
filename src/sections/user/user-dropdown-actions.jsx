@@ -1,5 +1,3 @@
-import { permissions } from '@/constants/permissions';
-import { usePermission } from '@/hooks/use-permission';
 import { IconButton, MenuItem } from '@mui/material';
 import CustomPopover from 'src/components/custom-popover';
 import Iconify from 'src/components/iconify';
@@ -13,24 +11,16 @@ const UseDropdownActions = ({
   handleIconClick,
   handleClose,
   onViewDetails,
-  onPermissions,
   onDeactivate,
   onReactivate,
   onEdit,
   onPassword,
-  onAssignToGroup,
+  onDelete,
 }) => {
   const { t } = useTranslate();
-  const { is_active } = row;
+  const { isActive } = row;
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
-
-  const { haveAccess } = usePermission();
-  const havePermissionsAccess = haveAccess(permissions.permissions.editUser);
-  const haveToggleActiveAccess = haveAccess(permissions.users.toggleActive);
-  const haveEditAccess = haveAccess(permissions.users.edit);
-  const haveUpdateUserPasswordAccess = haveAccess(permissions.users.resetPassword);
-  const haveGroupsAccess = haveAccess(permissions.groups.view);
 
   return (
     <>
@@ -67,7 +57,7 @@ const UseDropdownActions = ({
           {t('users.actions.view_details')}
         </MenuItem>
 
-        {!is_active && haveToggleActiveAccess && (
+        {!isActive && (
           <MenuItem
             onClick={() => {
               handleClose();
@@ -79,18 +69,7 @@ const UseDropdownActions = ({
           </MenuItem>
         )}
 
-        {havePermissionsAccess && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onPermissions(row);
-            }}
-          >
-            {t('users.actions.assign_permission')}
-          </MenuItem>
-        )}
-
-        {is_active && haveToggleActiveAccess && (
+        {isActive && (
           <MenuItem
             onClick={() => {
               handleClose();
@@ -101,38 +80,32 @@ const UseDropdownActions = ({
           </MenuItem>
         )}
 
-        {haveEditAccess && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onEdit(row);
-            }}
-          >
-            {t('users.actions.edit')}
-          </MenuItem>
-        )}
+        <MenuItem
+          onClick={() => {
+            handleClose();
+            onEdit(row);
+          }}
+        >
+          {t('users.actions.edit')}
+        </MenuItem>
 
-        {haveEditAccess && haveGroupsAccess && onAssignToGroup && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onAssignToGroup(row);
-            }}
-          >
-            {t('users.actions.assign_to_group')}
-          </MenuItem>
-        )}
+        <MenuItem
+          onClick={() => {
+            handleClose();
+            onDelete(row);
+          }}
+        >
+          {t('users.actions.delete')}
+        </MenuItem>
 
-        {haveUpdateUserPasswordAccess && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onPassword(row);
-            }}
-          >
-            {t('users.actions.change_password')}
-          </MenuItem>
-        )}
+        <MenuItem
+          onClick={() => {
+            handleClose();
+            onPassword(row);
+          }}
+        >
+          {t('users.actions.change_password')}
+        </MenuItem>
       </CustomPopover>
     </>
   );

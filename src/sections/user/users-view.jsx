@@ -2,17 +2,15 @@
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 // import from components
 import Iconify from 'src/components/iconify';
 import ViewToggle from 'src/components/view-toggle';
 import PageHeader from '@/components/shared/page-header';
 import SearchField from '@/components/shared/search-field';
-import SortBtn from '@/components/shared/sort-btn';
+import FilterBtn from 'src/components/shared/filter-btn';
 import { useSettingsContext } from 'src/components/settings';
 import { useTranslate } from 'src/locales';
-import { USER_SORT_VALUES } from '@/utils';
 
 import UsersGridView from './view/users-grid-view';
 import UsersListView from './view/users-list-view';
@@ -32,15 +30,16 @@ export default function UsersView() {
     setSearchValue,
     debouncedSearchValue,
     sort,
-    setSort,
     modal,
     confirm,
     loading,
-    haveAddUserAccess,
+    filters,
     openModal,
     closeModal,
     openConfirm,
     closeConfirm,
+    updateFilters,
+    handleClearFilters,
     deactivateUserHandler,
     deleteUserHandler,
     reactivateUserHandler,
@@ -53,12 +52,13 @@ export default function UsersView() {
         rightSection={
           <>
             <ViewToggle view={view} setView={setView} />
-            {haveAddUserAccess && (
-              <Button variant="contained" onClick={() => openModal('edit')}>
+
+         
+              <Button variant="contained" onClick={() => openModal('create')}>
                 <Iconify icon="line-md:plus" width={13} />
                 {t('users.new_user')}
               </Button>
-            )}
+      
           </>
         }
       />
@@ -73,29 +73,8 @@ export default function UsersView() {
           sx={{ width: { xs: '100%', sm: 350 } }}
         />
 
-        <Stack direction="row" gap={1}>
-          <SortBtn
-            label={t('users.sort_by')}
-            value={sort.by}
-            onChange={(e) => setSort((s) => ({ ...s, by: e.target.value }))}
-          >
-            {USER_SORT_VALUES?.map(({ value }) => (
-              <MenuItem key={value} value={value}>
-                {t(`users.sort.${value || 'none'}`)}
-              </MenuItem>
-            ))}
-          </SortBtn>
-
-          {sort.by && (
-            <SortBtn
-              label={t('users.direction')}
-              value={sort.dir}
-              onChange={(e) => setSort((s) => ({ ...s, dir: e.target.value }))}
-            >
-              <MenuItem value="asc">{t('users.ascending')}</MenuItem>
-              <MenuItem value="desc">{t('users.descending')}</MenuItem>
-            </SortBtn>
-          )}
+        <Stack direction="row" gap={1} alignItems="center">
+          <FilterBtn onClick={() => openModal('filter', filters)} />
         </Stack>
       </Stack>
 
@@ -105,11 +84,10 @@ export default function UsersView() {
           searchValue={searchValue}
           debouncedSearchValue={debouncedSearchValue}
           sort={sort}
+          filters={filters}
           onEdit={(user) => openModal('edit', user)}
           onViewDetails={(user) => openModal('details', user)}
           onPassword={(user) => openModal('password', user)}
-          onPermissions={(user) => openModal('permissions', user)}
-          onAssignToGroup={(user) => openModal('assign-groups', user)}
           onDeactivate={(user) => openConfirm('deactivate', user)}
           onDelete={(user) => openConfirm('delete', user)}
           onReactivate={reactivateUserHandler}
@@ -119,11 +97,10 @@ export default function UsersView() {
           searchValue={searchValue}
           debouncedSearchValue={debouncedSearchValue}
           sort={sort}
+          filters={filters}
           onEdit={(user) => openModal('edit', user)}
           onViewDetails={(user) => openModal('details', user)}
           onPassword={(user) => openModal('password', user)}
-          onPermissions={(user) => openModal('permissions', user)}
-          onAssignToGroup={(user) => openModal('assign-groups', user)}
           onDeactivate={(user) => openConfirm('deactivate', user)}
           onDelete={(user) => openConfirm('delete', user)}
           onReactivate={reactivateUserHandler}
@@ -134,7 +111,8 @@ export default function UsersView() {
       <UsersPopups
         modal={modal}
         closeModal={closeModal}
-        onEdit={(user) => openModal('edit', user)}
+        onFiltersChange={updateFilters}
+        handleClearFilters={handleClearFilters}
       />
 
       {/* Confirm Dialogs */}

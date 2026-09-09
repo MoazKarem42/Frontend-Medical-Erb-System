@@ -2,9 +2,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import * as Yup from 'yup';
 
-import { setServerErrors } from 'src/helpers';
 import { useBoolean } from 'src/hooks/use-boolean';
-
 import { useSnackbar } from 'notistack';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslate } from 'src/locales';
@@ -14,54 +12,55 @@ export default function useChangeUserPasswordPopup({ handleClose, data }) {
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
+
   const password = useBoolean();
 
-  const NewProductSchema = useMemo(
+  const PasswordSchema = useMemo(
     () =>
       Yup.object().shape({
         password: Yup.string()
           .required(t('common.required_field'))
-          .min(8, t('common.password_min_length')),
+          .min(6, t('common.password_min_length')),
       }),
     [t]
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewProductSchema),
+    resolver: yupResolver(PasswordSchema),
+    defaultValues: {
+      password: '',
+    },
   });
 
-  const { handleSubmit, reset, setError } = methods;
+  const { handleSubmit, reset } = methods;
 
   useEffect(() => {
-    if (data?.username) {
-      reset(data);
-    }
-  }, [reset, data?.username]);
-
-  const onSubmit = handleSubmit((formValues) => {
-    setLoading(true);
-    UserApiEndpoints.changeUserPassword(`change-user-password-${data.id}`, {
-      new_password: formValues.password,
-      user_id: data.id,
-    })
-      .then((res) => {
-        enqueueSnackbar(t('users.password_popup.changed_successfully'));
-        handleClose();
-      })
-      .catch((error) => {
-        if (error?.response?.data?.error) {
-          enqueueSnackbar(error?.response?.data?.error, { variant: 'error' });
-          return;
-        } else {
-          const responseErrors = error.response.data;
-          setServerErrors(responseErrors, setError);
-          enqueueSnackbar(t('common.check_form_fields'), { variant: 'error' });
-          return;
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+    if (!data) {
+      reset({
+        password: '',
       });
+    }
+  }, [reset, data]);
+
+  const onSubmit = handleSubmit(async (formValues) => {
+    setLoading(true);
+
+    try {
+      const userId = data?._id || data?.id;
+
+      await UserApiEndpoints.changePassword({
+        _id: userId,
+        password: formValues.password,
+      });
+
+      enqueueSnackbar(t('users.password_popup.changed_successfully'), { variant: 'success' });
+      handleClose();
+    } catch (error) {
+      const errorMsg = error?.response?.data?.message || error?.message || t('common.toast_err');
+      enqueueSnackbar(errorMsg, { variant: 'error' });
+    } finally {
+      setLoading(false);
+    }
   });
 
   return {

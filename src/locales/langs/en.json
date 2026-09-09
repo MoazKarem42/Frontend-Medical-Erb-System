@@ -150,12 +150,14 @@
   "users": {
     "title": "Users",
     "new_user": "New User",
-    "search_placeholder": "Search by username, email, first/last name",
+    "search_placeholder": "Search by name and email",
     "sort_by": "Sort By",
     "direction": "Direction",
     "ascending": "Ascending",
     "descending": "Descending",
     "not_found": "No users found",
+    "password_popup_current_label":"Current Password" ,
+    "password_popup_new_label":"New Password" ,
     "toast": {
       "user_deactivated_toast": "User deactivated successfully",
       "user_reactivate_toast": "User reactivated successfully",
@@ -165,7 +167,9 @@
       "user": "User",
       "gender": "Gender",
       "email": "Email",
-      "status": "Status"
+      "status": "Status" ,
+      "role":"Role" ,
+      "phone":"Phone"
     },
     "gender": {
       "male": "Male",
@@ -185,15 +189,35 @@
       "is_active": "Active Status",
       "date_joined": "Date Joined"
     },
+    "filter_popup": {
+    "title": "Filter Users",
+    "fields": {
+      "role": {
+        "label": "Role",
+        "placeholder": "Select Role"
+      },
+      "status": {
+        "label": "Status",
+        "placeholder": "Select Status"
+      }
+    },
+    "buttons": {
+      "clear_all": "Clear All",
+      "cancel": "Cancel",
+      "filter": "Apply Filter"
+    }
+  },
     "actions": {
       "view_details": "View Details",
       "activate": "Activate",
       "assign_permission": "Assign Permission",
       "deactivate": "Deactivate",
       "edit": "Edit",
+      "delete":"Delete" ,
       "assign_to_group": "Assign to group",
       "change_password": "Change Password"
     },
+  
     "confirm": {
       "delete_title": "Delete Confirmation",
       "delete_message": "Are you sure want to delete this user?",
@@ -205,21 +229,18 @@
       "reactivate_message": "Are you sure you want to reactivate this user?",
       "yes_reactivate": "Yes, Reactivate"
     },
-    "form": {
-      "add_new_user": "Add New User",
-      "edit_user": "Edit User",
-      "assign_to_groups_title": "Assign to Groups",
-      "full_name": "Full Name",
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "gender": "Gender",
-      "assign_to_groups": "Assign to Groups",
-      "update_groups": "Update Groups",
-      "add_new_user_btn": "Add New user",
-      "user_created_successfully": "User created successfully",
-      "user_updated_successfully": "User updated successfully"
-    },
+ "form": {
+  "add_new_user": "Add New User",
+  "edit_user": "Edit User",
+  "name": "Name",
+  "email": "Email",
+  "phone": "Phone",
+  "password": "Password",
+  "role": "Role",
+  "add_new_user_btn": "Add New User",
+  "user_created_successfully": "User created successfully",
+  "user_updated_successfully": "User updated successfully"
+},
     "filter": {
       "search_placeholder": "Search by user name...",
       "sort_by_date": "Sort by date",
@@ -235,6 +256,12 @@
       "branches_label": "Branches",
       "departments_label": "Departments",
       "availability": "Availability",
+          "title": "User Details",
+    "branch": "Branch",
+    "last_login": "Last Login",
+    "password_changed_at": "Password Changed At",
+    "created_at": "Created At",
+    "updated_at": "Updated At" ,
       "days": {
         "saturday": "Saturday",
         "sunday": "Sunday",

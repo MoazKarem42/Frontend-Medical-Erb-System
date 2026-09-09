@@ -19,18 +19,23 @@ export function useUsersView() {
   const [searchValue, setSearchValue] = useState('');
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
+  const [filters, setFilters] = useState({
+    role: '',
+    isActive: '',
+  });
+
   const [sort, setSort] = useState({
     by: '',
     dir: 'asc',
   });
 
   const [modal, setModal] = useState({
-    type: null, // 'create' | 'edit' | 'details' | 'password' | 'permissions'
+    type: null, // 'create' | 'edit' | 'details' | 'password' | 'filter'
     data: null,
   });
 
   const [confirm, setConfirm] = useState({
-    type: null, // 'delete' | 'deactivate' | 'reactivate
+    type: null, // 'delete' | 'deactivate' | 'reactivate'
     data: null,
   });
 
@@ -45,13 +50,23 @@ export function useUsersView() {
 
   const closeConfirm = () => setConfirm({ type: null, data: null });
 
+  const updateFilters = (newFilters) => {
+    setFilters(newFilters);
+  };
+
+  const handleClearFilters = () => {
+    setFilters({
+      role: '',
+      isActive: '',
+    });
+  };
+
   // ---------------- actions ----------------
   const deactivateUserHandler = async () => {
     try {
       setLoading(true);
-      await UserApiEndpoints.deactivateUser(`deactivate-user-${confirm.data.id}`, {
-        user_id: confirm.data.id,
-      });
+      const userId = confirm.data._id || confirm.data.id;
+      await UserApiEndpoints.deactivateUser({ _id: userId });
       enqueueSnackbar(t('users.toast.user_deactivated_toast'));
       queryClient.invalidateQueries({ queryKey: ['all-users'] });
       closeConfirm();
@@ -65,16 +80,14 @@ export function useUsersView() {
   const reactivateUserHandler = async (user) => {
     try {
       setLoading(true);
-      UserApiEndpoints.reactivateUser(`reactivated-user-${user.id}`, {
-        user_id: user.id,
-      });
+      const userId = user._id || user.id;
+      await UserApiEndpoints.reactivateUser({ _id: userId });
 
       enqueueSnackbar(t('users.toast.user_reactivate_toast'));
       closeConfirm();
       queryClient.invalidateQueries({ queryKey: ['all-users'] });
     } catch (error) {
-      // console.log(error?.response, 'errrrr');
-      enqueueSnackbar(error?.response?.data?.error || t('common.toast_err') , {
+      enqueueSnackbar(error?.response?.data?.error || t('common.toast_err'), {
         variant: 'error',
       });
     } finally {
@@ -85,12 +98,13 @@ export function useUsersView() {
   const deleteUserHandler = async () => {
     try {
       setLoading(true);
-      await UserApiEndpoints.deleteUser(`delete-user-${confirm.data.id}`, {
-        user_id: confirm.data.id,
-      });
+      const userId = confirm.data._id || confirm.data.id;
+      await UserApiEndpoints.deleteUser({ _id: userId });
       enqueueSnackbar(t('users.toast.user_deleted_toast'));
       queryClient.invalidateQueries({ queryKey: ['all-users'] });
       closeConfirm();
+    } catch (e) {
+      enqueueSnackbar(t('common.toast_err'), { variant: 'error' });
     } finally {
       setLoading(false);
     }
@@ -105,6 +119,7 @@ export function useUsersView() {
     modal,
     confirm,
     loading,
+    filters,
     haveAddUserAccess: haveAccess(permissions.users.add),
 
     // setters
@@ -117,6 +132,8 @@ export function useUsersView() {
     closeModal,
     openConfirm,
     closeConfirm,
+    updateFilters,
+    handleClearFilters,
 
     // actions
     reactivateUserHandler,

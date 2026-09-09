@@ -3,7 +3,7 @@ import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
 
-//  components
+// components
 import Scrollbar from 'src/components/scrollbar';
 import {
   emptyRows,
@@ -14,22 +14,11 @@ import {
   TableSkeleton,
 } from 'src/components/table';
 
-//  hooks
-
 import UserTableRow from './user-table-row';
 import useUsersListView from '../../hooks/use-user-list';
 
 export default function UsersListView(props) {
-  const {
-    onEdit,
-    onViewDetails,
-    onPassword,
-    onPermissions,
-    onAssignToGroup,
-    onDeactivate,
-    onDelete,
-    onReactivate,
-  } = props;
+  const { onEdit, onViewDetails, onPassword, onDeactivate, onDelete, onReactivate } = props;
 
   const {
     TABLE_HEAD,
@@ -72,13 +61,11 @@ export default function UsersListView(props) {
                     tableData?.length > 0 &&
                     tableData?.map((row) => (
                       <UserTableRow
-                        key={row.id}
+                        key={row._id}
                         row={row}
                         onEdit={onEdit}
                         onViewDetails={onViewDetails}
                         onPassword={onPassword}
-                        onPermissions={onPermissions}
-                        onAssignToGroup={onAssignToGroup}
                         onDeactivate={onDeactivate}
                         onDelete={onDelete}
                         onReactivate={onReactivate}
