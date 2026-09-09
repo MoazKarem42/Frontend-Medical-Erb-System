@@ -8,6 +8,7 @@
   "mainMenu": "القائمة الرئيسية",
   "navigation": {
     "dashboard": "لوحة التحكم",
+    "clinics": "العيادات",
     "users": "المستخدمون",
     "groups": "المجموعات",
     "leads": "العملاء المحتملون",
@@ -39,6 +40,7 @@
   },
   "pages": {
     "app_title": "لوحة تحكم CRM: الرئيسية",
+    "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
     "communications_list_title": "لوحة التحكم: قائمة التواصل",
@@ -289,6 +291,82 @@
         "delete": "حذف",
         "other": "أخرى"
       }
+    }
+  },
+  "clinics": {
+    "title": "العيادات",
+    "new_clinic": "عيادة جديدة",
+    "search_placeholder": "البحث باسم العيادة...",
+    "not_found": "لم يتم العثور على عيادات",
+    "toast": {
+      "clinic_deactivated_toast": "تم إلغاء تفعيل العيادة بنجاح",
+      "clinic_reactivate_toast": "تمت إعادة تفعيل العيادة بنجاح",
+      "clinic_deleted_toast": "تم إلغاء تفعيل العيادة بنجاح"
+    },
+    "table": {
+      "clinic": "العيادة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "taxNumber": "الرقم الضريبي",
+      "status": "الحالة"
+    },
+    "status": {
+      "activated": "مفعل",
+      "deactivated": "معطل"
+    },
+    "filter_popup": {
+      "title": "تصفية العيادات",
+      "fields": {
+        "status": {
+          "label": "الحالة",
+          "placeholder": "اختر الحالة"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "activate": "تفعيل",
+      "deactivate": "إلغاء التفعيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "تأكيد الحذف",
+      "delete_message": "هل أنت متأكد من رغبتك في إلغاء تفعيل هذه العيادة؟",
+      "yes_delete": "نعم، حذف",
+      "deactivate_title": "إلغاء تفعيل العيادة",
+      "deactivate_message": "هل أنت متأكد من رغبتك في إلغاء تفعيل هذه العيادة؟",
+      "yes_deactivate": "نعم، إلغاء التفعيل",
+      "reactivate_title": "إعادة تفعيل العيادة",
+      "reactivate_message": "هل أنت متأكد من رغبتك في إعادة تفعيل هذه العيادة؟",
+      "yes_reactivate": "نعم، إعادة التفعيل"
+    },
+    "form": {
+      "add_new_clinic": "إضافة عيادة جديدة",
+      "edit_clinic": "تعديل العيادة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "taxNumber": "الرقم الضريبي",
+      "logo": "رابط الشعار",
+      "add_new_clinic_btn": "إضافة عيادة جديدة",
+      "clinic_created_successfully": "تم إنشاء العيادة بنجاح",
+      "clinic_updated_successfully": "تم تحديث العيادة بنجاح",
+      "phone_invalid": "رقم هاتف مصري غير صالح"
+    },
+    "details": {
+      "title": "تفاصيل العيادة",
+      "name": "اسم العيادة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "taxNumber": "الرقم الضريبي",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
     }
   },
   "content_publish": {

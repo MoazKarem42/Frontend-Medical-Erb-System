@@ -8,6 +8,7 @@
   "mainMenu": "Main Menu",
   "navigation": {
     "dashboard": "Dashboard",
+    "clinics": "Clinics",
     "users": "Users",
     "groups": "Groups",
     "leads": "Leads",
@@ -39,6 +40,7 @@
   },
   "pages": {
     "app_title": "CRM Dashboard: App",
+    "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
     "communications_list_title": "Dashboard: Communications List",
@@ -289,6 +291,82 @@
         "delete": "Delete",
         "other": "Other"
       }
+    }
+  },
+  "clinics": {
+    "title": "Clinics",
+    "new_clinic": "New Clinic",
+    "search_placeholder": "Search by clinic name...",
+    "not_found": "No clinics found",
+    "toast": {
+      "clinic_deactivated_toast": "Clinic deactivated successfully",
+      "clinic_reactivate_toast": "Clinic reactivated successfully",
+      "clinic_deleted_toast": "Clinic deactivated successfully"
+    },
+    "table": {
+      "clinic": "Clinic",
+      "email": "Email",
+      "phone": "Phone",
+      "taxNumber": "Tax Number",
+      "status": "Status"
+    },
+    "status": {
+      "activated": "Activated",
+      "deactivated": "Deactivated"
+    },
+    "filter_popup": {
+      "title": "Filter Clinics",
+      "fields": {
+        "status": {
+          "label": "Status",
+          "placeholder": "Select Status"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Confirmation",
+      "delete_message": "Are you sure you want to deactivate this clinic?",
+      "yes_delete": "Yes, Delete",
+      "deactivate_title": "Deactivate Clinic",
+      "deactivate_message": "Are you sure you want to deactivate this clinic?",
+      "yes_deactivate": "Yes, Deactivate",
+      "reactivate_title": "Reactivate Clinic",
+      "reactivate_message": "Are you sure you want to reactivate this clinic?",
+      "yes_reactivate": "Yes, Reactivate"
+    },
+    "form": {
+      "add_new_clinic": "Add New Clinic",
+      "edit_clinic": "Edit Clinic",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "taxNumber": "Tax Number",
+      "logo": "Logo URL",
+      "add_new_clinic_btn": "Add New Clinic",
+      "clinic_created_successfully": "Clinic created successfully",
+      "clinic_updated_successfully": "Clinic updated successfully",
+      "phone_invalid": "Invalid Egyptian phone number"
+    },
+    "details": {
+      "title": "Clinic Details",
+      "name": "Clinic Name",
+      "email": "Email",
+      "phone": "Phone",
+      "taxNumber": "Tax Number",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
     }
   },
   "content_publish": {

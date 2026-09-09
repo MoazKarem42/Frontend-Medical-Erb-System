@@ -10,6 +10,7 @@ import { LoadingScreen } from 'src/components/loading-screen';
 // ----------------------------------------------------------------------
 
 const UserListPage = lazy(() => import('src/pages/dashboard/user/list'));
+const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
 
 // ----------------------------------------------------------------------
 
@@ -26,6 +27,15 @@ export const dashboardRoutes = [
       </AuthGuard>
     ),
     children: [
+      {
+        path: 'clinics',
+        children: [
+          {
+            element: <ClinicListPage />,
+            index: true,
+          },
+        ],
+      },
       {
         path: 'users',
         children: [

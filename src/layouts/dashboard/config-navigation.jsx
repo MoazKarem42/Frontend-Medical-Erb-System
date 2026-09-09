@@ -62,6 +62,7 @@ const ICONS = {
 
   // Main Menu icons
   home: iconName('si:dashboard-line'),
+  clinics: iconName('solar:hospital-outline'),
   users: iconName('teenyicons:users-outline'),
   groups: iconName('ph:users-three'),
   appointments: iconName('ri:todo-line'),
@@ -81,6 +82,7 @@ const ICONS = {
 
   // Active icons
   homeActive: iconName('si:dashboard-fill'),
+  clinicsActive: iconName('solar:hospital-bold'),
   usersActive: iconName('teenyicons:users-solid'),
   groupsActive: iconName('ph:users-three-fill'),
   appointmentsActive: iconName('ri:todo-fill'),
@@ -114,6 +116,16 @@ const ICONS = {
 export function useNavData() {
   const { t } = useTranslate();
 
+  const clinicsList = useMemo(
+    () => ({
+      title: t('navigation.clinics'),
+      path: paths.dashboard.clinics.root,
+      icon: ICONS.clinics,
+      iconActive: ICONS.clinicsActive,
+    }),
+    [t]
+  );
+
   const usersList = useMemo(
     () => ({
       title: t('navigation.users'),
@@ -135,11 +147,12 @@ export function useNavData() {
             icon: ICONS.home,
             iconActive: ICONS.homeActive,
           },
+          ...(clinicsList ? [clinicsList] : []),
           ...(usersList ? [usersList] : []),
         ],
       },
     ],
-    [t, usersList]
+    [t, clinicsList, usersList]
   );
 
   return data;
