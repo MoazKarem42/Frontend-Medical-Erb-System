@@ -47,6 +47,8 @@
     "doctor_details_title": "Dashboard: Doctor Details",
     "patient_list_title": "Dashboard: Patient List",
     "patient_details_title": "Dashboard: Patient Details",
+    "appointment_list_title": "Dashboard: Appointment List",
+    "appointment_details_title": "Dashboard: Appointment Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -679,6 +681,138 @@
     "marital_status": {
       "single": "Single",
       "married": "Married"
+    }
+  },
+  "appointments": {
+    "title": "Appointments",
+    "new_appointment": "New Appointment",
+    "search_placeholder": "Search by patient or doctor name...",
+    "not_found": "No appointments found",
+    "toast": {
+      "appointment_created_toast": "Appointment created successfully",
+      "appointment_updated_toast": "Appointment updated successfully",
+      "appointment_cancelled_toast": "Appointment cancelled successfully"
+    },
+    "table": {
+      "appointment": "Appointment",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "date": "Date",
+      "time": "Time",
+      "duration": "Duration",
+      "type": "Type",
+      "fee": "Fee",
+      "status": "Status"
+    },
+    "filter_popup": {
+      "title": "Filter Appointments",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "doctor": {
+          "label": "Doctor",
+          "placeholder": "Select Doctor"
+        },
+        "patient": {
+          "label": "Patient",
+          "placeholder": "Select Patient"
+        },
+        "status": {
+          "label": "Status",
+          "placeholder": "Select Status"
+        },
+        "type": {
+          "label": "Type",
+          "placeholder": "Select Type"
+        },
+        "date": {
+          "label": "Date",
+          "placeholder": "Select Date"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "cancel": "Cancel Appointment"
+    },
+    "confirm": {
+      "cancel_title": "Cancel Appointment",
+      "cancel_message": "Are you sure you want to cancel this appointment?",
+      "yes_cancel": "Yes, Cancel"
+    },
+    "form": {
+      "add_new_appointment": "Add New Appointment",
+      "edit_appointment": "Edit Appointment",
+      "patient": "Patient",
+      "patient_placeholder": "Select Patient",
+      "doctor": "Doctor",
+      "doctor_placeholder": "Select Doctor",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "date": "Appointment Date",
+      "start_time": "Start Time",
+      "end_time": "End Time",
+      "duration": "Duration (Minutes)",
+      "type": "Appointment Type",
+      "type_placeholder": "Select Type",
+      "status": "Status",
+      "status_placeholder": "Select Status",
+      "fee": "Fee (EGP)",
+      "reason": "Reason for Visit",
+      "notes": "Notes",
+      "add_new_appointment_btn": "Book Appointment",
+      "appointment_created_successfully": "Appointment booked successfully",
+      "appointment_updated_successfully": "Appointment updated successfully",
+      "duration_min_5": "Duration must be at least 5 minutes",
+      "fee_min_0": "Fee cannot be negative",
+      "day_unavailable": "Selected doctor is not available on this day",
+      "time_unavailable": "Selected time is outside the doctor's working hours",
+      "doctor_schedule": "Doctor Schedule",
+      "working_hours": "Working Hours",
+      "working_days": "Working Days"
+    },
+    "details": {
+      "title": "Appointment Details",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "date": "Date",
+      "time": "Time",
+      "duration": "Duration",
+      "type": "Type",
+      "status": "Status",
+      "fee": "Fee",
+      "reason": "Reason",
+      "notes": "Notes",
+      "created_by": "Booked By",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
+    },
+    "status": {
+      "scheduled": "Scheduled",
+      "confirmed": "Confirmed",
+      "checked_in": "Checked In",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No Show"
+    },
+    "type": {
+      "consultation": "Consultation",
+      "follow_up": "Follow-Up",
+      "treatment": "Treatment",
+      "procedure": "Procedure",
+      "emergency": "Emergency",
+      "other": "Other"
     }
   },
 

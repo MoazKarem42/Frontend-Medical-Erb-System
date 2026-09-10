@@ -1,26 +1,16 @@
-import { Box, Typography, useTheme } from '@mui/material';
 import PropTypes from 'prop-types';
+
+import Box from '@mui/material/Box';
+import { useTheme } from '@mui/material';
+import Typography from '@mui/material/Typography';
+
 import Iconify from '../iconify';
 
-export default function Status({ status, statusLabel, sx, isDropdown = false, onClick }) {
-  // const renderStatueColor = status =>  {
-  //   switch ([approved].includes(status?.toLowerCase())) {
-  //     case ({
-  //       backgroundColor: '#E7F0D8',
-  //       color: 'success.mint',
-  //     }):
-
-  //       break;
-
-  //     default:
-  //       break;
-  //   }
-  // }
+export default function Status({ status, statusLabel, colorStyle, sx, isDropdown = false, onClick }) {
   const theme = useTheme();
 
-  const renderStatueColor = (status) => {
-    console.log('status?.toLowerCase()', status?.toLowerCase());
-    switch (status?.toLowerCase()) {
+  const renderStatueColor = (st) => {
+    switch (st?.toLowerCase()) {
       case 'activated':
       case 'new':
       case 'to_be_confirmed':
@@ -91,6 +81,7 @@ export default function Status({ status, statusLabel, sx, isDropdown = false, on
       case 'canceled':
       case 'failed':
       case 'rejected':
+      case 'emergency':
         return {
           borderColor: 'error.main',
           color: 'error.main',
@@ -99,6 +90,7 @@ export default function Status({ status, statusLabel, sx, isDropdown = false, on
 
       case 'completed':
       case 'approved':
+      case 'follow_up':
         return {
           borderColor: 'success.main',
           color: 'success.main',
@@ -106,29 +98,47 @@ export default function Status({ status, statusLabel, sx, isDropdown = false, on
         };
 
       case 'rescheduled':
+      case 'scheduled':
+      case 'consultation':
         return {
           borderColor: 'info.main',
           color: 'info.main',
           backgroundColor: 'info.light',
         };
 
-      case 'no_show':
-      case 'paused':
+      case 'confirmed':
         return {
-          borderColor: 'grey.700',
-          color: 'grey.700',
-          backgroundColor: 'system.greyLight',
+          borderColor: 'primary.main',
+          color: 'primary.main',
+          backgroundColor: 'primary.light',
         };
-      case 'scheduled':
+
+      case 'checked_in':
+      case 'treatment':
         return {
           borderColor: 'warning.main',
           color: 'warning.main',
           backgroundColor: 'warning.light',
         };
 
-      case 'in_progress':
-      case 'sending':
+      case 'no_show':
+      case 'paused':
+      case 'other':
+        return {
+          borderColor: 'grey.500',
+          color: theme.palette.grey[700] || 'grey.700',
+          backgroundColor: 'system.greyLight',
+        };
 
+      case 'in_progress':
+      case 'procedure':
+        return {
+          borderColor: 'secondary.main',
+          color: 'secondary.main',
+          backgroundColor: 'secondary.light',
+        };
+
+      case 'sending':
         return {
           borderColor: 'system.pink',
           color: 'system.pink',
@@ -158,22 +168,31 @@ export default function Status({ status, statusLabel, sx, isDropdown = false, on
         };
 
       default:
-        break;
+        return {
+          borderColor: 'grey.500',
+          color: 'text.secondary',
+          backgroundColor: 'system.greyLight',
+        };
     }
   };
+
+  const computedStyle = colorStyle || renderStatueColor(status);
 
   return (
     <Box
       onClick={onClick}
       display="flex"
       alignItems="center"
+      justifyContent="center"
       sx={{
-        ...renderStatueColor(status),
+        ...computedStyle,
         width: 'fit-content',
         p: '.08rem .5rem',
+        minWidth:'120px',
         borderRadius: '6px',
         border: '1px solid currentColor',
-        cursor: isDropdown && 'pointer',
+        cursor: isDropdown ? 'pointer' : 'default',
+        userSelect: 'none',
         ...sx,
       }}
     >
@@ -193,4 +212,9 @@ export default function Status({ status, statusLabel, sx, isDropdown = false, on
 
 Status.propTypes = {
   status: PropTypes.string,
+  statusLabel: PropTypes.node,
+  colorStyle: PropTypes.object,
+  sx: PropTypes.object,
+  isDropdown: PropTypes.bool,
+  onClick: PropTypes.func,
 };

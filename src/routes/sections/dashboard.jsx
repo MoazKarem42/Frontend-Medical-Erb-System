@@ -1,10 +1,9 @@
-import { Children, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { AuthGuard } from 'src/auth/guard';
 import DashboardLayout from 'src/layouts/dashboard';
 
-import PrivateRoute from '@/components/private-route';
 import { LoadingScreen } from 'src/components/loading-screen';
 
 // ----------------------------------------------------------------------
@@ -14,6 +13,8 @@ const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
 const BranchListPage = lazy(() => import('src/pages/dashboard/branch/list'));
 const DoctorListPage = lazy(() => import('src/pages/dashboard/doctor/list'));
 const PatientListPage = lazy(() => import('src/pages/dashboard/patient/list'));
+const AppointmentListPage = lazy(() => import('src/pages/dashboard/appointment/list'));
+const AppointmentViewPage = lazy(() => import('src/pages/dashboard/appointment/view'));
 
 // ----------------------------------------------------------------------
 
@@ -63,6 +64,19 @@ export const dashboardRoutes = [
           {
             element: <PatientListPage />,
             index: true,
+          },
+        ],
+      },
+      {
+        path: 'appointments',
+        children: [
+          {
+            element: <AppointmentListPage />,
+            index: true,
+          },
+          {
+            path: ':id',
+            element: <AppointmentViewPage />,
           },
         ],
       },

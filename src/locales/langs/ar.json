@@ -47,6 +47,8 @@
     "doctor_details_title": "لوحة التحكم: تفاصيل الطبيب",
     "patient_list_title": "لوحة التحكم: قائمة المرضى",
     "patient_details_title": "لوحة التحكم: تفاصيل المريض",
+    "appointment_list_title": "لوحة التحكم: قائمة المواعيد",
+    "appointment_details_title": "لوحة التحكم: تفاصيل الموعد",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -678,6 +680,138 @@
     "marital_status": {
       "single": "أعزب",
       "married": "متزوج"
+    }
+  },
+  "appointments": {
+    "title": "المواعيد",
+    "new_appointment": "موعد جديد",
+    "search_placeholder": "البحث باسم المريض أو الطبيب...",
+    "not_found": "لم يتم العثور على مواعيد",
+    "toast": {
+      "appointment_created_toast": "تم حجز الموعد بنجاح",
+      "appointment_updated_toast": "تم تحديث بيانات الموعد بنجاح",
+      "appointment_cancelled_toast": "تم إلغاء الموعد بنجاح"
+    },
+    "table": {
+      "appointment": "الموعد",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "duration": "المدة",
+      "type": "نوع الكشف",
+      "fee": "الرسوم",
+      "status": "الحالة"
+    },
+    "filter_popup": {
+      "title": "تصفية المواعيد",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "doctor": {
+          "label": "الطبيب",
+          "placeholder": "اختر الطبيب"
+        },
+        "patient": {
+          "label": "المريض",
+          "placeholder": "اختر المريض"
+        },
+        "status": {
+          "label": "الحالة",
+          "placeholder": "اختر الحالة"
+        },
+        "type": {
+          "label": "النوع",
+          "placeholder": "اختر النوع"
+        },
+        "date": {
+          "label": "التاريخ",
+          "placeholder": "اختر التاريخ"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "cancel": "إلغاء الموعد"
+    },
+    "confirm": {
+      "cancel_title": "إلغاء الموعد",
+      "cancel_message": "هل أنت متأكد من رغبتك في إلغاء هذا الموعد؟",
+      "yes_cancel": "نعم، إلغاء"
+    },
+    "form": {
+      "add_new_appointment": "حجز موعد جديد",
+      "edit_appointment": "تعديل بيانات الموعد",
+      "patient": "المريض",
+      "patient_placeholder": "اختر المريض",
+      "doctor": "الطبيب",
+      "doctor_placeholder": "اختر الطبيب",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "date": "تاريخ الموعد",
+      "start_time": "وقت البدء",
+      "end_time": "وقت الانتهاء",
+      "duration": "المدة (بالدقائق)",
+      "type": "نوع الحجز",
+      "type_placeholder": "اختر نوع الحجز",
+      "status": "الحالة",
+      "status_placeholder": "اختر الحالة",
+      "fee": "الرسوم (جنيه)",
+      "reason": "سبب الزيارة",
+      "notes": "ملاحظات",
+      "add_new_appointment_btn": "تأكيد الحجز",
+      "appointment_created_successfully": "تم تسجيل الموعد بنجاح",
+      "appointment_updated_successfully": "تم تحديث بيانات الموعد بنجاح",
+      "duration_min_5": "يجب أن تكون المدة 5 دقائق على الأقل",
+      "fee_min_0": "لا يمكن أن تكون الرسوم سالبة",
+      "day_unavailable": "الطبيب المحدد غير متاح في هذا اليوم",
+      "time_unavailable": "الوقت المحدد خارج ساعات عمل الطبيب",
+      "doctor_schedule": "جدول مواعيد الطبيب",
+      "working_hours": "ساعات العمل",
+      "working_days": "أيام العمل"
+    },
+    "details": {
+      "title": "تفاصيل الموعد",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "duration": "المدة",
+      "type": "النوع",
+      "status": "الحالة",
+      "fee": "الرسوم",
+      "reason": "سبب الزيارة",
+      "notes": "ملاحظات",
+      "created_by": "تم الحجز بواسطة",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
+    },
+    "status": {
+      "scheduled": "مجدول",
+      "confirmed": "مؤكد",
+      "checked_in": "حضر",
+      "in_progress": "قيد الكشف",
+      "completed": "مكتمل",
+      "cancelled": "ملغي",
+      "no_show": "لم يحضر"
+    },
+    "type": {
+      "consultation": "كشف",
+      "follow_up": "إعادة",
+      "treatment": "علاج",
+      "procedure": "إجراء طبي",
+      "emergency": "طوارئ",
+      "other": "أخرى"
     }
   },
 

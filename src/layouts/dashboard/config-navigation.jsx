@@ -160,6 +160,16 @@ export function useNavData() {
     [t]
   );
 
+  const appointmentsList = useMemo(
+    () => ({
+      title: t('navigation.appointments'),
+      path: paths.dashboard.appointments.root,
+      icon: ICONS.appointments,
+      iconActive: ICONS.appointmentsActive,
+    }),
+    [t]
+  );
+
   const usersList = useMemo(
     () => ({
       title: t('navigation.users'),
@@ -186,10 +196,11 @@ export function useNavData() {
           ...(branchesList ? [branchesList] : []),
           ...(doctorsList ? [doctorsList] : []),
           ...(patientsList ? [patientsList] : []),
+          ...(appointmentsList ? [appointmentsList] : []),
         ],
       },
     ],
-    [t, clinicsList, branchesList, doctorsList, patientsList, usersList]
+    [t, clinicsList, branchesList, doctorsList, patientsList, appointmentsList, usersList]
   );
 
   return data;

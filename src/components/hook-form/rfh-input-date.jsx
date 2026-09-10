@@ -32,6 +32,8 @@ export default function RHFDate(props) {
     showTimeSelect,
     minTime,
     maxTime,
+    filterDate,
+    filterTime,
     showTimeSelectOnly,
     dateFormat,
     size = 'medium',
@@ -109,6 +111,8 @@ export default function RHFDate(props) {
                   endDate={endDate}
                   minTime={minTime}
                   maxTime={maxTime}
+                  filterDate={filterDate}
+                  filterTime={filterTime}
                   disabled={disabled}
                   onChange={(val) => {
                     onChange(val);
