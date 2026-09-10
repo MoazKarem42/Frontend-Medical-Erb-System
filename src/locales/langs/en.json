@@ -17,6 +17,7 @@
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
+    "patients": "Patients",
     "assignees": "Assignees",
     "communication": "Communication",
     "content_publish": "Content publish",
@@ -44,6 +45,8 @@
     "branch_list_title": "Dashboard: Branch List",
     "doctor_list_title": "Dashboard: Doctor List",
     "doctor_details_title": "Dashboard: Doctor Details",
+    "patient_list_title": "Dashboard: Patient List",
+    "patient_details_title": "Dashboard: Patient Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -577,6 +580,105 @@
     "status": {
       "active": "Active",
       "inactive": "Inactive"
+    }
+  },
+  "patients": {
+    "title": "Patients",
+    "new_patient": "New Patient",
+    "search_placeholder": "Search by patient name...",
+    "not_found": "No patients found",
+    "toast": {
+      "patient_created_toast": "Patient created successfully",
+      "patient_updated_toast": "Patient updated successfully",
+      "patient_deleted_toast": "Patient deleted successfully"
+    },
+    "table": {
+      "patient": "Patient",
+      "branch": "Branch",
+      "phone": "Phone",
+      "email": "Email",
+      "gender": "Gender",
+      "date_of_birth": "Date of Birth",
+      "age": "Age",
+      "marital_status": "Marital Status",
+      "national_id": "National ID",
+      "created_by": "Created By"
+    },
+    "filter_popup": {
+      "title": "Filter Patients",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Patient",
+      "delete_message": "Are you sure you want to permanently delete this patient? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_patient": "Add New Patient",
+      "edit_patient": "Edit Patient",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "name": "Patient Name",
+      "phone": "Phone",
+      "email": "Email",
+      "gender": "Gender",
+      "gender_placeholder": "Select Gender",
+      "male": "Male",
+      "female": "Female",
+      "date_of_birth": "Date of Birth",
+      "marital_status": "Marital Status",
+      "marital_status_placeholder": "Select Marital Status",
+      "single": "Single",
+      "married": "Married",
+      "national_id": "National ID",
+      "address": "Address",
+      "notes": "Notes",
+      "photo": "Patient Photo",
+      "add_new_patient_btn": "Add New Patient",
+      "patient_created_successfully": "Patient created successfully",
+      "patient_updated_successfully": "Patient updated successfully",
+      "phone_invalid": "Invalid Egyptian phone number",
+      "national_id_invalid": "National ID must be exactly 14 digits"
+    },
+    "details": {
+      "title": "Patient Details",
+      "name": "Patient Name",
+      "branch": "Branch",
+      "phone": "Phone",
+      "email": "Email",
+      "gender": "Gender",
+      "date_of_birth": "Date of Birth",
+      "age": "Age",
+      "marital_status": "Marital Status",
+      "national_id": "National ID",
+      "address": "Address",
+      "notes": "Notes",
+      "created_by": "Created By",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "marital_status": {
+      "single": "Single",
+      "married": "Married"
     }
   },
 

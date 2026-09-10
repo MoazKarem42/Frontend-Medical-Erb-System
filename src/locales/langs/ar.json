@@ -17,6 +17,7 @@
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
+    "patients": "المرضى",
     "assignees": "المُعيَّنون",
     "communication": "التواصل",
     "content_publish": "نشر المحتوى",
@@ -44,6 +45,8 @@
     "branch_list_title": "لوحة التحكم: قائمة الفروع",
     "doctor_list_title": "لوحة التحكم: قائمة الأطباء",
     "doctor_details_title": "لوحة التحكم: تفاصيل الطبيب",
+    "patient_list_title": "لوحة التحكم: قائمة المرضى",
+    "patient_details_title": "لوحة التحكم: تفاصيل المريض",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -576,6 +579,105 @@
     "status": {
       "active": "نشط",
       "inactive": "غير نشط"
+    }
+  },
+  "patients": {
+    "title": "المرضى",
+    "new_patient": "مريض جديد",
+    "search_placeholder": "البحث باسم المريض...",
+    "not_found": "لم يتم العثور على مرضى",
+    "toast": {
+      "patient_created_toast": "تمت إضافة المريض بنجاح",
+      "patient_updated_toast": "تم تحديث بيانات المريض بنجاح",
+      "patient_deleted_toast": "تم حذف المريض بنجاح"
+    },
+    "table": {
+      "patient": "المريض",
+      "branch": "الفرع",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "gender": "الجنس",
+      "date_of_birth": "تاريخ الميلاد",
+      "age": "العمر",
+      "marital_status": "الحالة الاجتماعية",
+      "national_id": "الرقم القومي",
+      "created_by": "أضيف بواسطة"
+    },
+    "filter_popup": {
+      "title": "تصفية المرضى",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "حذف المريض",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذا المريض نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، حذف"
+    },
+    "form": {
+      "add_new_patient": "إضافة مريض جديد",
+      "edit_patient": "تعديل بيانات المريض",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "name": "اسم المريض",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "gender": "الجنس",
+      "gender_placeholder": "اختر الجنس",
+      "male": "ذكر",
+      "female": "أنثى",
+      "date_of_birth": "تاريخ الميلاد",
+      "marital_status": "الحالة الاجتماعية",
+      "marital_status_placeholder": "اختر الحالة الاجتماعية",
+      "single": "أعزب",
+      "married": "متزوج",
+      "national_id": "الرقم القومي",
+      "address": "العنوان",
+      "notes": "ملاحظات",
+      "photo": "صورة المريض",
+      "add_new_patient_btn": "إضافة مريض",
+      "patient_created_successfully": "تمت إضافة المريض بنجاح",
+      "patient_updated_successfully": "تم تحديث بيانات المريض بنجاح",
+      "phone_invalid": "رقم هاتف مصري غير صالح",
+      "national_id_invalid": "يجب أن يتكون الرقم القومي من 14 رقمًا بالضبط"
+    },
+    "details": {
+      "title": "تفاصيل المريض",
+      "name": "اسم المريض",
+      "branch": "الفرع",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "gender": "الجنس",
+      "date_of_birth": "تاريخ الميلاد",
+      "age": "العمر",
+      "marital_status": "الحالة الاجتماعية",
+      "national_id": "الرقم القومي",
+      "address": "العنوان",
+      "notes": "ملاحظات",
+      "created_by": "أضيف بواسطة",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
+    },
+    "gender": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "marital_status": {
+      "single": "أعزب",
+      "married": "متزوج"
     }
   },
 

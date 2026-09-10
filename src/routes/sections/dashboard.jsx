@@ -13,6 +13,7 @@ const UserListPage = lazy(() => import('src/pages/dashboard/user/list'));
 const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
 const BranchListPage = lazy(() => import('src/pages/dashboard/branch/list'));
 const DoctorListPage = lazy(() => import('src/pages/dashboard/doctor/list'));
+const PatientListPage = lazy(() => import('src/pages/dashboard/patient/list'));
 
 // ----------------------------------------------------------------------
 
@@ -52,6 +53,15 @@ export const dashboardRoutes = [
         children: [
           {
             element: <DoctorListPage />,
+            index: true,
+          },
+        ],
+      },
+      {
+        path: 'patients',
+        children: [
+          {
+            element: <PatientListPage />,
             index: true,
           },
         ],
