@@ -10,8 +10,8 @@ import { mainCardStyle } from 'src/shared';
 import Iconify from 'src/components/iconify';
 
 import TypesDropdown from '../../types-dropdown';
-import useAppointmentCard from '../../hooks/use-appointment-card';
 import StatusDropdownAction from '../../status-dropdown-action';
+import useAppointmentCard from '../../hooks/use-appointment-card';
 import AppointmentDropdownActions from '../../appointment-dropdown-actions';
 
 const AppointmentCard = ({ row, onEdit, onViewDetails, onDelete }) => {

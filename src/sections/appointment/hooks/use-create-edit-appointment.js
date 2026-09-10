@@ -119,7 +119,73 @@ export default function useAppointmentCreateEditPopup({ handleClose, open, data 
     [t]
   );
 
+  // Yup validation schema with doctor schedule enforcement
+  const AppointmentSchema = useMemo(
+    () =>
+      Yup.object().shape({
+        patient: Yup.string().required(t('common.required_field')),
+        doctor: Yup.string().required(t('common.required_field')),
+        branch: Yup.string().required(t('common.required_field')),
+        room: Yup.string().nullable().notRequired(),
+        date: Yup.mixed()
+          .required(t('common.required_field'))
+          .test(
+            'is-working-day',
+            t('appointments.form.day_unavailable') || 'Selected doctor is not available on this day',
+            function testWorkingDay(val) {
+              const docId = this.parent.doctor;
+              if (!val || !docId || !doctorsResponse?.data) return true;
+              const doc = doctorsResponse.data.find((d) => (d._id || d.id) === docId);
+              if (!doc?.workingDays?.length) return true;
+              const dayIndex = dayjs(val).toDate().getDay();
+              const dayName = DAY_NAMES[dayIndex];
+              const allowedDays = doc.workingDays.map((d) => String(d).toLowerCase());
+              return allowedDays.includes(dayName);
+            }
+          ),
+        startTime: Yup.mixed()
+          .required(t('common.required_field'))
+          .test(
+            'is-within-working-hours',
+            t('appointments.form.time_unavailable') || 'Selected time is outside the doctor\'s working hours',
+            function testWorkingHours(val) {
+              const docId = this.parent.doctor;
+              if (!val || !docId || !doctorsResponse?.data) return true;
+              const doc = doctorsResponse.data.find((d) => (d._id || d.id) === docId);
+              if (!doc?.workStartTime && !doc?.workEndTime) return true;
+              const parsed = parseTimeStringToDate(val);
+              if (!parsed) return true;
+              const tMinutes = dayjs(parsed).hour() * 60 + dayjs(parsed).minute();
+              if (doc.workStartTime) {
+                const [sH, sM] = doc.workStartTime.split(':').map(Number);
+                if (tMinutes < sH * 60 + sM) return false;
+              }
+              if (doc.workEndTime) {
+                const [eH, eM] = doc.workEndTime.split(':').map(Number);
+                if (tMinutes > eH * 60 + eM) return false;
+              }
+              return true;
+            }
+          ),
+        endTime: Yup.mixed().nullable().notRequired(),
+        duration: Yup.number()
+          .min(5, t('appointments.form.duration_min_5') || 'Duration must be at least 5 minutes')
+          .typeError(t('common.invalid_number') || 'Invalid number'),
+        type: Yup.string().required(t('common.required_field')),
+        status: Yup.string().required(t('common.required_field')),
+        fee: Yup.number()
+          .min(0, t('appointments.form.fee_min_0') || 'Fee cannot be negative')
+          .nullable()
+          .notRequired()
+          .typeError(t('common.invalid_number') || 'Invalid number'),
+        reason: Yup.string().nullable().notRequired(),
+        notes: Yup.string().nullable().notRequired(),
+      }),
+    [t, doctorsResponse]
+  );
+
   const methods = useForm({
+    resolver: yupResolver(AppointmentSchema),
     defaultValues: {
       patient: '',
       doctor: '',
@@ -209,54 +275,6 @@ export default function useAppointmentCreateEditPopup({ handleClose, open, data 
     return parseTimeStringToDate(selectedDoctor.workEndTime);
   }, [selectedDoctor?.workEndTime]);
 
-  // Yup validation schema with doctor schedule enforcement
-  const AppointmentSchema = useMemo(
-    () =>
-      Yup.object().shape({
-        patient: Yup.string().required(t('common.required_field')),
-        doctor: Yup.string().required(t('common.required_field')),
-        branch: Yup.string().required(t('common.required_field')),
-        room: Yup.string().nullable().notRequired(),
-        date: Yup.mixed()
-          .required(t('common.required_field'))
-          .test(
-            'is-working-day',
-            t('appointments.form.day_unavailable') || 'Selected doctor is not available on this day',
-            (val) => {
-              if (!val || !selectedDoctor?.workingDays?.length) return true;
-              const d = dayjs(val).toDate();
-              return isDayAvailable(d);
-            }
-          ),
-        startTime: Yup.mixed()
-          .required(t('common.required_field'))
-          .test(
-            'is-within-working-hours',
-            t('appointments.form.time_unavailable') || 'Selected time is outside the doctor\'s working hours',
-            (val) => {
-              if (!val || (!selectedDoctor?.workStartTime && !selectedDoctor?.workEndTime)) return true;
-              const parsed = parseTimeStringToDate(val);
-              if (!parsed) return true;
-              return isTimeAvailable(parsed);
-            }
-          ),
-        endTime: Yup.mixed().nullable().notRequired(),
-        duration: Yup.number()
-          .min(5, t('appointments.form.duration_min_5') || 'Duration must be at least 5 minutes')
-          .typeError(t('common.invalid_number') || 'Invalid number'),
-        type: Yup.string().required(t('common.required_field')),
-        status: Yup.string().required(t('common.required_field')),
-        fee: Yup.number()
-          .min(0, t('appointments.form.fee_min_0') || 'Fee cannot be negative')
-          .nullable()
-          .notRequired()
-          .typeError(t('common.invalid_number') || 'Invalid number'),
-        reason: Yup.string().nullable().notRequired(),
-        notes: Yup.string().nullable().notRequired(),
-      }),
-    [t, selectedDoctor, isDayAvailable, isTimeAvailable]
-  );
-
   // Auto-fill branch & fee when doctor is selected
   useEffect(() => {
     if (!selectedDoctor) return;
@@ -292,7 +310,7 @@ export default function useAppointmentCreateEditPopup({ handleClose, open, data 
       if (currentDate) {
         const dateObj = dayjs(currentDate).toDate();
         if (!isDayAvailable(dateObj)) {
-          let nextDay = dayjs(currentDate);
+          const nextDay = dayjs(currentDate);
           for (let i = 1; i <= 7; i += 1) {
             const candidate = nextDay.add(i, 'day');
             if (isDayAvailable(candidate.toDate())) {
