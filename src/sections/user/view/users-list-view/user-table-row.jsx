@@ -7,6 +7,7 @@ import PropTypes from 'prop-types';
 // from components
 import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import Status from 'src/components/status/Status';
+import Iconify from 'src/components/iconify';
 import UseDropdownActions from '../../user-dropdown-actions';
 import useUserTableRow from '../../hooks/use-table-row';
 
@@ -25,7 +26,7 @@ export default function UserTableRow({
     name,
     avatar,
     email,
-    phone ,
+    phone,
     role,
     isActive,
     loading,
@@ -45,7 +46,20 @@ export default function UserTableRow({
           sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
           onClick={() => onViewDetails(row)}
         >
-          <Avatar alt={name} src={avatar ?? '/public/assets/avatar.jpg'} sx={{ mr: 2 }} />
+          <Avatar
+            alt={name}
+            src={typeof avatar === 'string' ? avatar : undefined}
+            sx={{
+              mr: 2,
+              width: 36,
+              height: 36,
+              borderRadius: 1,
+              bgcolor: 'primary.lighter',
+              color: 'primary.main',
+            }}
+          >
+            <Iconify icon="solar:user-bold" width={20} />
+          </Avatar>
           {name || "~"}
         </TableCell>
         <TableCell>{email || "~"}</TableCell>

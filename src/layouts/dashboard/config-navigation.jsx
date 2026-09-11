@@ -68,6 +68,7 @@ const ICONS = {
   users: iconName('teenyicons:users-outline'),
   groups: iconName('ph:users-three'),
   appointments: iconName('ri:todo-line'),
+  prescriptions: iconName('healthicons:rx-outline'),
   assignees: iconName('clarity:assign-user-line'),
   branches: iconName('fluent:branch-16-regular'),
 
@@ -90,6 +91,7 @@ const ICONS = {
   usersActive: iconName('teenyicons:users-solid'),
   groupsActive: iconName('ph:users-three-fill'),
   appointmentsActive: iconName('ri:todo-fill'),
+  prescriptionsActive: iconName('healthicons:rx'),
   leadsActive: iconName('icon-park-solid:appointment'),
   customersActive: iconName('tabler:users-group'),
   branchesActive: iconName('fluent:branch-16-filled'),
@@ -170,6 +172,16 @@ export function useNavData() {
     [t]
   );
 
+  const prescriptionsList = useMemo(
+    () => ({
+      title: t('navigation.prescriptions'),
+      path: paths.dashboard.prescriptions.root,
+      icon: ICONS.prescriptions,
+      iconActive: ICONS.prescriptionsActive,
+    }),
+    [t]
+  );
+
   const usersList = useMemo(
     () => ({
       title: t('navigation.users'),
@@ -197,10 +209,11 @@ export function useNavData() {
           ...(doctorsList ? [doctorsList] : []),
           ...(patientsList ? [patientsList] : []),
           ...(appointmentsList ? [appointmentsList] : []),
+          ...(prescriptionsList ? [prescriptionsList] : []),
         ],
       },
     ],
-    [t, clinicsList, branchesList, doctorsList, patientsList, appointmentsList, usersList]
+    [t, clinicsList, branchesList, doctorsList, patientsList, appointmentsList, prescriptionsList, usersList]
   );
 
   return data;

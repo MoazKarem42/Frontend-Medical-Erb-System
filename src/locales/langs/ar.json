@@ -14,6 +14,7 @@
     "leads": "العملاء المحتملون",
     "customers": "العملاء",
     "appointments": "المواعيد",
+    "prescriptions": "الروشتات الطبية",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -49,6 +50,8 @@
     "patient_details_title": "لوحة التحكم: تفاصيل المريض",
     "appointment_list_title": "لوحة التحكم: قائمة المواعيد",
     "appointment_details_title": "لوحة التحكم: تفاصيل الموعد",
+    "prescription_list_title": "لوحة التحكم: قائمة الروشتات",
+    "prescription_details_title": "لوحة التحكم: تفاصيل الروشتة",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -812,6 +815,114 @@
       "procedure": "إجراء طبي",
       "emergency": "طوارئ",
       "other": "أخرى"
+    }
+  },
+
+  "prescriptions": {
+    "title": "الروشتات الطبية",
+    "new_prescription": "روشتة جديدة",
+    "search_placeholder": "البحث باسم المريض أو الطبيب...",
+    "not_found": "لم يتم العثور على روشتات",
+    "toast": {
+      "prescription_created_toast": "تم إنشاء الروشتة بنجاح",
+      "prescription_updated_toast": "تم تحديث الروشتة بنجاح",
+      "prescription_deleted_toast": "تم حذف الروشتة بنجاح",
+      "whatsapp_sent_toast": "تم إرسال الروشتة عبر واتساب بنجاح",
+      "pdf_generated_toast": "تم إنشاء ملف PDF للروشتة بنجاح"
+    },
+    "table": {
+      "prescription": "الروشتة",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "prescription_date": "تاريخ الروشتة",
+      "medicines": "الأدوية",
+      "medicines_count": "{{count}} أدوية"
+    },
+    "filter_popup": {
+      "title": "تصفية الروشتات",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "doctor": {
+          "label": "الطبيب",
+          "placeholder": "اختر الطبيب"
+        },
+        "patient": {
+          "label": "المريض",
+          "placeholder": "اختر المريض"
+        },
+        "date": {
+          "label": "تاريخ الروشتة",
+          "placeholder": "اختر التاريخ"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف الروشتة",
+      "download_pdf": "تحميل PDF",
+      "view_pdf": "معاينة PDF",
+      "send_whatsapp": "إرسال عبر واتساب"
+    },
+    "confirm": {
+      "delete_title": "حذف الروشتة",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذه الروشتة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، حذف"
+    },
+    "form": {
+      "add_new_prescription": "إضافة روشتة جديدة",
+      "edit_prescription": "تعديل الروشتة",
+      "patient": "المريض",
+      "patient_placeholder": "اختر المريض",
+      "doctor": "الطبيب",
+      "doctor_placeholder": "اختر الطبيب",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "prescription_date": "تاريخ الروشتة",
+      "medicines": "الأدوية",
+      "add_medicine": "إضافة دواء",
+      "remove_medicine": "حذف",
+      "medicine_name": "اسم الدواء",
+      "medicine_name_placeholder": "أدخل اسم الدواء",
+      "times_per_day": "عدد المرات يومياً",
+      "at_least_one_medicine": "يجب أن تحتوي الروشتة على دواء واحد على الأقل",
+      "medicine_name_required": "اسم الدواء مطلوب",
+      "times_per_day_min": "عدد المرات يجب أن يكون 1 على الأقل",
+      "add_new_prescription_btn": "إنشاء الروشتة",
+      "prescription_created_successfully": "تم إنشاء الروشتة بنجاح",
+      "prescription_updated_successfully": "تم تحديث الروشتة بنجاح"
+    },
+    "details": {
+      "title": "تفاصيل الروشتة",
+      "prescription_id": "رقم الروشتة",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "date": "تاريخ الروشتة",
+      "medicines": "الأدوية الموصوفة",
+      "medicine_name": "اسم الدواء",
+      "times_per_day": "عدد المرات يومياً",
+      "times_daily": "{{count}} مرات يومياً",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
+    },
+    "whatsapp_dialog": {
+      "title": "إرسال الروشتة عبر واتساب",
+      "description": "إرسال تفاصيل الروشتة مباشرة إلى هاتف المريض أو رقم مخصص عبر واتساب.",
+      "phone_label": "رقم هاتف واتساب",
+      "phone_placeholder": "مثال: +201012345678",
+      "phone_required": "رقم الهاتف مطلوب",
+      "send_button": "إرسال عبر واتساب",
+      "open_chat": "فتح محادثة واتساب"
     }
   },
 

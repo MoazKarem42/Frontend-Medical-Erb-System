@@ -15,6 +15,8 @@ const DoctorListPage = lazy(() => import('src/pages/dashboard/doctor/list'));
 const PatientListPage = lazy(() => import('src/pages/dashboard/patient/list'));
 const AppointmentListPage = lazy(() => import('src/pages/dashboard/appointment/list'));
 const AppointmentViewPage = lazy(() => import('src/pages/dashboard/appointment/view'));
+const PrescriptionListPage = lazy(() => import('src/pages/dashboard/prescription/list'));
+const PrescriptionViewPage = lazy(() => import('src/pages/dashboard/prescription/view'));
 
 // ----------------------------------------------------------------------
 
@@ -77,6 +79,19 @@ export const dashboardRoutes = [
           {
             path: ':id',
             element: <AppointmentViewPage />,
+          },
+        ],
+      },
+      {
+        path: 'prescriptions',
+        children: [
+          {
+            element: <PrescriptionListPage />,
+            index: true,
+          },
+          {
+            path: ':id',
+            element: <PrescriptionViewPage />,
           },
         ],
       },

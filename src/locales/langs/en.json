@@ -14,6 +14,7 @@
     "leads": "Leads",
     "customers": "Customers",
     "appointments": "Appointments",
+    "prescriptions": "Prescriptions",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -49,6 +50,8 @@
     "patient_details_title": "Dashboard: Patient Details",
     "appointment_list_title": "Dashboard: Appointment List",
     "appointment_details_title": "Dashboard: Appointment Details",
+    "prescription_list_title": "Dashboard: Prescription List",
+    "prescription_details_title": "Dashboard: Prescription Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -813,6 +816,114 @@
       "procedure": "Procedure",
       "emergency": "Emergency",
       "other": "Other"
+    }
+  },
+
+  "prescriptions": {
+    "title": "Prescriptions",
+    "new_prescription": "New Prescription",
+    "search_placeholder": "Search by patient or doctor name...",
+    "not_found": "No prescriptions found",
+    "toast": {
+      "prescription_created_toast": "Prescription created successfully",
+      "prescription_updated_toast": "Prescription updated successfully",
+      "prescription_deleted_toast": "Prescription deleted successfully",
+      "whatsapp_sent_toast": "Prescription sent via WhatsApp successfully",
+      "pdf_generated_toast": "Prescription PDF generated successfully"
+    },
+    "table": {
+      "prescription": "Prescription",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "prescription_date": "Prescription Date",
+      "medicines": "Medicines",
+      "medicines_count": "{{count}} Medicines"
+    },
+    "filter_popup": {
+      "title": "Filter Prescriptions",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "doctor": {
+          "label": "Doctor",
+          "placeholder": "Select Doctor"
+        },
+        "patient": {
+          "label": "Patient",
+          "placeholder": "Select Patient"
+        },
+        "date": {
+          "label": "Prescription Date",
+          "placeholder": "Select Date"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete Prescription",
+      "download_pdf": "Download PDF",
+      "view_pdf": "View PDF",
+      "send_whatsapp": "Send via WhatsApp"
+    },
+    "confirm": {
+      "delete_title": "Delete Prescription",
+      "delete_message": "Are you sure you want to permanently delete this prescription? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_prescription": "Add New Prescription",
+      "edit_prescription": "Edit Prescription",
+      "patient": "Patient",
+      "patient_placeholder": "Select Patient",
+      "doctor": "Doctor",
+      "doctor_placeholder": "Select Doctor",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "prescription_date": "Prescription Date",
+      "medicines": "Medicines",
+      "add_medicine": "Add Medicine",
+      "remove_medicine": "Remove",
+      "medicine_name": "Medicine Name",
+      "medicine_name_placeholder": "Enter medicine name",
+      "times_per_day": "Times Per Day",
+      "at_least_one_medicine": "Prescription must contain at least one medicine",
+      "medicine_name_required": "Medicine name is required",
+      "times_per_day_min": "Times per day must be at least 1",
+      "add_new_prescription_btn": "Create Prescription",
+      "prescription_created_successfully": "Prescription created successfully",
+      "prescription_updated_successfully": "Prescription updated successfully"
+    },
+    "details": {
+      "title": "Prescription Details",
+      "prescription_id": "Prescription ID",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "date": "Prescription Date",
+      "medicines": "Prescribed Medicines",
+      "medicine_name": "Medicine Name",
+      "times_per_day": "Times Per Day",
+      "times_daily": "{{count}} times / day",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
+    },
+    "whatsapp_dialog": {
+      "title": "Send Prescription via WhatsApp",
+      "description": "Send prescription details directly to the patient's phone or a custom phone number via WhatsApp.",
+      "phone_label": "WhatsApp Phone Number",
+      "phone_placeholder": "e.g. +201012345678",
+      "phone_required": "Phone number is required",
+      "send_button": "Send via WhatsApp",
+      "open_chat": "Open WhatsApp Chat"
     }
   },
 
