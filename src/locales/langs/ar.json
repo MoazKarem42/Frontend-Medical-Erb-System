@@ -15,6 +15,7 @@
     "customers": "العملاء",
     "appointments": "المواعيد",
     "prescriptions": "الروشتات الطبية",
+    "medical_records": "السجلات الطبية",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -52,6 +53,8 @@
     "appointment_details_title": "لوحة التحكم: تفاصيل الموعد",
     "prescription_list_title": "لوحة التحكم: قائمة الروشتات",
     "prescription_details_title": "لوحة التحكم: تفاصيل الروشتة",
+    "medical_record_list_title": "لوحة التحكم: قائمة السجلات الطبية",
+    "medical_record_details_title": "لوحة التحكم: تفاصيل السجل الطبي",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -923,6 +926,147 @@
       "phone_required": "رقم الهاتف مطلوب",
       "send_button": "إرسال عبر واتساب",
       "open_chat": "فتح محادثة واتساب"
+    }
+  },
+
+  "medical_records": {
+    "title": "السجلات الطبية",
+    "new_record": "سجل طبي جديد",
+    "search_placeholder": "البحث بالعنوان، التشخيص، أو الملاحظات...",
+    "not_found": "لم يتم العثور على سجلات طبية",
+    "toast": {
+      "record_created_toast": "تم إنشاء السجل الطبي بنجاح",
+      "record_updated_toast": "تم تحديث السجل الطبي بنجاح",
+      "record_deleted_toast": "تم نقل السجل الطبي إلى سلة المحذوفات",
+      "record_restored_toast": "تمت استعادة السجل الطبي بنجاح",
+      "attachment_deleted_toast": "تم حذف المرفق بنجاح"
+    },
+    "table": {
+      "record": "السجل",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "clinic": "العيادة",
+      "branch": "الفرع",
+      "visit_date": "تاريخ الزيارة",
+      "diagnosis": "التشخيص",
+      "attachments": "المرفقات",
+      "attachments_count": "{{count}} ملفات",
+      "is_printed": "تمت الطباعة",
+      "status": "الحالة",
+      "active": "نشط",
+      "deleted": "محذوف"
+    },
+    "filter_popup": {
+      "title": "تصفية السجلات الطبية",
+      "fields": {
+        "clinic": {
+          "label": "العيادة",
+          "placeholder": "اختر العيادة"
+        },
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "patient": {
+          "label": "المريض",
+          "placeholder": "اختر المريض"
+        },
+        "doctor": {
+          "label": "الطبيب",
+          "placeholder": "اختر الطبيب"
+        },
+        "date": {
+          "label": "تاريخ الزيارة",
+          "placeholder": "اختر التاريخ"
+        },
+        "is_printed": {
+          "label": "حالة الطباعة",
+          "placeholder": "جميع الحالات",
+          "all": "الكل",
+          "printed": "تمت الطباعة",
+          "not_printed": "لم تتم الطباعة"
+        },
+        "scope": {
+          "label": "حالة السجل",
+          "placeholder": "اختر النطاق",
+          "active_only": "النشطة فقط",
+          "all_records": "الكل (يشمل المحذوفة)",
+          "deleted_only": "المحذوفة فقط"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "نقل إلى سلة المحذوفات",
+      "restore": "استعادة السجل"
+    },
+    "confirm": {
+      "delete_title": "نقل السجل إلى سلة المحذوفات",
+      "delete_message": "هل أنت متأكد من رغبتك في نقل هذا السجل الطبي إلى سلة المحذوفات؟ يمكنك استعادته لاحقاً.",
+      "yes_delete": "نعم، نقل للمحذوفات",
+      "restore_title": "استعادة السجل الطبي",
+      "restore_message": "هل أنت متأكد من رغبتك في استعادة هذا السجل الطبي للحالة النشطة؟",
+      "yes_restore": "نعم، استعادة",
+      "delete_attachment_title": "حذف المرفق",
+      "delete_attachment_message": "هل أنت متأكد من رغبتك في حذف هذا الملف المرفق نهائياً؟",
+      "yes_delete_attachment": "نعم، حذف الملف"
+    },
+    "form": {
+      "add_new_record": "إضافة سجل طبي جديد",
+      "edit_record": "تعديل السجل الطبي",
+      "clinic": "العيادة",
+      "clinic_placeholder": "اختر العيادة",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع (اختياري)",
+      "patient": "المريض",
+      "patient_placeholder": "اختر المريض",
+      "doctor": "الطبيب",
+      "doctor_placeholder": "اختر الطبيب",
+      "appointment": "الموعد المرتبط",
+      "appointment_placeholder": "اختر الموعد (اختياري)",
+      "title": "عنوان السجل",
+      "title_placeholder": "مثال: فحص دوري أو استشارة متابعة",
+      "visit_date": "تاريخ الزيارة",
+      "diagnosis": "التشخيص",
+      "diagnosis_placeholder": "أدخل تشخيص الحالة...",
+      "note": "الملاحظات والنتائج",
+      "note_placeholder": "أدخل الملاحظات السريرية التفصيلية...",
+      "is_printed": "تعليم كمطبوع",
+      "attachments": "المرفقات",
+      "attachments_dropzone_title": "رفع المرفقات (صور، ملفات PDF - حتى 10 ملفات)",
+      "existing_attachments": "المرفقات الحالية",
+      "new_attachments": "الملفات الجديدة للرفع",
+      "max_attachments_warning": "يمكنك رفع ما يصل إلى 10 ملفات كحد أقصى.",
+      "add_new_record_btn": "إنشاء السجل",
+      "record_created_successfully": "تم إنشاء السجل الطبي بنجاح",
+      "record_updated_successfully": "تم تحديث السجل الطبي بنجاح"
+    },
+    "details": {
+      "title": "تفاصيل السجل الطبي",
+      "record_id": "رقم السجل",
+      "patient_info": "بيانات المريض",
+      "doctor_info": "بيانات الطبيب",
+      "clinic_info": "بيانات العيادة",
+      "visit_date": "تاريخ الزيارة",
+      "diagnosis": "التشخيص",
+      "notes": "الملاحظات والنتائج",
+      "print_status": "حالة الطباعة",
+      "printed": "تمت الطباعة",
+      "not_printed": "لم تتم الطباعة",
+      "record_status": "حالة السجل",
+      "deleted_at": "تاريخ الحذف",
+      "attachments": "المرفقات",
+      "no_attachments": "لا توجد مرفقات لهذا السجل",
+      "download_file": "تحميل الملف",
+      "delete_attachment": "حذف المرفق",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
     }
   },
 

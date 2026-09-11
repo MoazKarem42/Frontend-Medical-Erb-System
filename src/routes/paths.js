@@ -73,6 +73,10 @@ export const paths = {
       root: '/prescriptions',
       details: (id) => `/prescriptions/${id}`,
     },
+    medicalRecords: {
+      root: '/medical-records',
+      details: (id) => `/medical-records/${id}`,
+    },
 
     adsManagement: {
       root: '/ads-management',

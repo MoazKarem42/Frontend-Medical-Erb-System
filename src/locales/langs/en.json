@@ -15,6 +15,7 @@
     "customers": "Customers",
     "appointments": "Appointments",
     "prescriptions": "Prescriptions",
+    "medical_records": "Medical Records",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -52,6 +53,8 @@
     "appointment_details_title": "Dashboard: Appointment Details",
     "prescription_list_title": "Dashboard: Prescription List",
     "prescription_details_title": "Dashboard: Prescription Details",
+    "medical_record_list_title": "Dashboard: Medical Record List",
+    "medical_record_details_title": "Dashboard: Medical Record Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -924,6 +927,147 @@
       "phone_required": "Phone number is required",
       "send_button": "Send via WhatsApp",
       "open_chat": "Open WhatsApp Chat"
+    }
+  },
+
+  "medical_records": {
+    "title": "Medical Records",
+    "new_record": "New Medical Record",
+    "search_placeholder": "Search title, diagnosis, or notes...",
+    "not_found": "No medical records found",
+    "toast": {
+      "record_created_toast": "Medical record created successfully",
+      "record_updated_toast": "Medical record updated successfully",
+      "record_deleted_toast": "Medical record moved to trash",
+      "record_restored_toast": "Medical record restored successfully",
+      "attachment_deleted_toast": "Attachment deleted successfully"
+    },
+    "table": {
+      "record": "Record",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "clinic": "Clinic",
+      "branch": "Branch",
+      "visit_date": "Visit Date",
+      "diagnosis": "Diagnosis",
+      "attachments": "Attachments",
+      "attachments_count": "{{count}} Files",
+      "is_printed": "Printed",
+      "status": "Status",
+      "active": "Active",
+      "deleted": "Deleted"
+    },
+    "filter_popup": {
+      "title": "Filter Medical Records",
+      "fields": {
+        "clinic": {
+          "label": "Clinic",
+          "placeholder": "Select Clinic"
+        },
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "patient": {
+          "label": "Patient",
+          "placeholder": "Select Patient"
+        },
+        "doctor": {
+          "label": "Doctor",
+          "placeholder": "Select Doctor"
+        },
+        "date": {
+          "label": "Visit Date",
+          "placeholder": "Select Date"
+        },
+        "is_printed": {
+          "label": "Print Status",
+          "placeholder": "All Statuses",
+          "all": "All",
+          "printed": "Printed",
+          "not_printed": "Not Printed"
+        },
+        "scope": {
+          "label": "Record Status",
+          "placeholder": "Select Scope",
+          "active_only": "Active Only",
+          "all_records": "All (Include Deleted)",
+          "deleted_only": "Deleted Only"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "restore": "Restore Record"
+    },
+    "confirm": {
+      "delete_title": "Move Record to Trash",
+      "delete_message": "Are you sure you want to move this medical record to the trash? You can restore it later.",
+      "yes_delete": "Yes, Delete",
+      "restore_title": "Restore Medical Record",
+      "restore_message": "Are you sure you want to restore this medical record to active status?",
+      "yes_restore": "Yes, Restore",
+      "delete_attachment_title": "Delete Attachment",
+      "delete_attachment_message": "Are you sure you want to permanently delete this attachment file?",
+      "yes_delete_attachment": "Yes, Delete File"
+    },
+    "form": {
+      "add_new_record": "Add New Medical Record",
+      "edit_record": "Edit Medical Record",
+      "clinic": "Clinic",
+      "clinic_placeholder": "Select Clinic",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch (Optional)",
+      "patient": "Patient",
+      "patient_placeholder": "Select Patient",
+      "doctor": "Doctor",
+      "doctor_placeholder": "Select Doctor",
+      "appointment": "Associated Appointment",
+      "appointment_placeholder": "Select Appointment (Optional)",
+      "title": "Record Title",
+      "title_placeholder": "e.g. Annual Checkup or Follow-up Consultation",
+      "visit_date": "Visit Date",
+      "diagnosis": "Diagnosis",
+      "diagnosis_placeholder": "Enter patient diagnosis...",
+      "note": "Notes & Observations",
+      "note_placeholder": "Enter detailed clinical notes...",
+      "is_printed": "Mark as Printed",
+      "attachments": "Attachments",
+      "attachments_dropzone_title": "Upload Attachments (Images, PDFs - Max 10)",
+      "existing_attachments": "Current Attachments",
+      "new_attachments": "New Files to Upload",
+      "max_attachments_warning": "You can upload up to 10 files in total.",
+      "add_new_record_btn": "Create Record",
+      "record_created_successfully": "Medical record created successfully",
+      "record_updated_successfully": "Medical record updated successfully"
+    },
+    "details": {
+      "title": "Medical Record Details",
+      "record_id": "Record ID",
+      "patient_info": "Patient Information",
+      "doctor_info": "Doctor Information",
+      "clinic_info": "Clinic Information",
+      "visit_date": "Visit Date",
+      "diagnosis": "Diagnosis",
+      "notes": "Notes & Findings",
+      "print_status": "Print Status",
+      "printed": "Printed",
+      "not_printed": "Not Printed",
+      "record_status": "Record Status",
+      "deleted_at": "Deleted At",
+      "attachments": "Attachments",
+      "no_attachments": "No attachments uploaded for this record",
+      "download_file": "Download File",
+      "delete_attachment": "Delete Attachment",
+      "created_at": "Created At",
+      "updated_at": "Updated At"
     }
   },
 
