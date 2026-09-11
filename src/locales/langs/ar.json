@@ -16,6 +16,7 @@
     "appointments": "المواعيد",
     "prescriptions": "الروشتات الطبية",
     "medical_records": "السجلات الطبية",
+    "services": "الخدمات",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -55,6 +56,8 @@
     "prescription_details_title": "لوحة التحكم: تفاصيل الروشتة",
     "medical_record_list_title": "لوحة التحكم: قائمة السجلات الطبية",
     "medical_record_details_title": "لوحة التحكم: تفاصيل السجل الطبي",
+    "service_list_title": "لوحة التحكم: قائمة الخدمات",
+    "service_details_title": "لوحة التحكم: تفاصيل الخدمة",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -1067,6 +1070,116 @@
       "delete_attachment": "حذف المرفق",
       "created_at": "تاريخ الإنشاء",
       "updated_at": "تاريخ التحديث"
+    }
+  },
+
+  "services": {
+    "title": "الخدمات",
+    "new_service": "خدمة جديدة",
+    "search_placeholder": "البحث عن اسم الخدمة...",
+    "not_found": "لم يتم العثور على خدمات",
+    "toast": {
+      "service_created_toast": "تم إنشاء الخدمة بنجاح",
+      "service_updated_toast": "تم تحديث الخدمة بنجاح",
+      "service_deleted_toast": "تم حذف الخدمة بنجاح"
+    },
+    "categories": {
+      "all": "جميع الفئات",
+      "general": "عام",
+      "consultation": "استشارة",
+      "dental": "أسنان",
+      "lab": "مختبر",
+      "surgery": "جراحة",
+      "radiology": "أشعة",
+      "pediatrics": "أطفال",
+      "dermatology": "جلدية",
+      "other": "أخرى"
+    },
+    "table": {
+      "name": "الخدمة",
+      "category": "الفئة",
+      "branch": "الفرع",
+      "price": "السعر",
+      "duration": "المدة",
+      "description": "الوصف",
+      "minutes": "{{count}} دقيقة",
+      "actions": "الإجراءات"
+    },
+    "filter_popup": {
+      "title": "تصفية الخدمات",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "category": {
+          "label": "الفئة",
+          "placeholder": "اختر الفئة"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "حذف الخدمة",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذه الخدمة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، احذف"
+    },
+    "form": {
+      "add_new_service": "إضافة خدمة جديدة",
+      "edit_service": "تعديل الخدمة",
+      "name": "اسم الخدمة",
+      "name_placeholder": "أدخل اسم الخدمة (مثل: كشف أسنان)",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "category": "الفئة",
+      "category_placeholder": "اختر الفئة",
+      "price": "السعر",
+      "price_placeholder": "0.00",
+      "duration": "المدة (بالدقائق)",
+      "duration_placeholder": "30",
+      "description": "الوصف",
+      "description_placeholder": "أدخل وصف اختياري للخدمة...",
+      "cancel": "إلغاء",
+      "create": "إنشاء الخدمة",
+      "update": "حفظ التغييرات",
+      "validation": {
+        "name_required": "اسم الخدمة مطلوب",
+        "name_min": "يجب أن يتكون الاسم من حرفين على الأقل",
+        "name_max": "يجب ألا يتجاوز الاسم 100 حرف",
+        "branch_required": "الفرع مطلوب",
+        "price_required": "السعر مطلوب",
+        "price_number": "يجب أن يكون السعر رقماً",
+        "price_min": "لا يمكن أن يكون السعر سالباً",
+        "duration_number": "يجب أن تكون المدة رقماً",
+        "duration_min": "لا يمكن أن تكون المدة سالبة"
+      }
+    },
+    "details": {
+      "title": "تفاصيل الخدمة",
+      "service_info": "معلومات الخدمة",
+      "name": "اسم الخدمة",
+      "category": "الفئة",
+      "price": "السعر",
+      "duration": "المدة",
+      "branch_info": "معلومات الفرع",
+      "branch": "الفرع",
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "description": "الوصف",
+      "no_description": "لا يوجد وصف متوفر",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث",
+      "edit_service": "تعديل الخدمة",
+      "close": "إغلاق"
     }
   },
 

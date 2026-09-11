@@ -16,6 +16,7 @@
     "appointments": "Appointments",
     "prescriptions": "Prescriptions",
     "medical_records": "Medical Records",
+    "services": "Services",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -55,6 +56,8 @@
     "prescription_details_title": "Dashboard: Prescription Details",
     "medical_record_list_title": "Dashboard: Medical Record List",
     "medical_record_details_title": "Dashboard: Medical Record Details",
+    "service_list_title": "Dashboard: Service List",
+    "service_details_title": "Dashboard: Service Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -1068,6 +1071,116 @@
       "delete_attachment": "Delete Attachment",
       "created_at": "Created At",
       "updated_at": "Updated At"
+    }
+  },
+
+  "services": {
+    "title": "Services",
+    "new_service": "New Service",
+    "search_placeholder": "Search service name...",
+    "not_found": "No services found",
+    "toast": {
+      "service_created_toast": "Service created successfully",
+      "service_updated_toast": "Service updated successfully",
+      "service_deleted_toast": "Service deleted successfully"
+    },
+    "categories": {
+      "all": "All Categories",
+      "general": "General",
+      "consultation": "Consultation",
+      "dental": "Dental",
+      "lab": "Laboratory",
+      "surgery": "Surgery",
+      "radiology": "Radiology",
+      "pediatrics": "Pediatrics",
+      "dermatology": "Dermatology",
+      "other": "Other"
+    },
+    "table": {
+      "name": "Service",
+      "category": "Category",
+      "branch": "Branch",
+      "price": "Price",
+      "duration": "Duration",
+      "description": "Description",
+      "minutes": "{{count}} mins",
+      "actions": "Actions"
+    },
+    "filter_popup": {
+      "title": "Filter Services",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "category": {
+          "label": "Category",
+          "placeholder": "Select Category"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Service",
+      "delete_message": "Are you sure you want to permanently delete this service? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_service": "Add New Service",
+      "edit_service": "Edit Service",
+      "name": "Service Name",
+      "name_placeholder": "Enter service name (e.g. Dental Checkup)",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "category": "Category",
+      "category_placeholder": "Select Category",
+      "price": "Price",
+      "price_placeholder": "0.00",
+      "duration": "Duration (Minutes)",
+      "duration_placeholder": "30",
+      "description": "Description",
+      "description_placeholder": "Enter optional service description...",
+      "cancel": "Cancel",
+      "create": "Create Service",
+      "update": "Save Changes",
+      "validation": {
+        "name_required": "Service name is required",
+        "name_min": "Name must be at least 2 characters",
+        "name_max": "Name must not exceed 100 characters",
+        "branch_required": "Branch is required",
+        "price_required": "Price is required",
+        "price_number": "Price must be a valid number",
+        "price_min": "Price cannot be negative",
+        "duration_number": "Duration must be a number",
+        "duration_min": "Duration cannot be negative"
+      }
+    },
+    "details": {
+      "title": "Service Details",
+      "service_info": "Service Information",
+      "name": "Service Name",
+      "category": "Category",
+      "price": "Price",
+      "duration": "Duration",
+      "branch_info": "Branch Information",
+      "branch": "Branch",
+      "phone": "Phone",
+      "address": "Address",
+      "description": "Description",
+      "no_description": "No description provided",
+      "created_at": "Created At",
+      "updated_at": "Updated At",
+      "edit_service": "Edit Service",
+      "close": "Close"
     }
   },
 
