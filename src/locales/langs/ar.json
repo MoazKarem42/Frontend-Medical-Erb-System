@@ -1102,7 +1102,7 @@
       "price": "السعر",
       "duration": "المدة",
       "description": "الوصف",
-      "minutes": "{{count}} دقيقة",
+      "minutes": " دقيقة",
       "actions": "الإجراءات"
     },
     "filter_popup": {
@@ -1188,6 +1188,8 @@
     "activated": "مفعّل",
     "deactivated": "غير نشط",
     "cancel": "إلغاء",
+    "currency":"جنيه",
+
     "logout": "تسجيل الخروج",
     "home": "الصفحه الرئيسيه",
     "notifications": "الاشعارات",

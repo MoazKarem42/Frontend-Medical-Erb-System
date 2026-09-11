@@ -1103,7 +1103,7 @@
       "price": "Price",
       "duration": "Duration",
       "description": "Description",
-      "minutes": "{{count}} mins",
+      "minutes": "mins",
       "actions": "Actions"
     },
     "filter_popup": {
@@ -1188,6 +1188,8 @@
     "darkMode": "Dark Mode",
     "activated": "Activated",
     "deactivated": "Deactivated",
+
+    "currency":"EGP",
     "cancel": "Cancel",
     "save": "Save",
     "update": "Update",

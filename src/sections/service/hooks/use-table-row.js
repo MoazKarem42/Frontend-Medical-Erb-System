@@ -40,7 +40,7 @@ export default function useServiceTableRow({ row }) {
       ? `${price.toLocaleString()} ${t('common.currency') || 'EGP'}`
       : `${price || 0} ${t('common.currency') || 'EGP'}`;
 
-  const formattedDuration = `${duration || 30} ${t('services.table.minutes', { count: duration || 30 }) || 'mins'}`;
+  const formattedDuration = `${duration || 30} ${t('services.table.minutes', )}`;
 
   return {
     t,

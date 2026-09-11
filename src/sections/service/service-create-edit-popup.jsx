@@ -20,7 +20,7 @@ export default function ServiceCreateEditPopup({ handleClose, open, data }) {
 
   return (
     <PopupModal
-      width="medium"
+      width="large"
       title={
         isEdit
           ? t('services.form.edit_service') || 'Edit Service'

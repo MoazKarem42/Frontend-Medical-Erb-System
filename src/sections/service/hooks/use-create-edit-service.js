@@ -18,7 +18,7 @@ export default function useCreateEditService({ handleClose, data, open }) {
 
   // Fetch branches for selector
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
-    limit: 100,
+    limit: 10,
   });
 
   const branchOptions = useMemo(() => {

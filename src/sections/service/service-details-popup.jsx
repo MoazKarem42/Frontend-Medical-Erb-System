@@ -2,7 +2,6 @@ import dayjs from 'dayjs';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -62,7 +61,7 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
 
   return (
     <PopupModal
-      width="medium"
+      width="large"
       title={t('services.details.title') || 'Service Details'}
       handleClose={handleClose}
       open={open}
@@ -75,11 +74,10 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
               width: 54,
               height: 54,
               borderRadius: 2,
-              bgcolor: 'primary.lighter',
-              color: 'primary.main',
+              bgcolor: 'primary.light',
             }}
           >
-            <Iconify icon="solar:medical-kit-bold" width={32} />
+            <Iconify icon="solar:medical-kit-bold" width={32} color='primary.main' />
           </Avatar>
 
           <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
@@ -90,7 +88,7 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
               <Chip
                 size="small"
                 label={categoryLabel}
-                color="primary"
+                color="primary.main"
                 variant="soft"
                 sx={{ fontWeight: 600, fontSize: 11 }}
               />
@@ -105,10 +103,13 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
 
         <Divider />
 
-        {/* Pricing & Duration Info Cards */}
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-          <Card
-            variant="outlined"
+        {/* Pricing & Duration Info Boxes in a Single Row */}
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={2}
+          sx={{ maxWidth: '100% !important' }}
+        >
+          <Box
             sx={{
               p: 2,
               flex: 1,
@@ -116,6 +117,9 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
               display: 'flex',
               alignItems: 'center',
               gap: 1.5,
+              borderRadius: 1.5,
+              border: (theme) => `solid 1px ${theme.palette.divider}`,
+              minWidth: 0,
             }}
           >
             <Avatar
@@ -124,22 +128,22 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
                 height: 40,
                 bgcolor: 'success.lighter',
                 color: 'success.main',
+                flexShrink: 0,
               }}
             >
               <Iconify icon="solar:tag-price-bold" width={22} />
             </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary">
+            <Box sx={{ minWidth: 0, flex: 1 }}>
+              <Typography variant="caption" color="text.secondary" noWrap>
                 {t('services.details.price') || 'Price'}
               </Typography>
-              <Typography variant="subtitle1" fontWeight={700} color="success.dark">
+              <Typography variant="subtitle1" fontWeight={700} color="success.dark" noWrap>
                 {formattedPrice}
               </Typography>
             </Box>
-          </Card>
+          </Box>
 
-          <Card
-            variant="outlined"
+          <Box
             sx={{
               p: 2,
               flex: 1,
@@ -147,6 +151,9 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
               display: 'flex',
               alignItems: 'center',
               gap: 1.5,
+              borderRadius: 1.5,
+              border: (theme) => `solid 1px ${theme.palette.divider}`,
+              minWidth: 0,
             }}
           >
             <Avatar
@@ -155,24 +162,32 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
                 height: 40,
                 bgcolor: 'info.lighter',
                 color: 'info.main',
+                flexShrink: 0,
               }}
             >
               <Iconify icon="solar:clock-circle-bold" width={22} />
             </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary">
+            <Box sx={{ minWidth: 0, flex: 1 }}>
+              <Typography variant="caption" color="text.secondary" noWrap>
                 {t('services.details.duration') || 'Duration'}
               </Typography>
-              <Typography variant="subtitle1" fontWeight={600}>
+              <Typography variant="subtitle1" fontWeight={600} noWrap>
                 {formattedDuration}
               </Typography>
             </Box>
-          </Card>
+          </Box>
         </Stack>
 
-        {/* Branch Info Card */}
-        <Card variant="outlined" sx={{ p: 2 }}>
-          <Stack spacing={1}>
+        {/* Branch Info Box */}
+        <Box
+          sx={{
+            p: 2,
+            bgcolor: 'background.neutral',
+            borderRadius: 1.5,
+            border: (theme) => `solid 1px ${theme.palette.divider}`,
+          }}
+        >
+          <Stack spacing={1} sx={{ minWidth: 0 }}>
             <Stack direction="row" alignItems="center" spacing={1}>
               <Iconify icon="fluent:branch-16-filled" width={18} color="primary.main" />
               <Typography variant="subtitle2">
@@ -180,14 +195,14 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
               </Typography>
             </Stack>
 
-            <Typography variant="body2" fontWeight={600}>
+            <Typography variant="body2" fontWeight={600} noWrap>
               {branchName}
             </Typography>
 
             {branchPhone && (
               <Stack direction="row" alignItems="center" spacing={1}>
                 <Iconify icon="solar:phone-bold" width={14} color="text.secondary" />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="text.secondary" noWrap>
                   {branchPhone}
                 </Typography>
               </Stack>
@@ -196,29 +211,36 @@ export default function ServiceDetailsInfoPopup({ handleClose, open, data = {} }
             {branchAddress && (
               <Stack direction="row" alignItems="center" spacing={1}>
                 <Iconify icon="solar:map-point-bold" width={14} color="text.secondary" />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="text.secondary" noWrap>
                   {branchAddress}
                 </Typography>
               </Stack>
             )}
           </Stack>
-        </Card>
+        </Box>
 
-        {/* Description Section */}
-        <Card variant="outlined" sx={{ p: 2 }}>
-          <Stack spacing={1}>
+        {/* Description Section Box */}
+        <Box
+          sx={{
+            p: 2,
+            bgcolor: 'background.neutral',
+            borderRadius: 1.5,
+            border: (theme) => `solid 1px ${theme.palette.divider}`,
+          }}
+        >
+          <Stack spacing={1} sx={{ minWidth: 0 }}>
             <Typography variant="subtitle2">
               {t('services.details.description') || 'Description'}
             </Typography>
             <Typography
               variant="body2"
               color={description ? 'text.primary' : 'text.secondary'}
-              sx={{ whiteSpace: 'pre-wrap' }}
+              sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
             >
               {description || t('services.details.no_description') || 'No description provided'}
             </Typography>
           </Stack>
-        </Card>
+        </Box>
 
         {/* Metadata Timestamps */}
         <Stack

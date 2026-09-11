@@ -56,11 +56,10 @@ const ServiceCard = ({ row, onEdit, onViewDetails, onDelete }) => {
                 height: 44,
                 borderRadius: 1,
                 bgcolor: 'primary.lighter',
-                color: 'primary.main',
                 flexShrink: 0,
               }}
             >
-              <Iconify icon="solar:medical-kit-bold" width={24} />
+              <Iconify color="primary.main" icon="solar:medical-kit-bold" width={24} />
             </Avatar>
             <Box sx={{ minWidth: 0, flex: 1 }}>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }} noWrap>
@@ -151,7 +150,7 @@ const ServiceCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         <Chip
           size="small"
           label={categoryName}
-          color="primary"
+          color="primary.main"
           variant="soft"
           sx={{ fontSize: 11, fontWeight: 600 }}
         />

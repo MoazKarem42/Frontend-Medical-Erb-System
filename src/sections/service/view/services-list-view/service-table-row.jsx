@@ -65,7 +65,7 @@ export default function ServiceTableRow({ row, selected, onEdit, onViewDetails, 
           <Chip
             size="small"
             label={categoryName}
-            color="primary"
+            color="primary.light"
             variant="soft"
             sx={{ fontWeight: 600, fontSize: 11 }}
           />
