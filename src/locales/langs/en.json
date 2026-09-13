@@ -18,6 +18,7 @@
     "medical_records": "Medical Records",
     "services": "Services",
     "invoices": "Invoices",
+    "payments": "Payments",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -40,7 +41,6 @@
     "assignee_information": "Assignee information",
     "offers_list": "Offers List",
     "accounting": "Accounting",
-    "invoices": "Invoices",
     "settings": "Settings",
     "account_settings": "Account Settings"
   },
@@ -61,6 +61,8 @@
     "service_details_title": "Dashboard: Service Details",
     "invoice_list_title": "Dashboard: Invoice List",
     "invoice_details_title": "Dashboard: Invoice Details",
+    "payment_list_title": "Dashboard: Payment List",
+    "payment_details_title": "Dashboard: Payment Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -1322,6 +1324,124 @@
       "created_at": "Created At",
       "updated_at": "Updated At",
       "download_pdf": "Download PDF",
+      "close": "Close"
+    }
+  },
+
+  "payments": {
+    "title": "Payments",
+    "new_payment": "New Payment",
+    "search_placeholder": "Search payment or patient...",
+    "not_found": "No payments found",
+    "methods": {
+      "all": "All Methods",
+      "cash": "Cash",
+      "card": "Credit/Debit Card",
+      "bank_transfer": "Bank Transfer",
+      "online": "Online Payment"
+    },
+    "toast": {
+      "payment_created_toast": "Payment recorded successfully",
+      "payment_updated_toast": "Payment updated successfully",
+      "payment_deleted_toast": "Payment deleted successfully"
+    },
+    "table": {
+      "payment_id": "Payment #",
+      "patient": "Patient",
+      "invoice": "Invoice",
+      "amount": "Amount Paid",
+      "method": "Payment Method",
+      "date": "Payment Date",
+      "actions": "Actions"
+    },
+    "filter_popup": {
+      "title": "Filter Payments",
+      "fields": {
+        "invoice": {
+          "label": "Invoice",
+          "placeholder": "Select Invoice"
+        },
+        "patient": {
+          "label": "Patient",
+          "placeholder": "Select Patient"
+        },
+        "payment_method": {
+          "label": "Payment Method",
+          "placeholder": "Select Method"
+        },
+        "start_date": {
+          "label": "From Date"
+        },
+        "end_date": {
+          "label": "To Date"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "delete_title": "Delete Payment",
+      "delete_message": "Are you sure you want to permanently delete this payment? This action will adjust the invoice balance and cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_payment": "Record New Payment",
+      "edit_payment": "Edit Payment",
+      "invoice": "Invoice",
+      "invoice_placeholder": "Select Invoice",
+      "patient": "Patient",
+      "patient_placeholder": "Select Patient",
+      "amount": "Payment Amount",
+      "amount_placeholder": "0.00",
+      "payment_method": "Payment Method",
+      "payment_method_placeholder": "Select Payment Method",
+      "payment_date": "Payment Date",
+      "notes": "Notes",
+      "notes_placeholder": "Enter optional payment notes...",
+      "cancel": "Cancel",
+      "create": "Record Payment",
+      "update": "Save Changes",
+      "invoice_summary": {
+        "title": "Linked Invoice Summary",
+        "total": "Total Amount",
+        "already_paid": "Already Paid",
+        "remaining_due": "Remaining Balance"
+      },
+      "validation": {
+        "invoice_required": "Invoice is required",
+        "patient_required": "Patient is required",
+        "amount_required": "Amount is required",
+        "amount_number": "Amount must be a valid number",
+        "amount_min": "Amount must be at least 1",
+        "amount_exceeds_remaining": "Amount cannot exceed the invoice remaining balance"
+      }
+    },
+    "details": {
+      "title": "Payment Details",
+      "payment_info": "Payment Information",
+      "payment_id": "Payment #",
+      "payment_date": "Payment Date",
+      "payment_method": "Payment Method",
+      "amount_paid": "Amount Paid",
+      "invoice_info": "Linked Invoice Details",
+      "invoice_number": "Invoice #",
+      "invoice_status": "Invoice Status",
+      "invoice_total": "Invoice Total",
+      "invoice_remaining": "Remaining Balance Due",
+      "patient_info": "Patient Details",
+      "notes": "Notes",
+      "no_notes": "No notes recorded",
+      "created_by": "Recorded By",
+      "created_at": "Created At",
+      "updated_at": "Updated At",
       "close": "Close"
     }
   },

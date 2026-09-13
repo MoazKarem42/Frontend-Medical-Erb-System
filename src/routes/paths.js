@@ -85,6 +85,10 @@ export const paths = {
       root: '/invoices',
       details: (id) => `/invoices/${id}`,
     },
+    payments: {
+      root: '/payments',
+      details: (id) => `/payments/${id}`,
+    },
 
     adsManagement: {
       root: '/ads-management',

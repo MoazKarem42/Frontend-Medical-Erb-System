@@ -23,6 +23,8 @@ const ServiceListPage = lazy(() => import('src/pages/dashboard/service/list'));
 const ServiceViewPage = lazy(() => import('src/pages/dashboard/service/view'));
 const InvoiceListPage = lazy(() => import('src/pages/dashboard/invoice/list'));
 const InvoiceViewPage = lazy(() => import('src/pages/dashboard/invoice/view'));
+const PaymentListPage = lazy(() => import('src/pages/dashboard/payment/list'));
+const PaymentViewPage = lazy(() => import('src/pages/dashboard/payment/view'));
 
 // ----------------------------------------------------------------------
 
@@ -137,6 +139,19 @@ export const dashboardRoutes = [
           {
             path: ':id',
             element: <InvoiceViewPage />,
+          },
+        ],
+      },
+      {
+        path: 'payments',
+        children: [
+          {
+            element: <PaymentListPage />,
+            index: true,
+          },
+          {
+            path: ':id',
+            element: <PaymentViewPage />,
           },
         ],
       },

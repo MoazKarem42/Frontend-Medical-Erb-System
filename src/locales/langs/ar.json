@@ -18,6 +18,7 @@
     "medical_records": "السجلات الطبية",
     "services": "الخدمات",
     "invoices": "الفواتير",
+    "payments": "المدفوعات",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -40,7 +41,6 @@
     "assignee_information": "معلومات المُعيَّن",
     "offers_list": "قائمة العروض",
     "accounting": "المحاسبة",
-    "invoices": "الفواتير",
     "settings": "الإعدادات",
     "account_settings": "إعدادات الحساب"
   },
@@ -61,6 +61,8 @@
     "service_details_title": "لوحة التحكم: تفاصيل الخدمة",
     "invoice_list_title": "لوحة التحكم: قائمة الفواتير",
     "invoice_details_title": "لوحة التحكم: تفاصيل الفاتورة",
+    "payment_list_title": "لوحة التحكم: قائمة المدفوعات",
+    "payment_details_title": "لوحة التحكم: تفاصيل الدفعة",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -1321,6 +1323,124 @@
       "created_at": "تاريخ الإنشاء",
       "updated_at": "تاريخ التحديث",
       "download_pdf": "تحميل الفاتورة PDF",
+      "close": "إغلاق"
+    }
+  },
+
+  "payments": {
+    "title": "المدفوعات",
+    "new_payment": "دفعة جديدة",
+    "search_placeholder": "البحث بالدفعة أو المريض...",
+    "not_found": "لم يتم العثور على مدفوعات",
+    "methods": {
+      "all": "جميع الطرق",
+      "cash": "نقداً",
+      "card": "بطاقة ائتمان / خصم",
+      "bank_transfer": "تحويل بنكي",
+      "online": "دفع إلكتروني"
+    },
+    "toast": {
+      "payment_created_toast": "تم تسجيل الدفعة بنجاح",
+      "payment_updated_toast": "تم تحديث الدفعة بنجاح",
+      "payment_deleted_toast": "تم حذف الدفعة بنجاح"
+    },
+    "table": {
+      "payment_id": "رقم الدفعة",
+      "patient": "المريض",
+      "invoice": "الفاتورة",
+      "amount": "المبلغ المدفوع",
+      "method": "طريقة الدفع",
+      "date": "تاريخ الدفع",
+      "actions": "الإجراءات"
+    },
+    "filter_popup": {
+      "title": "تصفية المدفوعات",
+      "fields": {
+        "invoice": {
+          "label": "الفاتورة",
+          "placeholder": "اختر الفاتورة"
+        },
+        "patient": {
+          "label": "المريض",
+          "placeholder": "اختر المريض"
+        },
+        "payment_method": {
+          "label": "طريقة الدفع",
+          "placeholder": "اختر الطريقة"
+        },
+        "start_date": {
+          "label": "من تاريخ"
+        },
+        "end_date": {
+          "label": "إلى تاريخ"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "delete_title": "حذف الدفعة",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذه الدفعة نهائياً؟ سيتم تعديل رصيد الفاتورة المرتبطة ولا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، احذف"
+    },
+    "form": {
+      "add_new_payment": "تسجيل دفعة جديدة",
+      "edit_payment": "تعديل الدفعة",
+      "invoice": "الفاتورة",
+      "invoice_placeholder": "اختر الفاتورة",
+      "patient": "المريض",
+      "patient_placeholder": "اختر المريض",
+      "amount": "مبلغ الدفعة",
+      "amount_placeholder": "0.00",
+      "payment_method": "طريقة الدفع",
+      "payment_method_placeholder": "اختر طريقة الدفع",
+      "payment_date": "تاريخ الدفع",
+      "notes": "الملاحظات",
+      "notes_placeholder": "أدخل ملاحظات إضافية على الدفعة...",
+      "cancel": "إلغاء",
+      "create": "تسجيل الدفعة",
+      "update": "حفظ التغييرات",
+      "invoice_summary": {
+        "title": "ملخص الفاتورة المحددة",
+        "total": "إجمالي الفاتورة",
+        "already_paid": "المدفوع مسبقاً",
+        "remaining_due": "المتبقي للاستحقاق"
+      },
+      "validation": {
+        "invoice_required": "الفاتورة مطلوبة",
+        "patient_required": "المريض مطلوب",
+        "amount_required": "المبلغ مطلوب",
+        "amount_number": "يجب أن يكون المبلغ رقماً",
+        "amount_min": "يجب أن يكون المبلغ 1 على الأقل",
+        "amount_exceeds_remaining": "لا يمكن أن يتجاوز المبلغ الرصيد المتبقي على الفاتورة"
+      }
+    },
+    "details": {
+      "title": "تفاصيل الدفعة",
+      "payment_info": "بيانات الدفعة",
+      "payment_id": "رقم الدفعة",
+      "payment_date": "تاريخ الدفع",
+      "payment_method": "طريقة الدفع",
+      "amount_paid": "المبلغ المدفوع",
+      "invoice_info": "بيانات الفاتورة المرتبطة",
+      "invoice_number": "رقم الفاتورة",
+      "invoice_status": "حالة الفاتورة",
+      "invoice_total": "إجمالي الفاتورة",
+      "invoice_remaining": "المتبقي للاستحقاق",
+      "patient_info": "بيانات المريض",
+      "notes": "الملاحظات",
+      "no_notes": "لا توجد ملاحظات مسجلة",
+      "created_by": "سُجّلت بواسطة",
+      "created_at": "تاريخ التسجيل",
+      "updated_at": "تاريخ التحديث",
       "close": "إغلاق"
     }
   },
