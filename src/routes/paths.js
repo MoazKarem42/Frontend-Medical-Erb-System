@@ -29,6 +29,9 @@ export const paths = {
   // DASHBOARD
   dashboard: {
     root: ROOTS.DASHBOARD,
+    homeDashboard: {
+      root: ROOTS.DASHBOARD,
+    },
     clinics: {
       root: '/clinics',
       details: (id) => `/clinics/${id}`,

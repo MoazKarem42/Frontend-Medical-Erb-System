@@ -8,6 +8,7 @@
   "mainMenu": "Main Menu",
   "navigation": {
     "dashboard": "Dashboard",
+    "homeDashboard": "Home / Overview",
     "clinics": "Clinics",
     "users": "Users",
     "groups": "Groups",
@@ -46,6 +47,7 @@
     "account_settings": "Account Settings"
   },
   "pages": {
+    "home_dashboard_title": "Dashboard: Overview",
     "app_title": "CRM Dashboard: App",
     "branch_list_title": "Dashboard: Branch List",
     "doctor_list_title": "Dashboard: Doctor List",
@@ -108,6 +110,92 @@
     "tooltip_leads": "{{count}} leads",
     "tooltip_appointments": "{{count}} appointments",
     "tooltip_assignees": "{{count}} assignees"
+  },
+  "home_dashboard": {
+    "title": "Home Dashboard",
+    "overview": "Overview",
+    "period": "Period",
+    "currency": "EGP",
+    "metrics": {
+      "total_patients": "Total Patients",
+      "new_patients": "New Patients This Month",
+      "todays_appointments": "Today's Appointments",
+      "revenue": "Revenue This Month",
+      "net_profit": "Net Profit This Month",
+      "outstanding": "Outstanding Balance",
+      "expenses": "Expenses This Month",
+      "completed_appointments": "Completed Appointments",
+      "cancelled_appointments": "Cancelled Appointments",
+      "no_show_appointments": "No-show Appointments",
+      "all_time": "All Time",
+      "this_month": "This Month",
+      "today": "Today",
+      "pending_invoices": "Unpaid Invoices"
+    },
+    "charts": {
+      "revenue_trend": {
+        "title": "Revenue Trend",
+        "subtitle": "Daily revenue flow for the selected month",
+        "series_revenue": "Revenue"
+      },
+      "doctor_performance": {
+        "title": "Doctor Performance",
+        "subtitle": "Top doctors by revenue and completed appointments",
+        "series_revenue": "Revenue",
+        "series_appointments": "Appointments"
+      },
+      "revenue_by_branch": {
+        "title": "Revenue by Branch",
+        "subtitle": "Revenue contribution across clinic branches",
+        "series_revenue": "Revenue"
+      },
+      "top_services": {
+        "title": "Top Services",
+        "subtitle": "Most utilized services by billed revenue",
+        "series_revenue": "Revenue",
+        "times_used": "Times Used"
+      },
+      "appointment_status": {
+        "title": "Appointment Status Breakdown",
+        "subtitle": "Proportion of appointment statuses this month",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "no_show": "No-show"
+      }
+    },
+    "filters": {
+      "title": "Filters",
+      "month": "Month",
+      "year": "Year",
+      "branch": "Branch",
+      "all_branches": "All Branches",
+      "all_months": "All Months",
+      "reset": "Reset Filters",
+      "apply": "Apply"
+    },
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "empty": {
+      "no_data": "No data available for this period",
+      "no_doctors": "No doctor performance data found",
+      "no_services": "No top services recorded",
+      "no_branches": "No branch revenue records"
+    },
+    "errors": {
+      "fetch_failed": "Failed to load dashboard statistics. Please try again."
+    }
   },
   "dashboard": {
     "title": "Dashboard",

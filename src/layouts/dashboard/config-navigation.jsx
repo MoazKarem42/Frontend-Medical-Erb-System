@@ -69,7 +69,7 @@ const ICONS = {
   groups: iconName('ph:users-three'),
   appointments: iconName('ri:todo-line'),
   prescriptions: iconName('healthicons:rx-outline'),
-  medicalRecords: iconName('solar:clipboard-medical-outline'),
+  medicalRecords: iconName('solar:clipboard-text-outline'),
   services: iconName('solar:medical-kit-outline'),
   invoices: iconName('solar:bill-list-outline'),
   payments: iconName('solar:card-2-outline'),
@@ -258,7 +258,7 @@ export function useNavData() {
         subheader: t('mainMenu'),
         items: [
           {
-            title: t('navigation.dashboard'),
+            title: t('navigation.homeDashboard') || t('navigation.dashboard'),
             path: paths.dashboard.root,
             icon: ICONS.home,
             iconActive: ICONS.homeActive,

@@ -8,6 +8,7 @@ import { LoadingScreen } from 'src/components/loading-screen';
 
 // ----------------------------------------------------------------------
 
+const HomeDashboardPage = lazy(() => import('src/pages/dashboard/home-dashboard/list'));
 const UserListPage = lazy(() => import('src/pages/dashboard/user/list'));
 const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
 const BranchListPage = lazy(() => import('src/pages/dashboard/branch/list'));
@@ -43,6 +44,10 @@ export const dashboardRoutes = [
       </AuthGuard>
     ),
     children: [
+      {
+        element: <HomeDashboardPage />,
+        index: true,
+      },
       {
         path: 'clinics',
         children: [

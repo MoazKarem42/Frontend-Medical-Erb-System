@@ -8,6 +8,7 @@
   "mainMenu": "القائمة الرئيسية",
   "navigation": {
     "dashboard": "لوحة التحكم",
+    "homeDashboard": "الرئيسية / نظرة عامة",
     "clinics": "العيادات",
     "users": "المستخدمون",
     "groups": "المجموعات",
@@ -46,6 +47,7 @@
     "account_settings": "إعدادات الحساب"
   },
   "pages": {
+    "home_dashboard_title": "لوحة التحكم: نظرة عامة",
     "app_title": "لوحة تحكم CRM: الرئيسية",
     "branch_list_title": "لوحة التحكم: قائمة الفروع",
     "doctor_list_title": "لوحة التحكم: قائمة الأطباء",
@@ -108,6 +110,92 @@
     "tooltip_leads": "{{count}} عميل محتمل",
     "tooltip_appointments": "{{count}} موعد",
     "tooltip_assignees": "{{count}} مُعيَّن"
+  },
+  "home_dashboard": {
+    "title": "لوحة التحكم الرئيسية",
+    "overview": "نظرة عامة",
+    "period": "الفترة",
+    "currency": "ج.م",
+    "metrics": {
+      "total_patients": "إجمالي المرضى",
+      "new_patients": "مرضى جدد هذا الشهر",
+      "todays_appointments": "مواعيد اليوم",
+      "revenue": "إيرادات هذا الشهر",
+      "net_profit": "صافي أرباح الشهر",
+      "outstanding": "المستحقات المتبقية",
+      "expenses": "مصروفات هذا الشهر",
+      "completed_appointments": "المواعيد المكتملة",
+      "cancelled_appointments": "المواعيد الملغاة",
+      "no_show_appointments": "حالات عدم الحضور",
+      "all_time": "كل الأوقات",
+      "this_month": "هذا الشهر",
+      "today": "اليوم",
+      "pending_invoices": "فواتير غير مدفوعة"
+    },
+    "charts": {
+      "revenue_trend": {
+        "title": "اتجاه الإيرادات",
+        "subtitle": "التدفق اليومي للإيرادات للشهر المحدد",
+        "series_revenue": "الإيراد"
+      },
+      "doctor_performance": {
+        "title": "أداء الأطباء",
+        "subtitle": "أفضل الأطباء حسب الإيرادات والمواعيد المنجزة",
+        "series_revenue": "الإيرادات",
+        "series_appointments": "المواعيد"
+      },
+      "revenue_by_branch": {
+        "title": "الإيرادات حسب الفرع",
+        "subtitle": "توزيع الإيرادات عبر فروع العيادة",
+        "series_revenue": "الإيراد"
+      },
+      "top_services": {
+        "title": "أفضل الخدمات",
+        "subtitle": "الخدمات الأكثر تحقيقاً للإيرادات",
+        "series_revenue": "الإيراد",
+        "times_used": "مرات الاستخدام"
+      },
+      "appointment_status": {
+        "title": "تفاصيل حالات المواعيد",
+        "subtitle": "نسب حالات المواعيد خلال الشهر",
+        "completed": "مكتمل",
+        "cancelled": "ملغي",
+        "no_show": "لم يحضر"
+      }
+    },
+    "filters": {
+      "title": "تصفية",
+      "month": "الشهر",
+      "year": "السنة",
+      "branch": "الفرع",
+      "all_branches": "جميع الفروع",
+      "all_months": "جميع الشهور",
+      "reset": "إعادة الضبط",
+      "apply": "تطبيق"
+    },
+    "months": {
+      "1": "يناير",
+      "2": "فبراير",
+      "3": "مارس",
+      "4": "أبريل",
+      "5": "مايو",
+      "6": "يونيو",
+      "7": "يوليو",
+      "8": "أغسطس",
+      "9": "سبتمبر",
+      "10": "أكتوبر",
+      "11": "نوفمبر",
+      "12": "ديسمبر"
+    },
+    "empty": {
+      "no_data": "لا توجد بيانات متاحة لهذه الفترة",
+      "no_doctors": "لا توجد بيانات أداء للأطباء",
+      "no_services": "لا توجد خدمات مسجلة",
+      "no_branches": "لا توجد بيانات إيرادات للفروع"
+    },
+    "errors": {
+      "fetch_failed": "فشل تحميل إحصائيات لوحة التحكم. يرجى المحاولة مرة أخرى."
+    }
   },
   "dashboard": {
     "title": "لوحة التحكم",
