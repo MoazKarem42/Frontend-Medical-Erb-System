@@ -17,6 +17,7 @@
     "prescriptions": "الروشتات الطبية",
     "medical_records": "السجلات الطبية",
     "services": "الخدمات",
+    "invoices": "الفواتير",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -58,6 +59,8 @@
     "medical_record_details_title": "لوحة التحكم: تفاصيل السجل الطبي",
     "service_list_title": "لوحة التحكم: قائمة الخدمات",
     "service_details_title": "لوحة التحكم: تفاصيل الخدمة",
+    "invoice_list_title": "لوحة التحكم: قائمة الفواتير",
+    "invoice_details_title": "لوحة التحكم: تفاصيل الفاتورة",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -1179,6 +1182,145 @@
       "created_at": "تاريخ الإنشاء",
       "updated_at": "تاريخ التحديث",
       "edit_service": "تعديل الخدمة",
+      "close": "إغلاق"
+    }
+  },
+
+  "invoices": {
+    "title": "الفواتير",
+    "new_invoice": "فاتورة جديدة",
+    "search_placeholder": "البحث برقم الفاتورة...",
+    "not_found": "لم يتم العثور على فواتير",
+    "toast": {
+      "invoice_created_toast": "تم إنشاء الفاتورة بنجاح",
+      "invoice_updated_toast": "تم تحديث الفاتورة بنجاح",
+      "invoice_deleted_toast": "تم حذف الفاتورة بنجاح",
+      "pdf_generated_toast": "تم تحميل ملف الفاتورة PDF بنجاح"
+    },
+    "status": {
+      "all": "جميع الحالات",
+      "unpaid": "غير مدفوعة",
+      "partially_paid": "مدفوعة جزئياً",
+      "paid": "مدفوعة"
+    },
+    "table": {
+      "invoice_number": "رقم الفاتورة",
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "branch": "الفرع",
+      "service": "الخدمة",
+      "price": "السعر",
+      "discount": "الخصم",
+      "total": "الإجمالي",
+      "paid": "المدفوع",
+      "remaining": "المتبقي",
+      "status": "الحالة",
+      "issue_date": "تاريخ الإصدار",
+      "actions": "الإجراءات"
+    },
+    "filter_popup": {
+      "title": "تصفية الفواتير",
+      "fields": {
+        "patient": {
+          "label": "المريض",
+          "placeholder": "اختر المريض"
+        },
+        "doctor": {
+          "label": "الطبيب",
+          "placeholder": "اختر الطبيب"
+        },
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "service": {
+          "label": "الخدمة",
+          "placeholder": "اختر الخدمة"
+        },
+        "status": {
+          "label": "حالة الفاتورة",
+          "placeholder": "اختر الحالة"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "download_pdf": "تحميل الفاتورة PDF",
+      "view_pdf": "معاينة الفاتورة PDF"
+    },
+    "confirm": {
+      "delete_title": "حذف الفاتورة",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذه الفاتورة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+      "yes_delete": "نعم، احذف"
+    },
+    "form": {
+      "add_new_invoice": "إضافة فاتورة جديدة",
+      "edit_invoice": "تعديل الفاتورة",
+      "patient": "المريض",
+      "patient_placeholder": "اختر المريض",
+      "doctor": "الطبيب",
+      "doctor_placeholder": "اختر الطبيب (اختياري)",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "appointment": "الموعد",
+      "appointment_placeholder": "اختر الموعد (اختياري)",
+      "service": "الخدمة",
+      "service_placeholder": "اختر الخدمة",
+      "price": "السعر",
+      "price_placeholder": "0.00",
+      "discount": "الخصم",
+      "discount_placeholder": "0.00",
+      "total": "المبلغ الإجمالي",
+      "paid_amount": "المبلغ المدفوع",
+      "paid_amount_placeholder": "0.00",
+      "remaining_amount": "المبلغ المتبقي",
+      "notes": "الملاحظات",
+      "notes_placeholder": "أدخل ملاحظات إضافية للفاتورة...",
+      "cancel": "إلغاء",
+      "create": "إنشاء الفاتورة",
+      "update": "حفظ التغييرات",
+      "validation": {
+        "patient_required": "المريض مطلوب",
+        "branch_required": "الفرع مطلوب",
+        "service_required": "الخدمة مطلوبة",
+        "price_required": "السعر مطلوب",
+        "price_number": "يجب أن يكون السعر رقماً",
+        "price_min": "لا يمكن أن يكون السعر سالباً",
+        "discount_number": "يجب أن يكون الخصم رقماً",
+        "discount_min": "لا يمكن أن يكون الخصم سالباً",
+        "paid_amount_number": "يجب أن يكون المبلغ المدفوع رقماً",
+        "paid_amount_min": "لا يمكن أن يكون المبلغ المدفوع سالباً"
+      }
+    },
+    "details": {
+      "title": "تفاصيل الفاتورة",
+      "invoice_info": "معلومات الفاتورة",
+      "invoice_number": "رقم الفاتورة",
+      "issue_date": "تاريخ الإصدار",
+      "status": "حالة السداد",
+      "patient_info": "بيانات المريض",
+      "doctor_info": "بيانات الطبيب",
+      "branch_info": "بيانات الفرع",
+      "appointment_info": "بيانات الموعد",
+      "service_info": "الخدمة المقدمة",
+      "financial_summary": "الملخص المالي",
+      "price": "سعر الخدمة",
+      "discount": "الخصم",
+      "total": "صافي الإجمالي",
+      "paid_amount": "المبلغ المدفوع",
+      "remaining_amount": "المتبقي للاستحقاق",
+      "notes": "الملاحظات",
+      "no_notes": "لا توجد ملاحظات مسجلة",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث",
+      "download_pdf": "تحميل الفاتورة PDF",
       "close": "إغلاق"
     }
   },

@@ -17,6 +17,7 @@
     "prescriptions": "Prescriptions",
     "medical_records": "Medical Records",
     "services": "Services",
+    "invoices": "Invoices",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -58,6 +59,8 @@
     "medical_record_details_title": "Dashboard: Medical Record Details",
     "service_list_title": "Dashboard: Service List",
     "service_details_title": "Dashboard: Service Details",
+    "invoice_list_title": "Dashboard: Invoice List",
+    "invoice_details_title": "Dashboard: Invoice Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -1180,6 +1183,145 @@
       "created_at": "Created At",
       "updated_at": "Updated At",
       "edit_service": "Edit Service",
+      "close": "Close"
+    }
+  },
+
+  "invoices": {
+    "title": "Invoices",
+    "new_invoice": "New Invoice",
+    "search_placeholder": "Search invoice number...",
+    "not_found": "No invoices found",
+    "toast": {
+      "invoice_created_toast": "Invoice created successfully",
+      "invoice_updated_toast": "Invoice updated successfully",
+      "invoice_deleted_toast": "Invoice deleted successfully",
+      "pdf_generated_toast": "Invoice PDF downloaded successfully"
+    },
+    "status": {
+      "all": "All Statuses",
+      "unpaid": "Unpaid",
+      "partially_paid": "Partially Paid",
+      "paid": "Paid"
+    },
+    "table": {
+      "invoice_number": "Invoice #",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "branch": "Branch",
+      "service": "Service",
+      "price": "Price",
+      "discount": "Discount",
+      "total": "Total",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "status": "Status",
+      "issue_date": "Issue Date",
+      "actions": "Actions"
+    },
+    "filter_popup": {
+      "title": "Filter Invoices",
+      "fields": {
+        "patient": {
+          "label": "Patient",
+          "placeholder": "Select Patient"
+        },
+        "doctor": {
+          "label": "Doctor",
+          "placeholder": "Select Doctor"
+        },
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "service": {
+          "label": "Service",
+          "placeholder": "Select Service"
+        },
+        "status": {
+          "label": "Invoice Status",
+          "placeholder": "Select Status"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "download_pdf": "Download PDF",
+      "view_pdf": "View PDF"
+    },
+    "confirm": {
+      "delete_title": "Delete Invoice",
+      "delete_message": "Are you sure you want to permanently delete this invoice? This action cannot be undone.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_invoice": "Add New Invoice",
+      "edit_invoice": "Edit Invoice",
+      "patient": "Patient",
+      "patient_placeholder": "Select Patient",
+      "doctor": "Doctor",
+      "doctor_placeholder": "Select Doctor (Optional)",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "appointment": "Appointment",
+      "appointment_placeholder": "Select Appointment (Optional)",
+      "service": "Service",
+      "service_placeholder": "Select Service",
+      "price": "Price",
+      "price_placeholder": "0.00",
+      "discount": "Discount",
+      "discount_placeholder": "0.00",
+      "total": "Total Amount",
+      "paid_amount": "Paid Amount",
+      "paid_amount_placeholder": "0.00",
+      "remaining_amount": "Remaining Balance",
+      "notes": "Notes",
+      "notes_placeholder": "Enter optional invoice notes...",
+      "cancel": "Cancel",
+      "create": "Create Invoice",
+      "update": "Save Changes",
+      "validation": {
+        "patient_required": "Patient is required",
+        "branch_required": "Branch is required",
+        "service_required": "Service is required",
+        "price_required": "Price is required",
+        "price_number": "Price must be a valid number",
+        "price_min": "Price cannot be negative",
+        "discount_number": "Discount must be a valid number",
+        "discount_min": "Discount cannot be negative",
+        "paid_amount_number": "Paid amount must be a valid number",
+        "paid_amount_min": "Paid amount cannot be negative"
+      }
+    },
+    "details": {
+      "title": "Invoice Details",
+      "invoice_info": "Invoice Information",
+      "invoice_number": "Invoice #",
+      "issue_date": "Issue Date",
+      "status": "Payment Status",
+      "patient_info": "Patient Details",
+      "doctor_info": "Doctor Details",
+      "branch_info": "Branch Details",
+      "appointment_info": "Appointment Details",
+      "service_info": "Service Rendered",
+      "financial_summary": "Financial Summary",
+      "price": "Unit Price",
+      "discount": "Discount",
+      "total": "Net Total",
+      "paid_amount": "Paid Amount",
+      "remaining_amount": "Balance Due",
+      "notes": "Notes",
+      "no_notes": "No notes provided",
+      "created_at": "Created At",
+      "updated_at": "Updated At",
+      "download_pdf": "Download PDF",
       "close": "Close"
     }
   },

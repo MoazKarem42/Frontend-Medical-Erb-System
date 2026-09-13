@@ -71,6 +71,7 @@ const ICONS = {
   prescriptions: iconName('healthicons:rx-outline'),
   medicalRecords: iconName('solar:clipboard-medical-outline'),
   services: iconName('solar:medical-kit-outline'),
+  invoices: iconName('solar:bill-list-outline'),
   assignees: iconName('clarity:assign-user-line'),
   branches: iconName('fluent:branch-16-regular'),
 
@@ -96,6 +97,7 @@ const ICONS = {
   prescriptionsActive: iconName('healthicons:rx'),
   medicalRecordsActive: iconName('solar:clipboard-medical-bold'),
   servicesActive: iconName('solar:medical-kit-bold'),
+  invoicesActive: iconName('solar:bill-list-bold'),
   leadsActive: iconName('icon-park-solid:appointment'),
   customersActive: iconName('tabler:users-group'),
   branchesActive: iconName('fluent:branch-16-filled'),
@@ -206,6 +208,16 @@ export function useNavData() {
     [t]
   );
 
+  const invoicesList = useMemo(
+    () => ({
+      title: t('navigation.invoices'),
+      path: paths.dashboard.invoices.root,
+      icon: ICONS.invoices,
+      iconActive: ICONS.invoicesActive,
+    }),
+    [t]
+  );
+
   const usersList = useMemo(
     () => ({
       title: t('navigation.users'),
@@ -236,6 +248,7 @@ export function useNavData() {
           ...(prescriptionsList ? [prescriptionsList] : []),
           ...(medicalRecordsList ? [medicalRecordsList] : []),
           ...(servicesList ? [servicesList] : []),
+          ...(invoicesList ? [invoicesList] : []),
         ],
       },
     ],
@@ -249,6 +262,7 @@ export function useNavData() {
       prescriptionsList,
       medicalRecordsList,
       servicesList,
+      invoicesList,
       usersList,
     ]
   );
