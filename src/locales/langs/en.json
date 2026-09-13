@@ -19,6 +19,7 @@
     "services": "Services",
     "invoices": "Invoices",
     "payments": "Payments",
+    "expenses": "Expenses",
     "ads_management": "Ads Management",
     "branches": "Branches",
     "doctors": "Doctors",
@@ -63,6 +64,8 @@
     "invoice_details_title": "Dashboard: Invoice Details",
     "payment_list_title": "Dashboard: Payment List",
     "payment_details_title": "Dashboard: Payment Details",
+    "expense_list_title": "Dashboard: Expense List",
+    "expense_details_title": "Dashboard: Expense Details",
     "clinic_list_title": "Dashboard: Clinic List",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
@@ -1439,6 +1442,149 @@
       "patient_info": "Patient Details",
       "notes": "Notes",
       "no_notes": "No notes recorded",
+      "created_by": "Recorded By",
+      "created_at": "Created At",
+      "updated_at": "Updated At",
+      "close": "Close"
+    }
+  },
+
+  "expenses": {
+    "title": "Expenses",
+    "new_expense": "New Expense",
+    "search_placeholder": "Search expenses by title or description...",
+    "not_found": "No expenses found",
+    "summary": {
+      "total_expenses": "Total Expenses",
+      "total_count": "Total Transactions",
+      "top_category": "Top Category",
+      "top_payment_method": "Top Payment Method",
+      "no_data": "No expense data"
+    },
+    "categories": {
+      "all": "All Categories",
+      "rent": "Rent",
+      "salaries": "Salaries",
+      "utilities": "Utilities",
+      "medical_supplies": "Medical Supplies",
+      "office_supplies": "Office Supplies",
+      "maintenance": "Maintenance",
+      "marketing": "Marketing",
+      "taxes": "Taxes",
+      "other": "Other"
+    },
+    "methods": {
+      "all": "All Methods",
+      "cash": "Cash",
+      "card": "Credit/Debit Card",
+      "bank_transfer": "Bank Transfer",
+      "check": "Check",
+      "online": "Online",
+      "other": "Other"
+    },
+    "toast": {
+      "expense_created_toast": "Expense created successfully",
+      "expense_updated_toast": "Expense updated successfully",
+      "expense_deleted_toast": "Expense deleted successfully"
+    },
+    "table": {
+      "expense_id": "Ref #",
+      "title": "Title",
+      "branch": "Branch",
+      "amount": "Amount",
+      "category": "Category",
+      "date": "Date",
+      "method": "Payment Method",
+      "receipt": "Receipt",
+      "actions": "Actions"
+    },
+    "filter_popup": {
+      "title": "Filter Expenses",
+      "fields": {
+        "branch": {
+          "label": "Branch",
+          "placeholder": "Select Branch"
+        },
+        "category": {
+          "label": "Category",
+          "placeholder": "Select Category"
+        },
+        "payment_method": {
+          "label": "Payment Method",
+          "placeholder": "Select Method"
+        },
+        "start_date": {
+          "label": "From Date"
+        },
+        "end_date": {
+          "label": "To Date"
+        }
+      },
+      "buttons": {
+        "clear_all": "Clear All",
+        "cancel": "Cancel",
+        "filter": "Apply Filter"
+      }
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "view_receipt": "View Receipt"
+    },
+    "confirm": {
+      "delete_title": "Delete Expense",
+      "delete_message": "Are you sure you want to permanently delete this expense? This action cannot be undone and will remove the receipt image.",
+      "yes_delete": "Yes, Delete"
+    },
+    "form": {
+      "add_new_expense": "Add New Expense",
+      "edit_expense": "Edit Expense",
+      "branch": "Branch",
+      "branch_placeholder": "Select Branch",
+      "title": "Expense Title",
+      "title_placeholder": "e.g. Clinic Rent, Electricity Bill...",
+      "amount": "Amount",
+      "amount_placeholder": "0.00",
+      "category": "Category",
+      "category_placeholder": "Select Category (Optional)",
+      "date": "Expense Date",
+      "payment_method": "Payment Method",
+      "payment_method_placeholder": "Select Payment Method (Optional)",
+      "receipt_number": "Receipt Number",
+      "receipt_number_placeholder": "e.g. REC-10293 (Optional)",
+      "description": "Description",
+      "description_placeholder": "Enter additional details or notes (Optional)...",
+      "receipt_image": "Receipt Image",
+      "receipt_image_placeholder": "Drop receipt image here, or browse",
+      "receipt_image_hint": "Allowed *.jpeg, *.jpg, *.png, *.webp (max 10MB)",
+      "remove_image": "Remove Receipt",
+      "cancel": "Cancel",
+      "create": "Create Expense",
+      "update": "Save Changes",
+      "validation": {
+        "branch_required": "Branch is required",
+        "title_required": "Title is required",
+        "amount_required": "Amount is required",
+        "amount_number": "Amount must be a valid number",
+        "amount_min": "Amount must be at least 0.01"
+      }
+    },
+    "details": {
+      "title": "Expense Details",
+      "expense_info": "Expense Information",
+      "expense_ref": "Reference #",
+      "amount": "Total Amount",
+      "branch": "Branch",
+      "category": "Category",
+      "date": "Expense Date",
+      "payment_method": "Payment Method",
+      "receipt_number": "Receipt Number",
+      "description": "Description / Notes",
+      "no_description": "No description provided",
+      "receipt_image": "Receipt Attachment",
+      "no_receipt": "No receipt image attached",
+      "view_original_image": "Open Full Receipt",
       "created_by": "Recorded By",
       "created_at": "Created At",
       "updated_at": "Updated At",

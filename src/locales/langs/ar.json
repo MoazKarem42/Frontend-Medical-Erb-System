@@ -19,6 +19,7 @@
     "services": "الخدمات",
     "invoices": "الفواتير",
     "payments": "المدفوعات",
+    "expenses": "المصروفات",
     "ads_management": "إدارة الإعلانات",
     "branches": "الفروع",
     "doctors": "الأطباء",
@@ -63,6 +64,8 @@
     "invoice_details_title": "لوحة التحكم: تفاصيل الفاتورة",
     "payment_list_title": "لوحة التحكم: قائمة المدفوعات",
     "payment_details_title": "لوحة التحكم: تفاصيل الدفعة",
+    "expense_list_title": "لوحة التحكم: قائمة المصروفات",
+    "expense_details_title": "لوحة التحكم: تفاصيل المصروف",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
@@ -1439,6 +1442,149 @@
       "notes": "الملاحظات",
       "no_notes": "لا توجد ملاحظات مسجلة",
       "created_by": "سُجّلت بواسطة",
+      "created_at": "تاريخ التسجيل",
+      "updated_at": "تاريخ التحديث",
+      "close": "إغلاق"
+    }
+  },
+
+  "expenses": {
+    "title": "المصروفات",
+    "new_expense": "مصروف جديد",
+    "search_placeholder": "البحث في المصروفات بالعنوان أو الوصف...",
+    "not_found": "لم يتم العثور على مصروفات",
+    "summary": {
+      "total_expenses": "إجمالي المصروفات",
+      "total_count": "عدد المعاملات",
+      "top_category": "أعلى تصنيف",
+      "top_payment_method": "طريقة الدفع الأكثر استخداماً",
+      "no_data": "لا توجد بيانات مصروفات"
+    },
+    "categories": {
+      "all": "جميع التصنيفات",
+      "rent": "إيجار",
+      "salaries": "رواتب وأجور",
+      "utilities": "مرافق وفواتير",
+      "medical_supplies": "مستلزمات طبية",
+      "office_supplies": "أدوات ومستلزمات مكتبية",
+      "maintenance": "صيانة وتشغيل",
+      "marketing": "تسويق ودعاية",
+      "taxes": "ضرائب ورسوم",
+      "other": "أخرى"
+    },
+    "methods": {
+      "all": "جميع الطرق",
+      "cash": "نقداً (كاش)",
+      "card": "بطاقة بنكية",
+      "bank_transfer": "تحويل بنكي",
+      "check": "شيك",
+      "online": "دفع إلكتروني",
+      "other": "أخرى"
+    },
+    "toast": {
+      "expense_created_toast": "تم تسجيل المصروف بنجاح",
+      "expense_updated_toast": "تم تحديث بيانات المصروف بنجاح",
+      "expense_deleted_toast": "تم حذف المصروف بنجاح"
+    },
+    "table": {
+      "expense_id": "رقم المرجع",
+      "title": "عنوان المصروف",
+      "branch": "الفرع",
+      "amount": "المبلغ",
+      "category": "التصنيف",
+      "date": "التاريخ",
+      "method": "طريقة الدفع",
+      "receipt": "الإيصال",
+      "actions": "الإجراءات"
+    },
+    "filter_popup": {
+      "title": "تصفية المصروفات",
+      "fields": {
+        "branch": {
+          "label": "الفرع",
+          "placeholder": "اختر الفرع"
+        },
+        "category": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف"
+        },
+        "payment_method": {
+          "label": "طريقة الدفع",
+          "placeholder": "اختر طريقة الدفع"
+        },
+        "start_date": {
+          "label": "من تاريخ"
+        },
+        "end_date": {
+          "label": "إلى تاريخ"
+        }
+      },
+      "buttons": {
+        "clear_all": "مسح الكل",
+        "cancel": "إلغاء",
+        "filter": "تطبيق التصفية"
+      }
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "view_receipt": "عرض الإيصال"
+    },
+    "confirm": {
+      "delete_title": "حذف المصروف نهائياً",
+      "delete_message": "هل أنت متأكد من رغبتك في حذف هذا المصروف نهائياً؟ هذا الإجراء لا يمكن التراجع عنه وسيقوم بحذف صورة الإيصال المرفقة.",
+      "yes_delete": "نعم، احذف"
+    },
+    "form": {
+      "add_new_expense": "إضافة مصروف جديد",
+      "edit_expense": "تعديل المصروف",
+      "branch": "الفرع",
+      "branch_placeholder": "اختر الفرع",
+      "title": "عنوان المصروف",
+      "title_placeholder": "مثال: إيجار العيادة، فاتورة الكهرباء...",
+      "amount": "المبلغ",
+      "amount_placeholder": "0.00",
+      "category": "التصنيف",
+      "category_placeholder": "اختر التصنيف (اختياري)",
+      "date": "تاريخ المصروف",
+      "payment_method": "طريقة الدفع",
+      "payment_method_placeholder": "اختر طريقة الدفع (اختياري)",
+      "receipt_number": "رقم الإيصال / الفاتورة",
+      "receipt_number_placeholder": "مثال: REC-10293 (اختياري)",
+      "description": "الوصف / الملاحظات",
+      "description_placeholder": "أدخل أي تفاصيل أو ملاحظات إضافية (اختياري)...",
+      "receipt_image": "صورة الإيصال",
+      "receipt_image_placeholder": "اسحب وأفلت صورة الإيصال هنا، أو اضغط للتصفح",
+      "receipt_image_hint": "الصيغ المدعومة: *.jpeg, *.jpg, *.png, *.webp (بحد أقصى 10 ميجابايت)",
+      "remove_image": "حذف صورة الإيصال",
+      "cancel": "إلغاء",
+      "create": "تسجيل المصروف",
+      "update": "حفظ التعديلات",
+      "validation": {
+        "branch_required": "الفرع مطلوب",
+        "title_required": "عنوان المصروف مطلوب",
+        "amount_required": "المبلغ مطلوب",
+        "amount_number": "يجب أن يكون المبلغ رقماً صالحاً",
+        "amount_min": "يجب أن يكون المبلغ أكبر من 0"
+      }
+    },
+    "details": {
+      "title": "تفاصيل المصروف",
+      "expense_info": "بيانات المصروف",
+      "expense_ref": "رقم المرجع",
+      "amount": "المبلغ الإجمالي",
+      "branch": "الفرع",
+      "category": "التصنيف",
+      "date": "تاريخ المصروف",
+      "payment_method": "طريقة الدفع",
+      "receipt_number": "رقم الإيصال",
+      "description": "الوصف / الملاحظات",
+      "no_description": "لا يوجد وصف مدخل",
+      "receipt_image": "مرفق الإيصال",
+      "no_receipt": "لا يوجد إيصال مرفق",
+      "view_original_image": "عرض الإيصال بالحجم الكامل",
+      "created_by": "سُجِّل بواسطة",
       "created_at": "تاريخ التسجيل",
       "updated_at": "تاريخ التحديث",
       "close": "إغلاق"
