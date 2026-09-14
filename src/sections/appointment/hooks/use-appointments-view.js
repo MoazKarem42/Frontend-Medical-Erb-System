@@ -73,6 +73,7 @@ export function useAppointmentsView(appointmentData = null) {
       await AppointmentApiEndpoints.deleteAppointment({ _id: appointmentId });
       enqueueSnackbar(t('appointments.toast.appointment_cancelled_toast'));
       queryClient.invalidateQueries({ queryKey: ['all-appointments'] });
+      queryClient.invalidateQueries({ queryKey: ['appointment-summary'] });
       closeConfirm();
     } catch (e) {
       const errorMsg = e?.response?.data?.message || t('common.toast_err');

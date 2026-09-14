@@ -883,7 +883,18 @@
       "time_unavailable": "Selected time is outside the doctor's working hours",
       "doctor_schedule": "Doctor Schedule",
       "working_hours": "Working Hours",
-      "working_days": "Working Days"
+      "working_days": "Working Days",
+      "doctor_busy_error": "The doctor already has an appointment scheduled during this time slot. Please select another time."
+    },
+    "summary": {
+      "total_appointments": "Total Appointments",
+      "all_appointments": "All recorded visits",
+      "completed": "Completed",
+      "completed_desc": "Completed visits",
+      "upcoming": "Upcoming / Scheduled",
+      "upcoming_desc": "Scheduled & confirmed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
     },
     "details": {
       "title": "Appointment Details",

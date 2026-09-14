@@ -54,6 +54,7 @@ export default function StatusDropdownAction({ row, onSuccess }) {
       enqueueSnackbar(t('appointments.toast.appointment_updated_toast'));
       queryClient.invalidateQueries({ queryKey: ['all-appointments'] });
       queryClient.invalidateQueries({ queryKey: ['appointment-details'] });
+      queryClient.invalidateQueries({ queryKey: ['appointment-summary'] });
 
       if (onSuccess) {
         onSuccess(newStatus);

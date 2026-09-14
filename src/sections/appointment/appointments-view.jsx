@@ -17,6 +17,7 @@ import { useSettingsContext } from 'src/components/settings';
 import AppointmentsPopups from './appointments-popup';
 import AppointmentsGridView from './view/appointments-grid-view';
 import AppointmentsListView from './view/appointments-list-view';
+import AppointmentSummaryCards from './appointment-summary-cards';
 import { useAppointmentsView } from './hooks/use-appointments-view';
 import AppointmentConfirmDialogs from './appointment-confirm-dialog';
 
@@ -62,6 +63,8 @@ export default function AppointmentsView({ appointmentData = null }) {
       />
 
       <Box my={3} sx={{ width: '100%', height: '1px', bgcolor: 'system.greyLight' }} />
+
+      <AppointmentSummaryCards filters={filters} />
 
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
         <SearchField

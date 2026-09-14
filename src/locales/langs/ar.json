@@ -882,7 +882,18 @@
       "time_unavailable": "الوقت المحدد خارج ساعات عمل الطبيب",
       "doctor_schedule": "جدول مواعيد الطبيب",
       "working_hours": "ساعات العمل",
-      "working_days": "أيام العمل"
+      "working_days": "أيام العمل",
+      "doctor_busy_error": "الطبيب لديه موعد محجوز بالفعل خلال هذه الفترة الزمنية. يرجى اختيار موعد آخر."
+    },
+    "summary": {
+      "total_appointments": "إجمالي المواعيد",
+      "all_appointments": "جميع المواعيد المسجلة",
+      "completed": "المواعيد المكتملة",
+      "completed_desc": "زيارات تم إنجازها",
+      "upcoming": "المواعيد القادمة / المجدولة",
+      "upcoming_desc": "مواعيد مؤكدة وقيد الانتظار",
+      "cancelled": "المواعيد الملغاة",
+      "no_show": "لم يحضر"
     },
     "details": {
       "title": "تفاصيل الموعد",

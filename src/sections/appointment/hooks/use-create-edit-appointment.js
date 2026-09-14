@@ -38,7 +38,11 @@ const formatTime = (time) => {
     return dayjs(time).format('HH:mm');
   }
   if (typeof time === 'string') {
-    if (/^\d{2}:\d{2}/.test(time)) return time.substring(0, 5);
+    const match = time.match(/^(\d{1,2}):(\d{2})/);
+    if (match) {
+      const [, hours, minutes] = match;
+      return `${hours.padStart(2, '0')}:${minutes}`;
+    }
     if (dayjs(time).isValid()) return dayjs(time).format('HH:mm');
     return time;
   }
@@ -401,19 +405,89 @@ export default function useAppointmentCreateEditPopup({ handleClose, open, data 
   }, [open, data, reset]);
 
   const onSubmit = handleSubmit(
-    (formValues) => {
+    async (formValues) => {
       setLoading(true);
 
       const appointmentId = data?._id || data?.id;
+      const targetDate = formatDateToISO(formValues.date);
+      const targetStartTime = formatTime(formValues.startTime);
+      let targetEndTime = formatTime(formValues.endTime);
+
+      if (!targetEndTime && targetStartTime) {
+        const parsedStart = parseTimeStringToDate(formValues.startTime);
+        if (parsedStart) {
+          const dur = Number(formValues.duration) || 30;
+          targetEndTime = dayjs(parsedStart).add(dur, 'minute').format('HH:mm');
+        }
+      }
+
+      // Check doctor availability & schedule conflict
+      if (formValues.doctor && targetDate && targetStartTime && targetEndTime) {
+        try {
+          const existingRes = await AppointmentApiEndpoints.getAllAppointments({
+            doctor: formValues.doctor,
+            date: targetDate,
+            limit: 100,
+          });
+
+          let existingList = [];
+          if (Array.isArray(existingRes?.data)) {
+            existingList = existingRes.data;
+          } else if (Array.isArray(existingRes?.appointments)) {
+            existingList = existingRes.appointments;
+          } else if (Array.isArray(existingRes)) {
+            existingList = existingRes;
+          }
+
+          const hasConflict = existingList.some((appt) => {
+            const apptId = appt._id || appt.id;
+            if (appointmentId && String(apptId) === String(appointmentId)) {
+              return false;
+            }
+            if (appt.status === 'cancelled' || appt.status === 'no_show') {
+              return false;
+            }
+
+            const apptStart = formatTime(appt.startTime);
+            let apptEnd = formatTime(appt.endTime);
+            if (!apptEnd && apptStart && appt.duration) {
+              const parsed = parseTimeStringToDate(apptStart);
+              if (parsed) {
+                apptEnd = dayjs(parsed).add(appt.duration, 'minute').format('HH:mm');
+              }
+            }
+
+            if (!apptStart || !apptEnd) return false;
+
+            // Overlap check: targetStartTime < apptEnd && targetEndTime > apptStart
+            return targetStartTime < apptEnd && targetEndTime > apptStart;
+          });
+
+          if (hasConflict) {
+            const conflictMsg =
+              t('appointments.form.doctor_busy_error') ||
+              'The doctor already has an appointment scheduled at this time. Please select another slot.';
+            methods.setError('startTime', {
+              type: 'manual',
+              message: conflictMsg,
+            });
+            enqueueSnackbar(conflictMsg, { variant: 'error' });
+            setLoading(false);
+            return;
+          }
+        } catch (checkErr) {
+          console.error('Doctor conflict check error:', checkErr);
+        }
+      }
 
       const payload = {
         patient: formValues.patient,
         doctor: formValues.doctor,
         branch: formValues.branch,
         room: formValues.room || undefined,
-        date: formatDateToISO(formValues.date),
-        startTime: formatTime(formValues.startTime),
-        endTime: formatTime(formValues.endTime),
+        date: targetDate,
+        startTime: targetStartTime,
+        endTime: targetEndTime,
         duration: Number(formValues.duration) || 30,
         type: formValues.type,
         status: formValues.status,
@@ -426,26 +500,27 @@ export default function useAppointmentCreateEditPopup({ handleClose, open, data 
         payload._id = appointmentId;
       }
 
-      (data
-        ? AppointmentApiEndpoints.editAppointment(payload)
-        : AppointmentApiEndpoints.createAppointment(payload)
-      )
-        .then(() => {
-          enqueueSnackbar(
-            data
-              ? t('appointments.form.appointment_updated_successfully')
-              : t('appointments.form.appointment_created_successfully')
-          );
-          handleClose();
-          queryClient.invalidateQueries({ queryKey: ['all-appointments'] });
-        })
-        .catch((error) => {
-          const errorMsg = error?.response?.data?.message || error?.message || t('common.toast_err');
-          enqueueSnackbar(errorMsg, { variant: 'error' });
-        })
-        .finally(() => {
-          setLoading(false);
-        });
+      try {
+        if (data) {
+          await AppointmentApiEndpoints.editAppointment(payload);
+        } else {
+          await AppointmentApiEndpoints.createAppointment(payload);
+        }
+
+        enqueueSnackbar(
+          data
+            ? t('appointments.form.appointment_updated_successfully')
+            : t('appointments.form.appointment_created_successfully')
+        );
+        handleClose();
+        queryClient.invalidateQueries({ queryKey: ['all-appointments'] });
+        queryClient.invalidateQueries({ queryKey: ['appointment-summary'] });
+      } catch (error) {
+        const errorMsg = error?.response?.data?.message || error?.message || t('common.toast_err');
+        enqueueSnackbar(errorMsg, { variant: 'error' });
+      } finally {
+        setLoading(false);
+      }
     },
     () => {}
   );
