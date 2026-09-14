@@ -15,11 +15,15 @@ export const LogoContainer = styled(Box)(({ theme }) => ({
   marginBottom: theme.spacing(4),
 }));
 
-export const LogoImage = styled(Box)({
-  width: 130,
-  height: 60,
-  background: 'url("/logo/logo.png") no-repeat center center / contain',
-  marginRight: 16,
+export const LogoImage = styled(Box)(({ theme }) => {
+  const fallbackLogo = theme.palette.mode === 'dark' ? '/logo/logo.svg' : '/logo/logo-white.svg';
+
+  return {
+    width: 60,
+    height: 60,
+    background: `url("${fallbackLogo}") no-repeat center center / contain`,
+    marginRight: 16,
+  };
 });
 
 export const LogoText = styled(Typography)(({ theme }) => ({
@@ -55,8 +59,6 @@ export const LoginSubtitle = styled(Typography)(({ theme }) => ({
 export const headStackStyles = {
   mb: 2,
 };
-
-
 
 export const rememberMeContainerStyles = {
   display: "flex",

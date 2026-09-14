@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Med Flow - Modern Connected Monogram (Pure Black on Transparent) -->
+  <g fill="#000000">
+    <path d="
+      M 96 146
+      H 134
+      L 195 248
+      L 256 146
+      H 416
+      L 384 186
+      H 294
+      V 244
+      H 382
+      L 356 280
+      H 294
+      V 366
+      H 256
+      V 220
+      L 195 322
+      L 134 220
+      V 366
+      H 96
+      Z
+    " />
+  </g>
+</svg>

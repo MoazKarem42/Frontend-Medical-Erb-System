@@ -234,6 +234,7 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
         );
         handleClose();
         queryClient.invalidateQueries({ queryKey: ['all-patients'] });
+        queryClient.invalidateQueries({ queryKey: ['patient-details'] });
       })
       .catch((error) => {
         const errorMsg = error?.response?.data?.message || error?.message || t('common.toast_err');

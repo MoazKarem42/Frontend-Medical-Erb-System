@@ -37,7 +37,7 @@ export default function JwtForgotPasswordView() {
   const theme = useTheme();
   const [errorMsg, setErrorMsg] = useState('');
   const { enqueueSnackbar } = useSnackbar();
-  
+
   const Schema = Yup.object().shape({
     email: Yup.string()
       .required(t(`${p}.errors.email_required`))
@@ -62,7 +62,7 @@ export default function JwtForgotPasswordView() {
 
     try {
       const response = await AuthApiEndpoints.forgetPassword({ email: formValues.email });
-      
+
       enqueueSnackbar(t(`${p}.toast.otp_sent_successfully`), { variant: 'success' });
       router.push(paths.auth.jwt.otp);
     } catch (error) {
@@ -79,7 +79,7 @@ export default function JwtForgotPasswordView() {
       <Stack spacing={2} sx={formStackStyles}>
         <LogoContainer>
           <LogoImage />
-          <LogoText>Lunixes</LogoText>
+          <LogoText>MedFlow</LogoText>
         </LogoContainer>
 
         <Title>{t(`${p}.title`)}</Title>
@@ -100,11 +100,11 @@ export default function JwtForgotPasswordView() {
           }}
         />
 
-        <Button 
-          type="submit" 
-          fullWidth 
-          variant="contained" 
-          size="small" 
+        <Button
+          type="submit"
+          fullWidth
+          variant="contained"
+          size="small"
           disabled={loading}
           sx={buttonStyles(theme)}
         >

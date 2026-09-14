@@ -80,7 +80,7 @@ export default function JwtChangePasswordView() {
       <Stack spacing={2} sx={formStackStyles}>
         <LogoContainer>
           <LogoImage />
-          <LogoText>Lunixes</LogoText>
+          <LogoText>MedFlow</LogoText>
         </LogoContainer>
 
         <Title>{t(`${p}.title`)}</Title>

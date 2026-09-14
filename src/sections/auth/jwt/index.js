@@ -1,4 +1,4 @@
-import { styled, alpha } from "@mui/material/styles";
+import { styled, alpha , useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { palette } from "src/theme/palette";
@@ -16,12 +16,18 @@ export const LogoContainer = styled(Box)(({ theme }) => ({
   marginBottom: theme.spacing(4),
 }));
 
-export const LogoImage = styled(Box)({
+export const LogoImage = styled(Box)(({})=>{
+  const theme=useTheme()
+  const fallbackLogo = theme.palette.mode === 'dark' ? '/logo/logo.svg' : '/logo/logo-white.svg';
+
+  return{
   width: 60,
   height: 60,
-  background: 'url("/logo/logo.png") no-repeat center center / contain',
+  background: `url(${fallbackLogo}) no-repeat center center / contain`,
   marginRight: 16,
-});
+}
+})
+
 
 export const LogoText = styled(Typography)(({ theme }) => ({
   fontFamily: "Vermin Vibes V, sans-serif",

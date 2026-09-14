@@ -97,7 +97,7 @@ function Header({ onOpenNav }) {
 
           <headerStyles.LogoBlock>
             <headerStyles.LogoImage />
-            <headerStyles.LogoText>Lunixes</headerStyles.LogoText>
+            <headerStyles.LogoText>MedFlow</headerStyles.LogoText>
           </headerStyles.LogoBlock>
 
           <Box sx={{ flexGrow: 1 }} />

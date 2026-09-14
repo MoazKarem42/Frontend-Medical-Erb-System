@@ -66,7 +66,7 @@ export function createHeaderStyles(theme) {
     height: '28px',
   });
 
-  const fallbackLogo = theme.palette.mode === 'dark' ? '/logo/logo-white.png' : '/logo/logo.png';
+  const fallbackLogo = theme.palette.mode === 'dark' ?  '/logo/logo.svg' :'/logo/logo-white.svg' ;
 
   const LogoImage = styled('div')({
     width: '100px',

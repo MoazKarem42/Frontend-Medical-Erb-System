@@ -108,7 +108,7 @@ export default function LoginForm({
       {showLogo && (
         <LogoContainer>
           <LogoImage />
-          <LogoText>Lunixes</LogoText>
+          <LogoText>MedFlow</LogoText>
         </LogoContainer>
       )}
       {showTitle && <LoginTitle>{displayTitle}</LoginTitle>}

@@ -119,7 +119,10 @@ export default function useCreateEditInvoice({ handleClose, data, open }) {
           .typeError(
             t('invoices.form.validation.paid_amount_number') || 'Paid amount must be a number'
           )
-          .min(0, t('invoices.form.validation.paid_amount_min') || 'Paid amount cannot be negative'),
+          .min(
+            0,
+            t('invoices.form.validation.paid_amount_min') || 'Paid amount cannot be negative'
+          ),
         notes: Yup.string(),
       }),
     [t]
@@ -205,9 +208,7 @@ export default function useCreateEditInvoice({ handleClose, data, open }) {
   // Auto-fill price when service selected (if price is 0 or unassigned)
   useEffect(() => {
     if (watchService && Array.isArray(rawServicesList)) {
-      const foundService = rawServicesList.find(
-        (s) => (s._id || s.id) === watchService
-      );
+      const foundService = rawServicesList.find((s) => (s._id || s.id) === watchService);
       if (foundService && foundService.price !== undefined) {
         if (!data || !data.price) {
           setValue('price', foundService.price);
@@ -232,6 +233,7 @@ export default function useCreateEditInvoice({ handleClose, data, open }) {
         discount: Number(formValues.discount || 0),
         paidAmount: Number(formValues.paidAmount || 0),
         notes: formValues.notes || '',
+        // invoiceNumber: Math.ceil(Math.random() * 999),
       };
 
       if (formValues.doctor) {

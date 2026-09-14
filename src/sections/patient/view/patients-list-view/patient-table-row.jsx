@@ -21,8 +21,6 @@ export default function PatientTableRow({ row, selected, onEdit, onViewDetails, 
     phone,
     email,
     gender,
-    age,
-    maritalStatus,
     nationalId,
     photo,
     loading,
@@ -36,8 +34,22 @@ export default function PatientTableRow({ row, selected, onEdit, onViewDetails, 
   return (
     <>
       {loading && <LoaderOverlay />}
-      <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
-        <TableCell sx={{ cursor: 'pointer', fontWeight: 600 }} onClick={() => onViewDetails(row)}>
+      <TableRow
+        onContextMenu={handleContextMenu}
+        hover
+        selected={selected}
+        onClick={(e) => {
+          if (
+            e.target.closest('[data-action="dropdown"]') ||
+            e.target.closest('.MuiIconButton-root')
+          ) {
+            return;
+          }
+          onViewDetails(row);
+        }}
+        sx={{ cursor: 'pointer' }}
+      >
+        <TableCell sx={{ fontWeight: 600 }}>
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               src={typeof photo === 'string' ? photo : undefined}

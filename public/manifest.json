@@ -1,6 +1,6 @@
 {
-  "name": "Lunixes - CRM",
-  "short_name": "Lunixes - CRM",
+  "name": "MedFlow - CRM",
+  "short_name": "MedFlow - CRM",
   "display": "standalone",
   "start_url": "/",
   "theme_color": "#000000",

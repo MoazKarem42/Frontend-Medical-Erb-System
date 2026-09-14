@@ -35,12 +35,27 @@ const PatientCard = ({ row, onEdit, onViewDetails, onDelete }) => {
   return (
     <Box
       onContextMenu={handleContextMenu}
+      onClick={(e) => {
+        if (
+          e.target.closest('[data-action="dropdown"]') ||
+          e.target.closest('.MuiIconButton-root')
+        ) {
+          return;
+        }
+        onViewDetails(row);
+      }}
       sx={{
         ...mainCardStyle,
-        height: '100%', // تثبيت الطول ليكون متساوياً لجميع الكاردات في الصف
+        height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between', // توزيع المحتوى لملء المساحة بالتساوي
+        justifyContent: 'space-between',
+        cursor: 'pointer',
+        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+        '&:hover': {
+          transform: 'translateY(-2px)',
+          boxShadow: (theme) => theme.customShadows.z8,
+        },
       }}
       p={2}
     >

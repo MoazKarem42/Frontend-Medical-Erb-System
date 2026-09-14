@@ -1,7 +1,12 @@
+import { useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+
+import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks';
 
 import { useTranslate } from 'src/locales';
 
@@ -43,6 +48,18 @@ export default function PatientsView() {
     deletePatientHandler,
   } = usePatientsView();
 
+  const router = useRouter();
+
+  const handleViewDetails = useCallback(
+    (patient) => {
+      const patientId = patient?._id || patient?.id;
+      if (patientId) {
+        router.push(paths.dashboard.patients.details(patientId));
+      }
+    },
+    [router]
+  );
+
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <PageHeader
@@ -82,7 +99,7 @@ export default function PatientsView() {
           sort={sort}
           filters={filters}
           onEdit={(patient) => openModal('edit', patient)}
-          onViewDetails={(patient) => openModal('details', patient)}
+          onViewDetails={handleViewDetails}
           onDelete={(patient) => openConfirm('delete', patient)}
         />
       ) : (
@@ -92,7 +109,7 @@ export default function PatientsView() {
           sort={sort}
           filters={filters}
           onEdit={(patient) => openModal('edit', patient)}
-          onViewDetails={(patient) => openModal('details', patient)}
+          onViewDetails={handleViewDetails}
           onDelete={(patient) => openConfirm('delete', patient)}
         />
       )}

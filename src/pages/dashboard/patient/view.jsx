@@ -1,14 +1,10 @@
-import i18next from 'i18next';
 import { Helmet } from 'react-helmet-async';
 
 import { useParams } from 'src/routes/hooks';
 
 import { useTranslate } from 'src/locales';
-import { useGetPatientById } from 'src/services/patient/queries';
 
-import { LoadingScreen } from 'src/components/loading-screen';
-
-import PatientsView from 'src/sections/patient/patients-view';
+import PatientDetailsView from '@/sections/patient/patient-details-view'
 
 // ----------------------------------------------------------------------
 
@@ -18,14 +14,13 @@ export default function PatientViewPage() {
 
   const { id } = params;
 
-  const { isLoading, data: patientData } = useGetPatientById(i18next.language, id, true);
-
   return (
     <>
       <Helmet>
-        <title>{t('pages.patient_details_title')}</title>
+        <title>{t('pages.patient_details_title') || 'Patient Details'}</title>
       </Helmet>
-      {isLoading ? <LoadingScreen /> : <PatientsView patientData={patientData?.data || patientData} />}
+
+      <PatientDetailsView id={id} />
     </>
   );
 }
