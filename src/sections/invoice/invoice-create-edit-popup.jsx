@@ -142,7 +142,7 @@ export default function InvoiceCreateEditPopup({ handleClose, open, data }) {
               </Box>
 
               <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }} alignItems="center">
-                <Box sx={{ flex: 1, width: '100%' }}>
+                {/* <Box sx={{ flex: 1, width: '100%' }}>
                   <RHFTextField
                     name="paidAmount"
                     type="number"
@@ -150,9 +150,9 @@ export default function InvoiceCreateEditPopup({ handleClose, open, data }) {
                     placeholder={t('invoices.form.paid_amount_placeholder') || '0.00'}
                     InputProps={{ inputProps: { min: 0, step: 'any' } }}
                   />
-                </Box>
+                </Box> */}
 
-                <Box
+                {/* <Box
                   sx={{
                     flex: 1,
                     width: '100%',
@@ -175,7 +175,7 @@ export default function InvoiceCreateEditPopup({ handleClose, open, data }) {
                   >
                     {Number(computedRemaining).toLocaleString()} {currency}
                   </Typography>
-                </Box>
+                </Box> */}
               </Stack>
             </Stack>
           </Box>

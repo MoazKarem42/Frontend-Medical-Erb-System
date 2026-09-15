@@ -49,3 +49,15 @@ export function useGetAppointmentSummary(language, enabled, filters = {}) {
   });
 }
 
+export function useGetConfirmedAppointments(language, enabled, params = {}) {
+  return useQuery({
+    queryKey: ['confirmed-appointments', language, params],
+    queryFn: () =>
+      AppointmentApiEndpoints.getAllAppointments({
+        status: 'confirmed',
+        limit: 100,
+        ...params,
+      }).then((res) => res),
+    enabled,
+  });
+}

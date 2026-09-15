@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import i18next from 'i18next';
 import { useSnackbar } from 'notistack';
 
 import { useDebounce } from 'src/hooks/use-debounce';
@@ -7,6 +8,7 @@ import { queryClient } from 'src/utils/react-query';
 
 import { useTranslate } from 'src/locales';
 import AppointmentApiEndpoints from 'src/services/appointment/api';
+import { useGetConfirmedAppointments } from 'src/services/appointment/queries';
 
 export function useAppointmentsView(appointmentData = null) {
   const { enqueueSnackbar } = useSnackbar();
@@ -40,6 +42,20 @@ export function useAppointmentsView(appointmentData = null) {
   });
 
   const [loading, setLoading] = useState(false);
+
+  // Confirmed appointments for quick medical record creation
+  const confirmedAppointmentsQuery = useGetConfirmedAppointments(i18next.language, true);
+  const confirmedAppointments = useMemo(() => {
+    const raw =
+      confirmedAppointmentsQuery?.data?.data?.data ||
+      confirmedAppointmentsQuery?.data?.data ||
+      confirmedAppointmentsQuery?.data ||
+      [];
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((item) => item?.status === 'confirmed');
+  }, [confirmedAppointmentsQuery?.data]);
+
+  const hasConfirmedAppointments = confirmedAppointments.length > 0;
 
   // ---------------- handlers ----------------
   const openModal = (type, data = null) => setModal({ type, data });
@@ -94,6 +110,9 @@ export function useAppointmentsView(appointmentData = null) {
     loading,
     filters,
     haveAddAppointmentAccess: true,
+    hasConfirmedAppointments,
+    confirmedAppointments,
+    confirmedAppointmentsCount: confirmedAppointments.length,
 
     // setters
     setView,

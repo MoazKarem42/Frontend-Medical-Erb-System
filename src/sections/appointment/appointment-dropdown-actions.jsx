@@ -55,7 +55,6 @@ const AppointmentDropdownActions = ({
             onViewDetails(row);
           }}
         >
-          <Iconify icon="solar:eye-bold" sx={{ mr: 1, width: 18, height: 18 }} />
           {t('appointments.actions.view_details')}
         </MenuItem>
 
@@ -65,7 +64,6 @@ const AppointmentDropdownActions = ({
             onEdit(row);
           }}
         >
-          <Iconify icon="solar:pen-bold" sx={{ mr: 1, width: 18, height: 18 }} />
           {t('appointments.actions.edit')}
         </MenuItem>
 
@@ -76,7 +74,6 @@ const AppointmentDropdownActions = ({
           }}
           sx={{ color: 'error.main' }}
         >
-          <Iconify icon="solar:calendar-cross-bold" sx={{ mr: 1, width: 18, height: 18 }} />
           {t('appointments.actions.cancel')}
         </MenuItem>
       </CustomPopover>

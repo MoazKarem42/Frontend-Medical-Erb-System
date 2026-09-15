@@ -44,6 +44,7 @@ export default function AppointmentsView({ appointmentData = null }) {
     updateFilters,
     handleClearFilters,
     deleteAppointmentHandler,
+    hasConfirmedAppointments,
   } = useAppointmentsView(appointmentData);
 
   return (
@@ -53,6 +54,17 @@ export default function AppointmentsView({ appointmentData = null }) {
         rightSection={
           <>
             <ViewToggle view={view} setView={setView} />
+
+            {hasConfirmedAppointments && (
+              <Button
+                variant="outlined"
+                color="primary"
+                startIcon={<Iconify icon="solar:document-add-bold" width={18} />}
+                onClick={() => openModal('quick_medical_record')}
+              >
+                {t('appointments.quick_medical_record') || 'Quick Medical Record'}
+              </Button>
+            )}
 
             <Button variant="contained" onClick={() => openModal('create')}>
               <Iconify icon="line-md:plus" width={13} />

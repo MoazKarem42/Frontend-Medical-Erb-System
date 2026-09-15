@@ -24,14 +24,13 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import Cookies from 'js-cookie';
 import { useEffect } from 'react';
 import { AuthProvider } from 'src/auth/context/jwt';
-// import { CrmColorProvider } from "src/contexts/crm-color-context";
+import { CrmColorProvider } from "src/contexts/crm-color-context";
 import HttpHelpers from './services/helpers';
 import { queryClient } from './utils/react-query';
 
 HttpHelpers.setBaseUrl(import.meta.env.VITE_API_URL);
 
 // ----------------------------------------------------------------------
-
 export default function App() {
   useScrollToTop();
   const access_token = Cookies.get('access_token');
@@ -185,7 +184,7 @@ export default function App() {
               themeStretch: false,
             }}
           >
-            {/* <CrmColorProvider> */}
+            <CrmColorProvider>
             <ThemeProvider>
               <MotionLazy>
                 <SnackbarProvider>
@@ -195,7 +194,7 @@ export default function App() {
                 </SnackbarProvider>
               </MotionLazy>
             </ThemeProvider>
-            {/* </CrmColorProvider> */}
+            </CrmColorProvider>
           </SettingsProvider>
         </LocalizationProvider>
       </AuthProvider>
