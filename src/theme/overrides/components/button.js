@@ -57,22 +57,20 @@ export function button(theme) {
         }),
       }),
       ...(containedVariant && {
-        color: theme.palette.common.white ,
+        color: theme.palette.common.white,
         backgroundColor: theme.palette.primary.main,
         '&:hover': {
-          backgroundColor: lightMode ? theme.palette.grey[700] : theme.palette.grey[400],
+          backgroundColor: theme.palette.primary.dark,
         },
       }),
       ...(containedLightVariant && {
         color: theme.palette.text.primary,
-        backgroundColor: theme.palette.common.white ,
-        // backgroundColor: theme.palette.mode === 'light' ? theme.palette.background.paper : theme.palette.primary.main,
+        backgroundColor: theme.palette.common.white,
         border: `1px solid ${theme.palette.system.greyLight}`,
         '&:hover': {
           backgroundColor: alpha(theme.palette.grey[500], 0.24),
         },
       }),
-
 
       ...(containedErrorVariant && {
         color: theme.palette.error.contrastText,
@@ -81,28 +79,31 @@ export function button(theme) {
           backgroundColor: theme.palette.error.dark,
         },
       }),
-         // OUTLINED
-        //  ...(outlinedVariant && {
-        //   borderColor: alpha(theme.palette.grey[500], 0.32),
-        //   '&:hover': {
-        //     backgroundColor: theme.palette.action.hover,
-        //   },
-        // }),
 
       ...(outlinedVariant && {
-        backgroundColor: ownerState.bgcolor ?? theme.palette.background.default,
-        color: `${theme.palette.text.primary} !important`,
+        backgroundColor:
+          ownerState.bgcolor ??
+          (ownerState.color === 'primary' ? 'transparent' : theme.palette.background.default),
+        color:
+          ownerState.color === 'primary'
+            ? theme.palette.primary.main
+            : `${theme.palette.text.primary} !important`,
         border: '1px solid',
-        borderColor: ownerState.borderColor ??theme.palette.background.default,
+        borderColor:
+          ownerState.color === 'primary'
+            ? theme.palette.primary.main
+            : (ownerState.borderColor ?? theme.palette.background.default),
 
         '&:hover': {
           borderColor: 'currentColor',
           boxShadow: '0 0 0 0.5px currentColor',
+          backgroundColor:
+            ownerState.color === 'primary' ? alpha(theme.palette.primary.main, 0.08) : undefined,
         },
       }),
 
       ...(ownerState.color === 'dark' && {
-        backgroundColor: `${theme.palette.primary.dark} !important`,
+        backgroundColor: `${theme.palette.grey[900]} !important`,
         color: `${theme.palette.background.paper} !important`,
         '&:hover': {
           backgroundColor: `${theme.palette.grey[700]} !important`,

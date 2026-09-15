@@ -104,11 +104,11 @@ export function palette(mode) {
     },
     primary: {
       main: '#2E37A4',
-      dark: '#030303',
+      dark: '#1C226B',
       light: '#ECEDF7',
       lighter: '#FEFEFE',
       lighter100: '#EDDDF3',
-      darker: '#004B50',
+      darker: '#12174B',
       contrastText: '#FFFFFF',
     },
     info: {
@@ -168,11 +168,11 @@ export function palette(mode) {
 
     primary: {
       main: '#6068C3',
-      dark: '#E3E3E3',
+      dark: '#454D9E',
       light: '#181B30',
       lighter: '#1A1A1A',
       lighter100: '#EDDDF3',
-      darker: '#004B50',
+      darker: '#2E37A4',
       contrastText: '#FFFFFF',
     },
     secondary: {

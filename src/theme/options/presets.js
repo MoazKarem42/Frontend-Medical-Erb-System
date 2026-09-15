@@ -1,17 +1,25 @@
 
 
+import { alpha } from '@mui/material/styles';
+
 // ----------------------------------------------------------------------
 
 export function createPresets(preset) {
   const primaryColor = getPrimary(preset);
+
+  if (!primaryColor) {
+    return {
+      palette: {},
+      customShadows: {},
+    };
+  }
 
   const theme = {
     palette: {
       primary: primaryColor,
     },
     customShadows: {
-      // primary: `0 8px 16px 0 ${alpha(`${primaryColor?.main}`, 0.24)}`,
-      primary: `0 1px 1px 0 #0000000D`,
+      primary: `0 8px 16px 0 ${alpha(`${primaryColor?.main}`, 0.24)}`,
     },
   };
 
@@ -56,7 +64,6 @@ const orange = {
   dark: '#B66816',
   darker: '#793908',
   contrastText: '#FFFFFF',
-
 };
 
 const red = {
@@ -68,18 +75,17 @@ const red = {
   contrastText: '#FFFFFF',
 };
 
-
-
 export function getPrimary(preset) {
+  if (!preset || preset === 'default') {
+    return null;
+  }
+
   return {
-    default: {
-      main: '#000000',
-      contrastText: '#FFFFFF',
-    },
     cyan,
     purple,
     blue,
     orange,
     red,
-  }[preset];
+  }[preset] || null;
 }
+

@@ -271,12 +271,11 @@ export default function CreateMedicalRecordFromAppointmentPopup({
             variant="outlined"
             icon={<Iconify icon="solar:info-circle-bold" width={22} />}
             sx={{
-              borderRadius: 1,
+              borderRadius: 0,
               bgcolor: 'info.lighter',
               borderColor: 'info.light',
-              width:"100%" ,
-              p:1 ,
-              borderRadius:0 ,
+              width: '100%',
+              p: 1,
               maxWidth: '100% !important',
               '& .MuiAlert-message': {
                 fontSize: '0.8125rem',
