@@ -26,6 +26,7 @@ import PatientDetailsCard from './patient-details-card';
 import PatientDetailsDialogs from './patient-details-dialogs';
 import PatientPrescriptionsTab from './patient-prescriptions-tab';
 import PatientMedicalRecordsTab from './patient-medical-records-tab';
+import PatientAccountStatementTab from './patient-account-statement-tab';
 
 // ----------------------------------------------------------------------
 
@@ -103,7 +104,7 @@ export default function PatientDetailsView({ id }) {
         formatDate={details.formatDate}
       />
 
-      {/* 3. Clinical History: Medical Records & Prescriptions Tabbed Section */}
+      {/* 3. Clinical History & Financial Statement Tabbed Section */}
       <Card sx={{ ...mainCardStyle, p: { xs: 2, md: 3 }, mb: 4 }}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -157,10 +158,26 @@ export default function PatientDetailsView({ id }) {
                 </Stack>
               }
             />
+            <Tab
+              icon={<Iconify icon="solar:wallet-money-bold" width={20} />}
+              iconPosition="start"
+              label={
+                <Stack direction="row" alignItems="center" spacing={1}>
+                  <span>{t('patients.statement.tabTitle') || 'Account Statement'}</span>
+                  <Chip
+                    size="small"
+                    label={details.statementTransactions.length}
+                    variant={details.currentTab === 2 ? 'filled' : 'soft'}
+                    color={details.currentTab === 2 ? 'primary' : 'default'}
+                    sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
+                  />
+                </Stack>
+              }
+            />
           </Tabs>
 
           <Box>
-            {details.currentTab === 0 ? (
+            {details.currentTab === 0 && (
               <Button
                 variant="outlined"
                 color="primary"
@@ -170,7 +187,8 @@ export default function PatientDetailsView({ id }) {
               >
                 {t('medical_records.new_record') || 'Add Medical Record'}
               </Button>
-            ) : (
+            )}
+            {details.currentTab === 1 && (
               <Button
                 variant="outlined"
                 color="primary"
@@ -187,7 +205,7 @@ export default function PatientDetailsView({ id }) {
         <Divider sx={{ mb: 3 }} />
 
         {/* Tab Content */}
-        {details.currentTab === 0 ? (
+        {details.currentTab === 0 && (
           <PatientMedicalRecordsTab
             records={details.records}
             isLoading={details.isLoadingRecords}
@@ -197,7 +215,8 @@ export default function PatientDetailsView({ id }) {
             onDelete={details.handleDeleteRecordConfirm}
             onRestore={details.handleRestoreRecord}
           />
-        ) : (
+        )}
+        {details.currentTab === 1 && (
           <PatientPrescriptionsTab
             prescriptions={details.prescriptions}
             isLoading={details.isLoadingPrescriptions}
@@ -206,6 +225,14 @@ export default function PatientDetailsView({ id }) {
             onEdit={details.handleEditPrescription}
             onDelete={details.handleDeletePrescriptionConfirm}
             onWhatsApp={details.handleOpenWhatsApp}
+          />
+        )}
+        {details.currentTab === 2 && (
+          <PatientAccountStatementTab
+            summary={details.statementSummary}
+            transactions={details.statementTransactions}
+            isLoading={details.isLoadingStatement}
+            error={details.statementError}
           />
         )}
       </Card>

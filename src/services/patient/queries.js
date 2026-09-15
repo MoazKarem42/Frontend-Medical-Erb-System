@@ -17,3 +17,11 @@ export function useGetPatientById(language, id, enabled) {
     enabled: Boolean(enabled && id),
   });
 }
+
+export function useGetPatientStatement(language, id, enabled) {
+  return useQuery({
+    queryKey: ['patient-statement', language, id,],
+    queryFn: () => PatientApiEndpoints.getPatientStatement(id).then((res) => res),
+    enabled: Boolean(enabled && id),
+  });
+}

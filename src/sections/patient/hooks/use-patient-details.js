@@ -6,7 +6,7 @@ import { useMemo, useState, useCallback } from 'react';
 import { queryClient } from 'src/utils/react-query';
 
 import { useTranslate } from 'src/locales';
-import { useGetPatientById } from 'src/services/patient/queries';
+import { useGetPatientById, useGetPatientStatement } from 'src/services/patient/queries';
 import PrescriptionApiEndpoints from 'src/services/prescription/api';
 import MedicalRecordApiEndpoints from 'src/services/medical-record/api';
 import { useGetAllPrescriptions } from 'src/services/prescription/queries';
@@ -72,6 +72,50 @@ export function usePatientDetails(id) {
     if (Array.isArray(prescriptionsResponse?.data)) return prescriptionsResponse.data;
     return [];
   }, [prescriptionsResponse]);
+
+  // 4. Fetch Patient Statement
+  const {
+    isLoading: isLoadingStatement,
+    data: statementResponse,
+    error: statementError,
+  } = useGetPatientStatement(i18next.language, id, Boolean(id));
+
+  const statementData = useMemo(() => {
+    if (!statementResponse) return null;
+    return statementResponse?.data || statementResponse;
+  }, [statementResponse]);
+
+  const statementSummary = useMemo(() => {
+    if (!statementData) {
+      return { totalBilled: 0, totalPaid: 0, balanceDue: 0 };
+    }
+    const summary = statementData?.summary || statementData;
+    const totalBilled = Number(summary?.totalBilled ?? summary?.total_billed ?? 0);
+    const totalPaid = Number(summary?.totalPaid ?? summary?.total_paid ?? 0);
+    const balanceDue = Number(
+      summary?.balanceDue ??
+        summary?.balance_due ??
+        summary?.remainingAmount ??
+        summary?.remaining ??
+        totalBilled - totalPaid
+    );
+    return { totalBilled, totalPaid, balanceDue };
+  }, [statementData]);
+
+  const statementTransactions = useMemo(() => {
+    if (!statementData) return [];
+    const list =
+      statementData?.transactions ||
+      statementData?.items ||
+      (Array.isArray(statementData) ? statementData : []);
+    if (!Array.isArray(list)) return [];
+
+    return [...list].sort((a, b) => {
+      const dateA = new Date(a.date || a.createdAt || a.transactionDate || 0).getTime();
+      const dateB = new Date(b.date || b.createdAt || b.transactionDate || 0).getTime();
+      return dateB - dateA;
+    });
+  }, [statementData]);
 
   // Formatted data
   const branchName =
@@ -227,5 +271,10 @@ export function usePatientDetails(id) {
     handleDeletePrescriptionConfirm,
     handleOpenWhatsApp,
     handleDeletePrescription,
+    // Statement Data
+    statementSummary,
+    statementTransactions,
+    isLoadingStatement,
+    statementError,
   };
 }

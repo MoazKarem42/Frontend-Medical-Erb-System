@@ -786,6 +786,32 @@
     "marital_status": {
       "single": "Single",
       "married": "Married"
+    },
+    "statement": {
+      "tabTitle": "Account Statement",
+      "summary": {
+        "totalBilled": "Total Billed",
+        "totalPaid": "Total Paid",
+        "balanceDue": "Balance Due",
+        "cleared": "Cleared",
+        "due": "Due"
+      },
+      "timelineTitle": "Financial Timeline",
+      "invoice": "Invoice",
+      "payment": "Payment",
+      "date": "Date",
+      "reference": "Reference",
+      "doctor": "Doctor",
+      "service": "Service",
+      "services": "Services",
+      "billed": "Billed",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "method": "Payment Method",
+      "status": "Status",
+      "empty": "No financial transactions found for this patient",
+      "empty_desc": "There are no invoices or payment receipts recorded yet.",
+      "error": "Failed to load account statement"
     }
   },
   "appointments": {

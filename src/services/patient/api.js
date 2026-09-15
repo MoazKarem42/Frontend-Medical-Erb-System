@@ -7,6 +7,9 @@ const PatientApiEndpoints = {
   getPatientById: (patientId) =>
     HttpHelpers.authenticatedAxios.get(`patients/${patientId}`).then((response) => response.data),
 
+  getPatientStatement: (patientId) =>
+    HttpHelpers.authenticatedAxios.get(`patients/${patientId}/statement`).then((response) => response.data),
+
   createPatient: (dataObj) => {
     let payload = dataObj;
     let headers = {};
