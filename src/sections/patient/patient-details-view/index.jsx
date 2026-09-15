@@ -37,38 +37,22 @@ export default function PatientDetailsView({ id }) {
   const details = usePatientDetails(id);
   const { t, patient, isLoadingPatient, patientError } = details;
 
-  // Loading state
+ 
   if (isLoadingPatient) {
     return <LoadingScreen />;
   }
 
-  // Not found state
   if (!patient || patientError) {
     return (
       <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ py: 5 }}>
-        <BackHead
-          title={t('patients.title') || 'Back to Patients'}
-          handleBack={() => router.push(paths.dashboard.patients.root)}
-        />
-        <EmptyContent
-          title={t('patients.not_found') || 'Patient not found'}
-          action={
-            <Button
-              variant="contained"
-              onClick={() => router.push(paths.dashboard.patients.root)}
-              sx={{ mt: 2 }}
-            >
-              {t('patients.title') || 'Return to Patients'}
-            </Button>
-          }
-        />
+        <EmptyContent title={t('patients.not_found') || 'Patient not found'} />
       </Container>
     );
   }
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-      {/* 1. Header with Back Navigation and Actions */}
+    
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         alignItems={{ xs: 'flex-start', sm: 'center' }}

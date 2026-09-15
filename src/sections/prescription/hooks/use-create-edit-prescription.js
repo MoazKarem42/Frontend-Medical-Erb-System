@@ -14,7 +14,7 @@ import { useGetAllBranches } from 'src/services/branch/queries';
 import { useGetAllPatients } from 'src/services/patient/queries';
 import PrescriptionApiEndpoints from 'src/services/prescription/api';
 
-export default function useCreateEditPrescription({ handleClose, open, data }) {
+export default function useCreateEditPrescription({ handleClose, open, data, id }) {
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
@@ -84,7 +84,7 @@ export default function useCreateEditPrescription({ handleClose, open, data }) {
   const methods = useForm({
     resolver: yupResolver(PrescriptionSchema),
     defaultValues: {
-      patient: '',
+      patient: id || '', // استخدام الـ id القادم من البارامترز لو وجد كقيمة افتراضية للمريض (يمكنك تعديل الحقل حسب رغبتك)
       doctor: '',
       branch: '',
       prescriptionDate: new Date(),
@@ -128,14 +128,14 @@ export default function useCreateEditPrescription({ handleClose, open, data }) {
     }
   }, [watchedDoctor, doctorsResponse, methods, setValue]);
 
-  // Reset form when modal opens or data changes
+  // Reset form when modal opens or data/id changes
   useEffect(() => {
     if (open) {
       if (data && (data._id || data.id)) {
         const patientVal =
           typeof data.patient === 'object' && data.patient !== null
             ? data.patient._id || data.patient.id
-            : data.patient || '';
+            : data.patient || id || ''; // لو مش موجودة في الـ data يرجع الـ id القادم من الـ props
 
         const doctorVal =
           typeof data.doctor === 'object' && data.doctor !== null
@@ -170,7 +170,7 @@ export default function useCreateEditPrescription({ handleClose, open, data }) {
         });
       } else {
         reset({
-          patient: '',
+          patient: id || '', // لو بنعمل إنشاء جديد وكان فيه id مبعوث من الـ props (مثل id مريض في صفحته الخاصة)
           doctor: '',
           branch: '',
           prescriptionDate: new Date(),
@@ -178,7 +178,7 @@ export default function useCreateEditPrescription({ handleClose, open, data }) {
         });
       }
     }
-  }, [open, data, reset]);
+  }, [open, data, id, reset]);
 
   const handleAddMedicine = () => {
     append({ medicineName: '', timesPerDay: 1 });

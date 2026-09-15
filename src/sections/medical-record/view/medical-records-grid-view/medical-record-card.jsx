@@ -178,9 +178,9 @@ const MedicalRecordCard = ({ row, onEdit, onViewDetails, onDelete, onRestore }) 
           sx={{
             fontSize: 11,
             fontWeight: 600,
-            color: attachmentsCount > 0 ? 'info.dark' : 'text.disabled',
-            bgcolor: attachmentsCount > 0 ? 'info.lighter' : 'transparent',
-            borderColor: attachmentsCount > 0 ? 'info.lighter' : 'divider',
+            color: attachmentsCount > 0 ? 'info.main' : 'text.disabled',
+            bgcolor: attachmentsCount > 0 ? 'info.light' : 'transparent',
+            borderColor: attachmentsCount > 0 ? 'info.light' : 'divider',
           }}
         />
 
@@ -188,17 +188,26 @@ const MedicalRecordCard = ({ row, onEdit, onViewDetails, onDelete, onRestore }) 
           <Chip
             size="small"
             label={t('medical_records.table.deleted') || 'Deleted'}
-            color="error"
+
             variant="soft"
-            sx={{ fontSize: 11, fontWeight: 600 }}
+            sx={{
+              fontSize: 11,
+              fontWeight: 600,
+              bgcolor: 'error.light',
+              color: "error.main"
+            }}
           />
         ) : (
           <Chip
             size="small"
             label={t('medical_records.table.active') || 'Active'}
-            color="success"
+         
             variant="soft"
-            sx={{ fontSize: 11, fontWeight: 600 }}
+            sx={{
+              fontSize: 11, fontWeight: 600 ,
+              bgcolor:'success.light',
+               color:"success.main"
+             }}
           />
         )}
 
@@ -207,9 +216,12 @@ const MedicalRecordCard = ({ row, onEdit, onViewDetails, onDelete, onRestore }) 
             size="small"
             icon={<Iconify icon="solar:printer-bold" width={12} />}
             label={t('medical_records.table.printed') || 'Printed'}
-            color="info"
+      
             variant="soft"
-            sx={{ fontSize: 10, fontWeight: 600 }}
+            sx={{ fontSize: 10, fontWeight: 600 , 
+               bgcolor:'info.light',
+               color:"info.main"
+            }}
           />
         )}
       </Stack>

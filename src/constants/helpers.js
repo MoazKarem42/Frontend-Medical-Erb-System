@@ -5,3 +5,8 @@ export const ROLES = [
   { value: 'accountant', label: 'Accountant' },
   { value: 'nurse', label: 'Nurse' },
 ];
+
+
+export const STATEMENT_ROWS_PER_PAGE_OPTIONS = [5, 10, 25];
+
+export const GRID_ROWS_PER_PAGE_OPTIONS = [5, 10, 25];

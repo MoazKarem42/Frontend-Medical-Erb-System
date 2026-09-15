@@ -16,7 +16,13 @@ import { useGetAllPatients } from 'src/services/patient/queries';
 import MedicalRecordApiEndpoints from 'src/services/medical-record/api';
 import { useGetAllAppointments } from 'src/services/appointment/queries';
 
-export default function useCreateEditMedicalRecord({ handleClose, open, data, onDeleteAttachmentConfirm }) {
+export default function useCreateEditMedicalRecord({
+  handleClose,
+  open,
+  data,
+  id,
+  onDeleteAttachmentConfirm,
+}) {
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
@@ -25,11 +31,21 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
   const [existingAttachments, setExistingAttachments] = useState([]);
 
   // Fetch dropdown options
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), { limit: 100 });
-  const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), { limit: 100 });
-  const { data: doctorsResponse } = useGetAllDoctors(i18next.language, Boolean(open), { limit: 100 });
-  const { data: patientsResponse } = useGetAllPatients(i18next.language, Boolean(open), { limit: 100 });
-  const { data: appointmentsResponse } = useGetAllAppointments(i18next.language, Boolean(open), { limit: 100 });
+  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), {
+    limit: 100,
+  });
+  const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
+    limit: 100,
+  });
+  const { data: doctorsResponse } = useGetAllDoctors(i18next.language, Boolean(open), {
+    limit: 100,
+  });
+  const { data: patientsResponse } = useGetAllPatients(i18next.language, Boolean(open), {
+    limit: 100,
+  });
+  const { data: appointmentsResponse } = useGetAllAppointments(i18next.language, Boolean(open), {
+    limit: 100,
+  });
 
   const clinicOptions = useMemo(() => {
     if (!clinicsResponse?.data || !Array.isArray(clinicsResponse.data)) return [];
@@ -85,7 +101,10 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
         doctor: Yup.string().required(t('common.required_field')),
         branch: Yup.string().nullable().notRequired(),
         appointment: Yup.string().nullable().notRequired(),
-        title: Yup.string().max(150, t('common.max_characters', { count: 150 })).nullable().notRequired(),
+        title: Yup.string()
+          .max(150, t('common.max_characters', { count: 150 }))
+          .nullable()
+          .notRequired(),
         diagnosis: Yup.string().nullable().notRequired(),
         note: Yup.string().nullable().notRequired(),
         visitDate: Yup.mixed().nullable().notRequired(),
@@ -98,7 +117,7 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
     resolver: yupResolver(MedicalRecordSchema),
     defaultValues: {
       clinic: '',
-      patient: '',
+      patient: id || '', // استخدام الـ id القادم من البروبس كقيمة افتراضية للمريض لو وجد
       doctor: '',
       branch: '',
       appointment: '',
@@ -153,7 +172,7 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
         const patientVal =
           typeof data.patient === 'object' && data.patient !== null
             ? data.patient._id || data.patient.id
-            : data.patient || '';
+            : data.patient || id || ''; // استخدام الـ id لو لم يوجد في الـ data
 
         const doctorVal =
           typeof data.doctor === 'object' && data.doctor !== null
@@ -195,7 +214,7 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
       } else {
         reset({
           clinic: '',
-          patient: '',
+          patient: id || '',
           doctor: '',
           branch: '',
           appointment: '',
@@ -209,7 +228,7 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
         setNewFiles([]);
       }
     }
-  }, [open, data, reset]);
+  }, [open, data, id, reset]);
 
   // Handle drop files
   const handleDrop = useCallback(
@@ -250,7 +269,9 @@ export default function useCreateEditMedicalRecord({ handleClose, open, data, on
 
     const formData = new FormData();
     formData.append('clinic', formValues.clinic);
-    formData.append('patient', formValues.patient);
+
+    formData.append('patient', id || formValues.patient);
+
     formData.append('doctor', formValues.doctor);
 
     if (formValues.branch) formData.append('branch', formValues.branch);

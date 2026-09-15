@@ -14,8 +14,10 @@ import FormProvider, { RHFDate, RHFSelect, RHFTextField } from 'src/components/h
 import Iconify from 'src/components/iconify';
 
 import useCreateEditPrescription from './hooks/use-create-edit-prescription';
+import { useParams } from 'react-router';
 
 export default function PrescriptionCreateEditPopup({ handleClose, open, data }) {
+  const { id } = useParams();
   const {
     t,
     loading,
@@ -33,6 +35,7 @@ export default function PrescriptionCreateEditPopup({ handleClose, open, data })
     handleClose,
     open,
     data,
+    id,
   });
 
   return (
@@ -50,13 +53,16 @@ export default function PrescriptionCreateEditPopup({ handleClose, open, data })
         <Stack spacing={2.5}>
           {/* Patient & Doctor */}
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFSelect
-              name="patient"
-              label={t('prescriptions.form.patient')}
-              placeholder={t('prescriptions.form.patient_placeholder')}
-              options={patientOptions}
-              noSearch={false}
-            />
+            {!id && (
+              <RHFSelect
+                name="patient"
+                label={t('prescriptions.form.patient')}
+                placeholder={t('prescriptions.form.patient_placeholder')}
+                options={patientOptions}
+                noSearch={false}
+              />
+            )}
+
             <RHFSelect
               name="doctor"
               label={t('prescriptions.form.doctor')}
@@ -109,8 +115,7 @@ export default function PrescriptionCreateEditPopup({ handleClose, open, data })
                 overflowY: 'auto',
                 pr: 0.5,
                 maxWidth: '100%',
-                    overflow:"hidden"
-
+                overflow: 'hidden',
               }}
             >
               {fields.map((field, index) => (
@@ -120,19 +125,15 @@ export default function PrescriptionCreateEditPopup({ handleClose, open, data })
                   sx={{
                     p: 2,
                     bgcolor: 'transparent',
-                   
-                    border:"none",
-                    maxWidth:"100% !important" ,
-                    overflow:"hidden !important"
+
+                    border: 'none',
+                    maxWidth: '100% !important',
+                    overflow: 'hidden !important',
                   }}
                 >
-                  <Stack
-                
-                  direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems="center">
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems="center">
                     <Box sx={{ width: 28, textAlign: 'center' }}>
-                      <Typography variant="subtitle2" >
-                        #{index + 1}
-                      </Typography>
+                      <Typography variant="subtitle2">#{index + 1}</Typography>
                     </Box>
 
                     <Box sx={{ flex: 1, maxWidth: '60%' }}>
@@ -158,7 +159,7 @@ export default function PrescriptionCreateEditPopup({ handleClose, open, data })
                       sx={{
                         alignSelf: { xs: 'flex-end', sm: 'center' },
                         bgcolor: 'background.default',
-                          cursor:'pointer'  ,
+                        cursor: 'pointer',
                         borderRadius: '3px',
                         '&:hover': {
                           bgcolor: 'background.neutral',

@@ -19,8 +19,16 @@ import FormProvider, {
 } from 'src/components/hook-form';
 
 import useCreateEditMedicalRecord from './hooks/use-create-edit-medical-record';
+import { useParams } from 'react-router';
 
-export default function MedicalRecordCreateEditPopup({ handleClose, open, data, onDeleteAttachmentConfirm }) {
+export default function MedicalRecordCreateEditPopup({
+  handleClose,
+  open,
+  data,
+  onDeleteAttachmentConfirm,
+}) {
+  const { id } = useParams();
+
   const {
     t,
     loading,
@@ -44,12 +52,15 @@ export default function MedicalRecordCreateEditPopup({ handleClose, open, data, 
     open,
     data,
     onDeleteAttachmentConfirm,
+    id,
   });
 
   return (
     <PopupModal
       width="large"
-      title={data ? t('medical_records.form.edit_record') : t('medical_records.form.add_new_record')}
+      title={
+        data ? t('medical_records.form.edit_record') : t('medical_records.form.add_new_record')
+      }
       handleClose={handleClose}
       open={open}
     >
@@ -57,13 +68,16 @@ export default function MedicalRecordCreateEditPopup({ handleClose, open, data, 
         <Stack spacing={2.5}>
           {/* Patient & Doctor */}
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFSelect
-              name="patient"
-              label={t('medical_records.form.patient')}
-              placeholder={t('medical_records.form.patient_placeholder')}
-              options={patientOptions}
-              noSearch={false}
-            />
+            {!id && (
+              <RHFSelect
+                name="patient"
+                label={t('medical_records.form.patient')}
+                placeholder={t('medical_records.form.patient_placeholder')}
+                options={patientOptions}
+                noSearch={false}
+              />
+            )}
+
             <RHFSelect
               name="doctor"
               label={t('medical_records.form.doctor')}
@@ -161,11 +175,18 @@ export default function MedicalRecordCreateEditPopup({ handleClose, open, data, 
                       bgcolor: 'background.neutral',
                     }}
                   >
-                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0, flex: 1 }}>
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      alignItems="center"
+                      sx={{ minWidth: 0, flex: 1 }}
+                    >
                       <Iconify
-                        icon={att.fileType?.includes('pdf') || String(att.url).endsWith('.pdf')
-                          ? 'solar:document-bold'
-                          : 'solar:gallery-bold'}
+                        icon={
+                          att.fileType?.includes('pdf') || String(att.url).endsWith('.pdf')
+                            ? 'solar:document-bold'
+                            : 'solar:gallery-bold'
+                        }
                         width={24}
                         color="primary.main"
                       />

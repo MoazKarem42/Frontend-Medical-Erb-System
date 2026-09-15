@@ -148,7 +148,7 @@ export function usePatientDetails(id) {
   }, []);
 
   const handleCreateRecord = useCallback(() => {
-    setRecordModal({ type: 'create', data: { patient: id } });
+    setRecordModal({ type: 'create' });
   }, [id]);
 
   const handleDeleteRecordConfirm = useCallback((row) => {
@@ -199,7 +199,7 @@ export function usePatientDetails(id) {
   }, []);
 
   const handleCreatePrescription = useCallback(() => {
-    setPrescriptionModal({ type: 'create', data: { patient: id } });
+    setPrescriptionModal({ type: 'create' });
   }, [id]);
 
   const handleDeletePrescriptionConfirm = useCallback((row) => {
@@ -213,8 +213,8 @@ export function usePatientDetails(id) {
   const handleDeletePrescription = useCallback(async () => {
     try {
       setPrescriptionLoading(true);
-      const prescriptionId = prescriptionConfirm.data?._id || prescriptionConfirm.data?.id;
-      await PrescriptionApiEndpoints.deletePrescription(prescriptionId);
+
+      await PrescriptionApiEndpoints.deletePrescription(prescriptionConfirm.data);
       enqueueSnackbar(
         t('prescriptions.toast.prescription_deleted_toast') || 'Prescription deleted'
       );
