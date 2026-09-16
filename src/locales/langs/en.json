@@ -25,6 +25,7 @@
     "branches": "Branches",
     "doctors": "Doctors",
     "patients": "Patients",
+    "reminders": "Reminders & Follow-ups",
     "assignees": "Assignees",
     "communication": "Communication",
     "content_publish": "Content publish",
@@ -1091,6 +1092,74 @@
     }
   },
 
+  "reminders": {
+    "title": "Reminders & Follow-ups",
+    "new_reminder": "Add Reminder",
+    "details_title": "Reminder Details",
+    "search_placeholder": "Search patient or message...",
+    "empty_column": "Drag cards here",
+    "sent_at": "Sent At",
+    "tabs": {
+      "all": "All Reminders",
+      "due": "Due Today / Overdue"
+    },
+    "status": {
+      "pending": "Pending",
+      "sent": "Sent",
+      "cancelled": "Cancelled"
+    },
+    "badges": {
+      "due": "Due Today",
+      "sent": "Sent"
+    },
+    "types": {
+      "appointment": "Appointment",
+      "follow_up": "Follow-up",
+      "custom": "Custom"
+    },
+    "actions": {
+      "create": "Create Reminder",
+      "send_whatsapp": "Send WhatsApp",
+      "mark_as_sent": "Mark as Sent",
+      "cancel_reminder": "Cancel Reminder",
+      "confirm_cancel": "Yes, Cancel Reminder"
+    },
+    "form": {
+      "add_title": "Add Reminder",
+      "edit_title": "Edit Reminder",
+      "patient": "Patient",
+      "select_patient": "Select Patient",
+      "branch": "Branch",
+      "select_branch": "Select Branch",
+      "doctor": "Doctor (Optional)",
+      "select_doctor": "Select Doctor",
+      "type": "Reminder Type",
+      "appointment": "Linked Appointment",
+      "select_appointment": "Select Appointment",
+      "reminder_date": "Reminder Due Date",
+      "message": "Custom Message (Optional)",
+      "message_placeholder": "Leave empty to auto-generate a professional WhatsApp notification message"
+    },
+    "whatsapp_dialog": {
+      "title": "Send Reminder via WhatsApp",
+      "description": "Send an automated, professional WhatsApp reminder notification directly to the patient.",
+      "phone_label": "Recipient Phone Number",
+      "phone_placeholder": "e.g. 01012345678",
+      "send_button": "Send via WhatsApp"
+    },
+    "cancel_dialog": {
+      "title": "Cancel Reminder",
+      "content": "Are you sure you want to cancel this reminder? You can reactivate or view it under the Cancelled column anytime."
+    },
+    "toast": {
+      "created": "Reminder created successfully",
+      "updated": "Reminder updated successfully",
+      "cancelled": "Reminder cancelled successfully",
+      "status_updated": "Reminder status updated successfully",
+      "whatsapp_sent": "WhatsApp reminder sent successfully"
+    }
+  },
+
   "medical_records": {
     "title": "Medical Records",
     "new_record": "New Medical Record",
@@ -1746,7 +1815,8 @@
     "darkMode": "Dark Mode",
     "activated": "Activated",
     "deactivated": "Deactivated",
-
+"view":"View Details" ,
+"edit":"Edit" ,
     "currency":"EGP",
     "cancel": "Cancel",
     "save": "Save",

@@ -80,6 +80,11 @@ export const paths = {
       root: '/medical-records',
       details: (id) => `/medical-records/${id}`,
     },
+    reminders: {
+      root: '/reminders',
+      due: '/reminders/due',
+      details: (id) => `/reminders/${id}`,
+    },
     services: {
       root: '/services',
       details: (id) => `/services/${id}`,

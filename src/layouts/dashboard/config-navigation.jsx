@@ -70,6 +70,7 @@ const ICONS = {
   appointments: iconName('ri:todo-line'),
   prescriptions: iconName('healthicons:rx-outline'),
   medicalRecords: iconName('solar:clipboard-text-outline'),
+  reminders: iconName('solar:bell-bing-outline'),
   services: iconName('solar:medical-kit-outline'),
   invoices: iconName('solar:bill-list-outline'),
   payments: iconName('solar:card-2-outline'),
@@ -98,6 +99,7 @@ const ICONS = {
   appointmentsActive: iconName('ri:todo-fill'),
   prescriptionsActive: iconName('healthicons:rx'),
   medicalRecordsActive: iconName('solar:clipboard-medical-bold'),
+  remindersActive: iconName('solar:bell-bing-bold'),
   servicesActive: iconName('solar:medical-kit-bold'),
   invoicesActive: iconName('solar:bill-list-bold'),
   paymentsActive: iconName('solar:card-2-bold'),
@@ -202,6 +204,16 @@ export function useNavData() {
     [t]
   );
 
+  const remindersList = useMemo(
+    () => ({
+      title: t('navigation.reminders') || 'Reminders & Follow-ups',
+      path: paths.dashboard.reminders.root,
+      icon: ICONS.reminders,
+      iconActive: ICONS.remindersActive,
+    }),
+    [t]
+  );
+
   const servicesList = useMemo(
     () => ({
       title: t('navigation.services'),
@@ -271,6 +283,7 @@ export function useNavData() {
           ...(appointmentsList ? [appointmentsList] : []),
           ...(prescriptionsList ? [prescriptionsList] : []),
           ...(medicalRecordsList ? [medicalRecordsList] : []),
+          ...(remindersList ? [remindersList] : []),
           ...(servicesList ? [servicesList] : []),
           ...(invoicesList ? [invoicesList] : []),
           ...(paymentsList ? [paymentsList] : []),
@@ -287,6 +300,7 @@ export function useNavData() {
       appointmentsList,
       prescriptionsList,
       medicalRecordsList,
+      remindersList,
       servicesList,
       invoicesList,
       paymentsList,

@@ -21,6 +21,8 @@ const PrescriptionListPage = lazy(() => import('src/pages/dashboard/prescription
 const PrescriptionViewPage = lazy(() => import('src/pages/dashboard/prescription/view'));
 const MedicalRecordListPage = lazy(() => import('src/pages/dashboard/medical-record/list'));
 const MedicalRecordViewPage = lazy(() => import('src/pages/dashboard/medical-record/view'));
+const ReminderListPage = lazy(() => import('src/pages/dashboard/reminder/list'));
+const ReminderDuePage = lazy(() => import('src/pages/dashboard/reminder/due'));
 const ServiceListPage = lazy(() => import('src/pages/dashboard/service/list'));
 const ServiceViewPage = lazy(() => import('src/pages/dashboard/service/view'));
 const InvoiceListPage = lazy(() => import('src/pages/dashboard/invoice/list'));
@@ -125,6 +127,19 @@ export const dashboardRoutes = [
           {
             path: ':id',
             element: <MedicalRecordViewPage />,
+          },
+        ],
+      },
+      {
+        path: 'reminders',
+        children: [
+          {
+            element: <ReminderListPage />,
+            index: true,
+          },
+          {
+            path: 'due',
+            element: <ReminderDuePage />,
           },
         ],
       },

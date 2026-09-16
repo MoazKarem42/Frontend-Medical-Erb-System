@@ -12,6 +12,9 @@ import IconButton from '@mui/material/IconButton';
 import FormControl from '@mui/material/FormControl';
 import { useTheme } from '@mui/material/styles';
 
+import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks';
+
 import { useTranslate } from 'src/locales';
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -30,6 +33,7 @@ import HomeDashboardSummaryCards from './home-dashboard-summary-cards';
 export default function HomeDashboardView() {
   const { t } = useTranslate();
   const theme = useTheme();
+  const router = useRouter();
   const settings = useSettingsContext();
   const { user } = useAuthContext();
 
@@ -59,14 +63,16 @@ export default function HomeDashboardView() {
     return (
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <Stack
-          alignItems="center"
-          justifyContent="center"
-          sx={{ py: 12, textAlign: 'center' }}
-          spacing={2}
+          sx={{
+            py: 12,
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+          }}
         >
-          <ForbiddenIllustration sx={{ height: 240, mb: 2 }} />
-          <Typography variant="h4">
-            {t('common.permission_denied') || 'Permission Denied'}
+          <ForbiddenIllustration sx={{ height: 260, mb: 4 }} />
+          <Typography variant="h4" sx={{ mb: 1.5, fontWeight: 700 }}>
+            {t('common.access_denied') || 'Access Denied'}
           </Typography>
           <Typography sx={{ color: 'text.secondary', maxWidth: 480 }}>
             {t('common.no_permission') ||
@@ -83,6 +89,19 @@ export default function HomeDashboardView() {
         title={t('home_dashboard.title') || 'Home Dashboard'}
         rightSection={
           <Stack direction="row" spacing={1} alignItems="center">
+            <Button
+              size="small"
+              variant="contained"
+              color="primary"
+              startIcon={<Iconify icon="solar:bell-bing-bold-duotone" width={18} />}
+              onClick={() => router.push(paths.dashboard.reminders.root)}
+              sx={{
+                boxShadow: theme.customShadows.primary,
+              }}
+            >
+              {t('navigation.reminders') || 'Reminders & Follow-ups'}
+            </Button>
+
             <Button
               size="small"
               variant="outlined"

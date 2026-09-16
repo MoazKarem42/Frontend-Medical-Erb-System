@@ -25,6 +25,7 @@
     "branches": "الفروع",
     "doctors": "الأطباء",
     "patients": "المرضى",
+    "reminders": "التذكيرات والمتابعات",
     "assignees": "المُعيَّنون",
     "communication": "التواصل",
     "content_publish": "نشر المحتوى",
@@ -1090,6 +1091,74 @@
     }
   },
 
+  "reminders": {
+    "title": "التذكيرات والمتابعات",
+    "new_reminder": "إضافة تذكير",
+    "details_title": "تفاصيل التذكير",
+    "search_placeholder": "بحث باسم المريض أو نص الرسالة...",
+    "empty_column": "اسحب البطاقات هنا",
+    "sent_at": "تاريخ الإرسال",
+    "tabs": {
+      "all": "جميع التذكيرات",
+      "due": "المستحقة اليوم / المتأخرة"
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "sent": "تم الإرسال",
+      "cancelled": "ملغي"
+    },
+    "badges": {
+      "due": "مستحق اليوم",
+      "sent": "تم الإرسال"
+    },
+    "types": {
+      "appointment": "موعد",
+      "follow_up": "متابعة طبية",
+      "custom": "مخصص"
+    },
+    "actions": {
+      "create": "إنشاء تذكير",
+      "send_whatsapp": "إرسال عبر واتساب",
+      "mark_as_sent": "تحديد كمكتمل / مرسل",
+      "cancel_reminder": "إلغاء التذكير",
+      "confirm_cancel": "نعم، إلغاء التذكير"
+    },
+    "form": {
+      "add_title": "إضافة تذكير جديد",
+      "edit_title": "تعديل التذكير",
+      "patient": "المريض",
+      "select_patient": "اختر المريض",
+      "branch": "الفرع",
+      "select_branch": "اختر الفرع",
+      "doctor": "الطبيب (اختياري)",
+      "select_doctor": "اختر الطبيب",
+      "type": "نوع التذكير",
+      "appointment": "الموعد المرتبط",
+      "select_appointment": "اختر الموعد",
+      "reminder_date": "تاريخ استحقاق التذكير",
+      "message": "نص الرسالة (اختياري)",
+      "message_placeholder": "اتركه فارغاً ليتم توليد رسالة واتساب مهنية تلقائياً"
+    },
+    "whatsapp_dialog": {
+      "title": "إرسال التذكير عبر واتساب",
+      "description": "إرسال إشعار تذكير فوري ومهني مباشرة إلى المريض عبر واتساب.",
+      "phone_label": "رقم هاتف المستلم",
+      "phone_placeholder": "مثال: 01012345678",
+      "send_button": "إرسال عبر واتساب"
+    },
+    "cancel_dialog": {
+      "title": "إلغاء التذكير",
+      "content": "هل أنت متأكد من رغبتك في إلغاء هذا التذكير؟ يمكنك عرضه تحت عمود الملغيات في أي وقت."
+    },
+    "toast": {
+      "created": "تم إنشاء التذكير بنجاح",
+      "updated": "تم تعديل التذكير بنجاح",
+      "cancelled": "تم إلغاء التذكير بنجاح",
+      "status_updated": "تم تحديث حالة التذكير بنجاح",
+      "whatsapp_sent": "تم إرسال التذكير عبر واتساب بنجاح"
+    }
+  },
+
   "medical_records": {
     "title": "السجلات الطبية",
     "new_record": "سجل طبي جديد",
@@ -1747,7 +1816,8 @@
     "deactivated": "غير نشط",
     "cancel": "إلغاء",
     "currency":"جنيه",
-
+"view":"التفاصيل" ,
+"edit":"تعديل" ,
     "logout": "تسجيل الخروج",
     "home": "الصفحه الرئيسيه",
     "notifications": "الاشعارات",
