@@ -674,7 +674,12 @@
       "working_hours": "Working Hours",
       "status": "Status",
       "created_at": "Created At",
-      "updated_at": "Updated At"
+      "updated_at": "Updated At" ,
+    
+  "back_to_doctors": "Back to Doctors",
+  "professional_info": "Professional Information",
+  "contact_info": "Contact Information"
+
     },
     "days": {
       "saturday": "Saturday",
@@ -1819,6 +1824,7 @@
 "edit":"Edit" ,
 "status":"Status" ,
 "close":"Close" ,
+"total":"Total",
     "currency":"EGP",
     "cancel": "Cancel",
     "save": "Save",

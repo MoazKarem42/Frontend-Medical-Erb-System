@@ -1,14 +1,9 @@
-import i18next from 'i18next';
 import { Helmet } from 'react-helmet-async';
 
 import { useParams } from 'src/routes/hooks';
-
 import { useTranslate } from 'src/locales';
-import { useGetDoctorById } from 'src/services/doctor/queries';
 
-import { LoadingScreen } from 'src/components/loading-screen';
-
-import DoctorsView from 'src/sections/doctor/doctors-view';
+import DoctorDetailsView from 'src/sections/doctor/doctor-details-view';
 
 // ----------------------------------------------------------------------
 
@@ -18,14 +13,13 @@ export default function DoctorViewPage() {
 
   const { id } = params;
 
-  const { isLoading, data: doctorData } = useGetDoctorById(i18next.language, id, true);
-
   return (
     <>
       <Helmet>
-        <title>{t('pages.doctor_details_title')}</title>
+        <title>{t('pages.doctor_details_title') || 'Doctor Details'} | Clinic ERP</title>
       </Helmet>
-      {isLoading ? <LoadingScreen /> : <DoctorsView doctorData={doctorData?.data || doctorData} />}
+
+      <DoctorDetailsView id={id} />
     </>
   );
 }

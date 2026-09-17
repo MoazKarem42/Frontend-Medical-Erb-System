@@ -673,7 +673,10 @@
       "working_hours": "ساعات العمل",
       "status": "الحالة",
       "created_at": "تاريخ الإنشاء",
-      "updated_at": "تاريخ التحديث"
+      "updated_at": "تاريخ التحديث" ,
+      "back_to_doctors": "العودة إلى الأطباء",
+  "professional_info": "المعلومات المهنية",
+  "contact_info": "معلومات الاتصال"
     },
     "days": {
       "saturday": "السبت",
@@ -1820,6 +1823,7 @@
 "edit":"تعديل" ,
 "status":"الحالات" ,
 "close":"اغلاق" ,
+"total":"الإجمالي",
     "logout": "تسجيل الخروج",
     "home": "الصفحه الرئيسيه",
     "notifications": "الاشعارات",

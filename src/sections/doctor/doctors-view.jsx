@@ -4,6 +4,8 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 
+import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales';
 
 import Iconify from 'src/components/iconify';
@@ -23,6 +25,7 @@ import DoctorConfirmDialogs from './doctor-confirm-dialog';
 // ----------------------------------------------------------------------
 
 export default function DoctorsView() {
+  const router = useRouter();
   const { t } = useTranslate();
   const settings = useSettingsContext();
   const {
@@ -84,7 +87,7 @@ export default function DoctorsView() {
           sort={sort}
           filters={filters}
           onEdit={(doctor) => openModal('edit', doctor)}
-          onViewDetails={(doctor) => openModal('details', doctor)}
+          onViewDetails={(doctor) => router.push(paths.dashboard.doctors.details(doctor._id || doctor.id))}
           onDelete={(doctor) => openConfirm('delete', doctor)}
         />
       ) : (
@@ -94,7 +97,7 @@ export default function DoctorsView() {
           sort={sort}
           filters={filters}
           onEdit={(doctor) => openModal('edit', doctor)}
-          onViewDetails={(doctor) => openModal('details', doctor)}
+          onViewDetails={(doctor) => router.push(paths.dashboard.doctors.details(doctor._id || doctor.id))}
           onDelete={(doctor) => openConfirm('delete', doctor)}
         />
       )}
