@@ -1817,6 +1817,8 @@
     "deactivated": "Deactivated",
 "view":"View Details" ,
 "edit":"Edit" ,
+"status":"Status" ,
+"close":"Close" ,
     "currency":"EGP",
     "cancel": "Cancel",
     "save": "Save",

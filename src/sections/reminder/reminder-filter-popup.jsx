@@ -2,11 +2,10 @@ import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
-import TextField from '@mui/material/TextField';
 
 import { useTranslate } from 'src/locales';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
+import { RHFSelect } from 'src/components/hook-form';
 
 import { useReminderFilterPopup } from './hooks/use-filter';
 
@@ -31,98 +30,81 @@ export default function ReminderFilterPopup({
     handleClose,
   });
 
+  // ==================== Options Data (Above JSX) ====================
+  const TYPE_OPTIONS = [
+    { value: '', label: t('common.all') || 'All Types' },
+    { value: 'appointment', label: t('reminders.types.appointment') || 'Appointment' },
+    { value: 'follow_up', label: t('reminders.types.follow_up') || 'Follow-up' },
+    { value: 'custom', label: t('reminders.types.custom') || 'Custom' },
+  ];
+
+  const STATUS_OPTIONS = [
+    { value: '', label: t('common.all') || 'All Statuses' },
+    { value: 'pending', label: t('reminders.status.pending') || 'Pending' },
+    { value: 'sent', label: t('reminders.status.sent') || 'Sent' },
+    { value: 'cancelled', label: t('reminders.status.cancelled') || 'Cancelled' },
+  ];
+
+  const formattedBranchOptions = [
+    { value: '', label: t('common.all') || 'All Branches' },
+    ...branchOptions.map((opt) => ({
+      value: opt.value || opt._id,
+      label: opt.label || opt.name,
+    })),
+  ];
+
+  const formattedDoctorOptions = [
+    { value: '', label: t('common.all') || 'All Doctors' },
+    ...doctorOptions.map((item) => ({
+      value: item.value || item._id,
+      label: item.label || item.name + (item.specialty ? ` (${item.specialty})` : ''),
+    })),
+  ];
+  // ==================================================================
+
   return (
     <PopupModal
       open={open}
       handleClose={handleClose}
       title={t('common.filter') || 'Filter Reminders'}
-      width="small"
+      width="large"
     >
       <Stack spacing={2.5}>
         {/* Type Filter */}
-        <TextField
-          select
+        <RHFSelect
           fullWidth
+          name="type"
           label={t('reminders.form.type') || 'Type'}
-          value={localFilters.type}
-          onChange={(e) => handleChange('type', e.target.value)}
-        >
-          <MenuItem value="">{t('common.all') || 'All Types'}</MenuItem>
-          <MenuItem value="appointment">{t('reminders.types.appointment') || 'Appointment'}</MenuItem>
-          <MenuItem value="follow_up">{t('reminders.types.follow_up') || 'Follow-up'}</MenuItem>
-          <MenuItem value="custom">{t('reminders.types.custom') || 'Custom'}</MenuItem>
-        </TextField>
+          options={TYPE_OPTIONS}
+        />
 
         {/* Status Filter */}
-        <TextField
-          select
+        <RHFSelect
           fullWidth
+          name="status"
           label={t('common.status') || 'Status'}
-          value={localFilters.status}
-          onChange={(e) => handleChange('status', e.target.value)}
-        >
-          <MenuItem value="">{t('common.all') || 'All Statuses'}</MenuItem>
-          <MenuItem value="pending">{t('reminders.status.pending') || 'Pending'}</MenuItem>
-          <MenuItem value="sent">{t('reminders.status.sent') || 'Sent'}</MenuItem>
-          <MenuItem value="cancelled">{t('reminders.status.cancelled') || 'Cancelled'}</MenuItem>
-        </TextField>
+          options={STATUS_OPTIONS}
+        />
 
         {/* Branch Filter */}
         {branchOptions.length > 0 && (
-          <TextField
-            select
+          <RHFSelect
             fullWidth
+            name="branch"
             label={t('reminders.form.branch') || 'Branch'}
-            value={localFilters.branch}
-            onChange={(e) => handleChange('branch', e.target.value)}
-          >
-            <MenuItem value="">{t('common.all') || 'All Branches'}</MenuItem>
-            {branchOptions.map((opt) => (
-              <MenuItem key={opt.value} value={opt.value}>
-                {opt.label}
-              </MenuItem>
-            ))}
-          </TextField>
+            options={formattedBranchOptions}
+          />
         )}
 
         {/* Doctor Filter */}
         {doctorOptions.length > 0 && (
-          <TextField
-            select
+          <RHFSelect
             fullWidth
+            name="doctor"
             label={t('reminders.form.doctor') || 'Doctor'}
-            value={localFilters.doctor}
-            onChange={(e) => handleChange('doctor', e.target.value)}
-          >
-            <MenuItem value="">{t('common.all') || 'All Doctors'}</MenuItem>
-            {doctorOptions.map((opt) => (
-              <MenuItem key={opt.value} value={opt.value}>
-                {opt.label}
-              </MenuItem>
-            ))}
-          </TextField>
+            options={formattedDoctorOptions}
+          />
         )}
-
-        {/* Date Range */}
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-          <TextField
-            type="date"
-            fullWidth
-            label={t('common.start_date') || 'Start Date'}
-            value={localFilters.startDate}
-            onChange={(e) => handleChange('startDate', e.target.value)}
-            InputLabelProps={{ shrink: true }}
-          />
-
-          <TextField
-            type="date"
-            fullWidth
-            label={t('common.end_date') || 'End Date'}
-            value={localFilters.endDate}
-            onChange={(e) => handleChange('endDate', e.target.value)}
-            InputLabelProps={{ shrink: true }}
-          />
-        </Stack>
 
         {/* Actions */}
         <Stack direction="row" spacing={1.5} justifyContent="flex-end" pt={1}>

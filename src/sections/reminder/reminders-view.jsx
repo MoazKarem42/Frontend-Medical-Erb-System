@@ -119,13 +119,13 @@ export default function RemindersView({ defaultDueOnly = false }) {
               sx={{ width: { xs: '100%', sm: 260 } }}
             />
 
-            <FilterBtn
+            {/* <FilterBtn
               onClick={() => openModal('filter')}
               sx={{
                 bgcolor: hasActiveFilters ? 'primary.lighter' : 'inherit',
                 color: hasActiveFilters ? 'primary.main' : 'inherit',
               }}
-            />
+            /> */}
           </Stack>
         </Stack>
       </Card>

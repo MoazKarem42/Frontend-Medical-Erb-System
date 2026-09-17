@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 
 import { fDateTime } from 'src/utils/format-time';
 import { useTranslate } from 'src/locales';
@@ -20,6 +21,7 @@ import { useReminderDetails } from './hooks/use-reminder-details';
 
 export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsApp, onEdit }) {
   const { t } = useTranslate();
+  const theme = useTheme();
 
   const {
     patientName,
@@ -39,12 +41,14 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
 
   if (!data) return null;
 
+  const typeColorKey = getTypeColor(data.type); // e.g., 'primary', 'warning', etc.
+
   return (
     <PopupModal
       open={open}
       handleClose={handleClose}
       title={t('reminders.details_title') || 'Reminder Details'}
-      width="medium"
+      width="large"
     >
       <Stack spacing={2.5}>
         {/* Top Badges */}
@@ -52,15 +56,23 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
           <Stack direction="row" spacing={1} alignItems="center">
             <Chip
               label={t(`reminders.types.${data.type}`) || data.type}
-              color={getTypeColor(data.type)}
+              color={typeColorKey}
               variant="soft"
-              sx={{ fontWeight: 700 }}
+              sx={{
+                fontWeight: 700,
+                color: `${typeColorKey}.main`,
+                bgcolor: `${typeColorKey}.light`,
+              }}
             />
             <Chip
               label={t(`reminders.status.${data.status}`) || data.status}
               color={statusColor}
-              variant="filled"
-              sx={{ fontWeight: 700 }}
+              variant="soft"
+              sx={{
+                fontWeight: 700,
+                color: `${statusColor}.main`,
+                bgcolor: `${statusColor}.light`,
+              }}
             />
           </Stack>
 
@@ -157,7 +169,6 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
           <Button
             variant="contained"
             color="success"
-            startIcon={<Iconify icon="logos:whatsapp-icon" />}
             onClick={handleWhatsApp}
           >
             {t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}
@@ -165,7 +176,6 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
 
           <Button
             variant="outlined"
-            startIcon={<Iconify icon="solar:pen-bold" />}
             onClick={handleEdit}
           >
             {t('common.edit') || 'Edit'}
