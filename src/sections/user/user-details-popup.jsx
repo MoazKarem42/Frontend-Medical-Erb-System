@@ -1,4 +1,4 @@
-// import from mui
+// MUI Components
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -7,7 +7,6 @@ import Divider from '@mui/material/Divider';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
 import Iconify from 'src/components/iconify';
 import Image from 'src/components/image';
-import { usePermission } from '@/hooks/use-permission';
 import Status from 'src/components/status/Status';
 import { useTranslate } from 'src/locales';
 // style file
@@ -38,8 +37,6 @@ export default function UserDetailsInfoPopup({ handleClose, open, data = {} }) {
     createdAt,
     updatedAt,
   } = data;
-
-
 
   const statusLabel = isActive ? t('users.status.activated') : t('users.status.deactivated');
 
