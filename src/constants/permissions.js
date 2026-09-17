@@ -1,4 +1,4 @@
-export const PERMISSIONS_MATRIX = {
+export const permissions = {
   admin: {
     users: {
       view: 'can_view_users',

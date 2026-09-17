@@ -1,5 +1,5 @@
 import { useAuthContext } from '@/auth/hooks';
-import { useFeaturePermissions } from '@/hooks/use-permission';
+import { usePermission } from '@/hooks/use-permission';
 import { paths } from '@/routes/paths';
 import { Navigate } from 'react-router-dom';
 
@@ -11,7 +11,7 @@ function PrivateRoute({ feature, action, children }) {
     return <Navigate to={paths.auth.jwt.login} replace />;
   }
 
-  const { haveAccess } = useFeaturePermissions(feature);
+  const { haveAccess } = usePermission(feature);
 
   if (feature && action) {
     const hasPermission = Array.isArray(action)

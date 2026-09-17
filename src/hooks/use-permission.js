@@ -1,19 +1,19 @@
 import { useAuthContext } from '@/auth/hooks';
-import { PERMISSIONS_MATRIX } from '@/constants/permissions';
+import { permissions } from '@/constants/permissions';
 
-export const useFeaturePermissions = (featureName) => {
+export const usePermission = (featureName) => {
   const { user } = useAuthContext();
 
   const userRole = user?.role ? String(user.role).toLowerCase() : '';
 
-  if (!userRole || !PERMISSIONS_MATRIX[userRole]) {
+  if (!userRole || !permissions[userRole]) {
     return {
       permissions: {},
       haveAccess: () => false,
     };
   }
 
-  const featurePermissions = PERMISSIONS_MATRIX[userRole][featureName] || {};
+  const featurePermissions = permissions[userRole][featureName] || {};
 
   const haveAccess = (actionKey) => {
     const codename = featurePermissions[actionKey];

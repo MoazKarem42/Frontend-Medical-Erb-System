@@ -304,9 +304,9 @@ export const dashboardRoutes = [
         children: [
           {
             element: (
-              <PrivateRoute feature="users" action="view">
+  
                 <UserListPage />
-              </PrivateRoute>
+             
             ),
             index: true,
           },
