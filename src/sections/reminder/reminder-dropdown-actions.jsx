@@ -1,13 +1,13 @@
 import PropTypes from 'prop-types';
-import { useState, useCallback } from 'react';
 
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 
 import { useTranslate } from 'src/locales';
-
 import Iconify from 'src/components/iconify';
+
+import { useReminderDropdownActions } from './hooks/use-dropdown-actions';
 
 // ----------------------------------------------------------------------
 
@@ -20,16 +20,24 @@ export default function ReminderDropdownActions({
   onChangeStatus,
 }) {
   const { t } = useTranslate();
-  const [open, setOpen] = useState(null);
 
-  const handleOpen = useCallback((event) => {
-    event.stopPropagation();
-    setOpen(event.currentTarget);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setOpen(null);
-  }, []);
+  const {
+    open,
+    handleOpen,
+    handleClose,
+    handleViewDetails,
+    handleWhatsApp,
+    handleEdit,
+    handleMarkAsSent,
+    handleDelete,
+  } = useReminderDropdownActions({
+    row,
+    onEdit,
+    onViewDetails,
+    onDelete,
+    onWhatsApp,
+    onChangeStatus,
+  });
 
   return (
     <>
@@ -44,52 +52,26 @@ export default function ReminderDropdownActions({
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
+        <MenuItem onClick={handleViewDetails}>
           {t('common.view') || 'View Details'}
         </MenuItem>
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onWhatsApp(row);
-          }}
-        >
+        <MenuItem onClick={handleWhatsApp}>
           {t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}
         </MenuItem>
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
+        <MenuItem onClick={handleEdit}>
           {t('common.edit') || 'Edit'}
         </MenuItem>
 
         {row.status !== 'sent' && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onChangeStatus(row, 'sent');
-            }}
-          >
+          <MenuItem onClick={handleMarkAsSent}>
             {t('reminders.actions.mark_as_sent') || 'Mark as Sent'}
           </MenuItem>
         )}
 
         {row.status !== 'cancelled' && (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onDelete(row);
-            }}
-            sx={{ color: 'error.main' }}
-          >
+          <MenuItem onClick={handleDelete} sx={{ color: 'error.main' }}>
             {t('reminders.actions.cancel_reminder') || 'Cancel Reminder'}
           </MenuItem>
         )}

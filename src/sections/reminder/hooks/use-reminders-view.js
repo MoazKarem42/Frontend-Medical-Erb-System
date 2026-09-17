@@ -3,10 +3,9 @@ import { useSnackbar } from 'notistack';
 import { useMemo, useState, useCallback } from 'react';
 
 import { useDebounce } from 'src/hooks/use-debounce';
-
 import { queryClient } from 'src/utils/react-query';
-
 import { useTranslate } from 'src/locales';
+
 import ReminderApiEndpoints from 'src/services/reminder/api';
 import { useGetAllDoctors } from 'src/services/doctor/queries';
 import { useGetAllBranches } from 'src/services/branch/queries';
@@ -33,10 +32,18 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
   });
 
   // Modal state: type = 'create' | 'edit' | 'details' | 'whatsapp' | 'filter'
-  const [modal, setModal] = useState({ type: null, data: null });
+  const [modal, setModal] = useState({
+    type: null,
+    data: null,
+  });
 
-  // Confirmation dialog
-  const [confirm, setConfirm] = useState({ open: false, data: null, loading: false });
+  // Confirm state: type = 'cancel' | 'delete'
+  const [confirm, setConfirm] = useState({
+    type: null,
+    data: null,
+  });
+
+  const [loading, setLoading] = useState(false);
 
   // Query params
   const queryParams = useMemo(() => {
@@ -59,15 +66,17 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
   }, [debouncedSearchValue, filters]);
 
   // Fetch reminders (all or due-only)
-  const {
-    data: allRemindersResponse,
-    isLoading: isLoadingAll,
-  } = useGetAllReminders(i18next.language, !dueOnly, queryParams);
+  const { data: allRemindersResponse, isLoading: isLoadingAll } = useGetAllReminders(
+    i18next.language,
+    !dueOnly,
+    queryParams
+  );
 
-  const {
-    data: dueRemindersResponse,
-    isLoading: isLoadingDue,
-  } = useGetDueReminders(i18next.language, dueOnly, queryParams);
+  const { data: dueRemindersResponse, isLoading: isLoadingDue } = useGetDueReminders(
+    i18next.language,
+    dueOnly,
+    queryParams
+  );
 
   const reminders = useMemo(() => {
     const response = dueOnly ? dueRemindersResponse : allRemindersResponse;
@@ -93,7 +102,7 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
     return list.map((d) => ({ value: d._id || d.id, label: d.name ? `Dr. ${d.name}` : 'Doctor' }));
   }, [doctorsResponse]);
 
-  // Modal open / close helpers
+  // ---------------- Modal & Confirm helpers ----------------
   const openModal = useCallback((type, data = null) => {
     setModal({ type, data });
   }, []);
@@ -102,8 +111,31 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
     setModal({ type: null, data: null });
   }, []);
 
-  // Status transition handler (e.g. from Kanban Drag & Drop)
-  const handleChangeStatus = useCallback(
+  const openConfirm = useCallback((type, data = null) => {
+    setConfirm({ type, data });
+  }, []);
+
+  const closeConfirm = useCallback(() => {
+    setConfirm({ type: null, data: null });
+  }, []);
+
+  const updateFilters = useCallback((newFilters) => {
+    setFilters(newFilters);
+  }, []);
+
+  const handleClearFilters = useCallback(() => {
+    setFilters({
+      type: '',
+      status: '',
+      branch: '',
+      doctor: '',
+      startDate: '',
+      endDate: '',
+    });
+  }, []);
+
+  // ---------------- Actions ----------------
+  const changeStatusHandler = useCallback(
     async (reminder, newStatus) => {
       const reminderId = reminder._id || reminder.id;
       if (!reminderId) return;
@@ -124,13 +156,12 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
     [enqueueSnackbar, t]
   );
 
-  // Cancellation (soft delete) handler
-  const handleCancelReminder = useCallback(async () => {
+  const cancelReminderHandler = useCallback(async () => {
     if (!confirm.data) return;
     const reminderId = confirm.data._id || confirm.data.id;
 
     try {
-      setConfirm((prev) => ({ ...prev, loading: true }));
+      setLoading(true);
       await ReminderApiEndpoints.deleteReminder(reminderId);
 
       enqueueSnackbar(t('reminders.toast.cancelled') || 'Reminder cancelled successfully');
@@ -138,57 +169,44 @@ export function useRemindersView({ defaultDueOnly = false } = {}) {
       queryClient.invalidateQueries({ queryKey: ['all-reminders'] });
       queryClient.invalidateQueries({ queryKey: ['due-reminders'] });
 
-      setConfirm({ open: false, data: null, loading: false });
+      closeConfirm();
     } catch (err) {
       const errorMsg = err?.response?.data?.message || err?.message || t('common.toast_err');
       enqueueSnackbar(errorMsg, { variant: 'error' });
-      setConfirm((prev) => ({ ...prev, loading: false }));
+    } finally {
+      setLoading(false);
     }
-  }, [confirm.data, enqueueSnackbar, t]);
-
-  const openConfirm = useCallback((data) => {
-    setConfirm({ open: true, data, loading: false });
-  }, []);
-
-  const closeConfirm = useCallback(() => {
-    setConfirm({ open: false, data: null, loading: false });
-  }, []);
-
-  const handleApplyFilters = useCallback((newFilters) => {
-    setFilters(newFilters);
-  }, []);
-
-  const handleResetFilters = useCallback(() => {
-    setFilters({
-      type: '',
-      status: '',
-      branch: '',
-      doctor: '',
-      startDate: '',
-      endDate: '',
-    });
-  }, []);
+  }, [confirm.data, closeConfirm, enqueueSnackbar, t]);
 
   return {
+    // state
     t,
     reminders,
     isLoading,
     dueOnly,
-    setDueOnly,
     searchValue,
-    setSearchValue,
+    debouncedSearchValue,
     filters,
     modal,
     confirm,
+    loading,
     branchOptions,
     doctorOptions,
+
+    // setters
+    setDueOnly,
+    setSearchValue,
+
+    // helpers
     openModal,
     closeModal,
     openConfirm,
     closeConfirm,
-    handleChangeStatus,
-    handleCancelReminder,
-    handleApplyFilters,
-    handleResetFilters,
+    updateFilters,
+    handleClearFilters,
+
+    // actions
+    changeStatusHandler,
+    cancelReminderHandler,
   };
 }

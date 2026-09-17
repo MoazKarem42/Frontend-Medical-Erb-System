@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -7,8 +6,9 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 
 import { useTranslate } from 'src/locales';
-
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
+
+import { useReminderFilterPopup } from './hooks/use-filter';
 
 // ----------------------------------------------------------------------
 
@@ -23,50 +23,13 @@ export default function ReminderFilterPopup({
 }) {
   const { t } = useTranslate();
 
-  const [localFilters, setLocalFilters] = useState({
-    type: '',
-    status: '',
-    branch: '',
-    doctor: '',
-    startDate: '',
-    endDate: '',
+  const { localFilters, handleChange, handleApply, handleReset } = useReminderFilterPopup({
+    open,
+    filters,
+    onApplyFilters,
+    onResetFilters,
+    handleClose,
   });
-
-  useEffect(() => {
-    if (open) {
-      setLocalFilters({
-        type: filters?.type || '',
-        status: filters?.status || '',
-        branch: filters?.branch || '',
-        doctor: filters?.doctor || '',
-        startDate: filters?.startDate || '',
-        endDate: filters?.endDate || '',
-      });
-    }
-  }, [open, filters]);
-
-  const handleChange = useCallback((field, value) => {
-    setLocalFilters((prev) => ({ ...prev, [field]: value }));
-  }, []);
-
-  const handleApply = () => {
-    onApplyFilters(localFilters);
-    handleClose();
-  };
-
-  const handleReset = () => {
-    const emptyFilters = {
-      type: '',
-      status: '',
-      branch: '',
-      doctor: '',
-      startDate: '',
-      endDate: '',
-    };
-    setLocalFilters(emptyFilters);
-    onResetFilters();
-    handleClose();
-  };
 
   return (
     <PopupModal

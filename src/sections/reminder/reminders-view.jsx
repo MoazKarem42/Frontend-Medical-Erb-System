@@ -14,12 +14,9 @@ import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 import { LoadingScreen } from 'src/components/loading-screen';
 
-import ReminderFilterPopup from './reminder-filter-popup';
-import ReminderDetailsPopup from './reminder-details-popup';
-import { useRemindersView } from './hooks/use-reminders-view';
+import RemindersPopups from './reminders-popup';
 import ReminderConfirmDialog from './reminder-confirm-dialog';
-import ReminderWhatsAppDialog from './reminder-whatsapp-dialog';
-import ReminderCreateEditPopup from './reminder-create-edit-popup';
+import { useRemindersView } from './hooks/use-reminders-view';
 import RemindersKanbanView from './view/reminders-kanban-view/reminders-kanban-view';
 
 // ----------------------------------------------------------------------
@@ -38,16 +35,17 @@ export default function RemindersView({ defaultDueOnly = false }) {
     filters,
     modal,
     confirm,
+    loading,
     branchOptions,
     doctorOptions,
     openModal,
     closeModal,
     openConfirm,
     closeConfirm,
-    handleChangeStatus,
-    handleCancelReminder,
-    handleApplyFilters,
-    handleResetFilters,
+    changeStatusHandler,
+    cancelReminderHandler,
+    updateFilters,
+    handleClearFilters,
   } = useRemindersView({ defaultDueOnly });
 
   const hasActiveFilters = Boolean(
@@ -80,7 +78,7 @@ export default function RemindersView({ defaultDueOnly = false }) {
       />
 
       {/* 2. Top Tabs: All vs Due */}
-      <Card sx={{ p: 1, mb: 3 }}>
+      <Card sx={{ p: 1, my: 3 }}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           alignItems={{ xs: 'stretch', sm: 'center' }}
@@ -132,7 +130,7 @@ export default function RemindersView({ defaultDueOnly = false }) {
         </Stack>
       </Card>
 
-      {/* 3. Kanban Drag & Drop View */}
+    
       {isLoading ? (
         <LoadingScreen sx={{ py: 10 }} />
       ) : (
@@ -140,48 +138,29 @@ export default function RemindersView({ defaultDueOnly = false }) {
           reminders={reminders}
           onEdit={(item) => openModal('edit', item)}
           onViewDetails={(item) => openModal('details', item)}
-          onDelete={(item) => openConfirm(item)}
+          onDelete={(item) => openConfirm('cancel', item)}
           onWhatsApp={(item) => openModal('whatsapp', item)}
-          onChangeStatus={handleChangeStatus}
+          onChangeStatus={changeStatusHandler}
         />
       )}
 
-      {/* 4. Modals & Popups */}
-      <ReminderCreateEditPopup
-        open={modal.type === 'create' || modal.type === 'edit'}
-        handleClose={closeModal}
-        data={modal.type === 'edit' ? modal.data : null}
-      />
-
-      <ReminderWhatsAppDialog
-        open={modal.type === 'whatsapp'}
-        handleClose={closeModal}
-        data={modal.data}
-      />
-
-      <ReminderDetailsPopup
-        open={modal.type === 'details'}
-        handleClose={closeModal}
-        data={modal.data}
+      <RemindersPopups
+        modal={modal}
+        closeModal={closeModal}
+        filters={filters}
+        onApplyFilters={updateFilters}
+        onResetFilters={handleClearFilters}
+        branchOptions={branchOptions}
+        doctorOptions={doctorOptions}
         onWhatsApp={(item) => openModal('whatsapp', item)}
         onEdit={(item) => openModal('edit', item)}
       />
 
       <ReminderConfirmDialog
-        open={confirm.open}
-        handleClose={closeConfirm}
-        onConfirm={handleCancelReminder}
-        loading={confirm.loading}
-      />
-
-      <ReminderFilterPopup
-        open={modal.type === 'filter'}
-        handleClose={closeModal}
-        filters={filters}
-        onApplyFilters={handleApplyFilters}
-        onResetFilters={handleResetFilters}
-        branchOptions={branchOptions}
-        doctorOptions={doctorOptions}
+        confirm={confirm}
+        closeConfirm={closeConfirm}
+        loading={loading}
+        onCancelReminder={cancelReminderHandler}
       />
     </Container>
   );

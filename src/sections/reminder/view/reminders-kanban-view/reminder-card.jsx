@@ -11,13 +11,13 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
 import { fDateTime } from 'src/utils/format-time';
-
 import { useTranslate } from 'src/locales';
 
 import Iconify from 'src/components/iconify';
 
 import { getTypeColor, reminderCardStyle } from '../../styles';
 import ReminderDropdownActions from '../../reminder-dropdown-actions';
+import { useReminderCard } from '../../hooks/use-reminder-card';
 
 // ----------------------------------------------------------------------
 
@@ -34,24 +34,18 @@ export default function ReminderCard({
   const { t } = useTranslate();
   const theme = useTheme();
 
-  const patientName =
-    typeof reminder.patient === 'object' && reminder.patient !== null
-      ? reminder.patient.name
-      : reminder.patient || '-';
-
-  const doctorName =
-    typeof reminder.doctor === 'object' && reminder.doctor !== null
-      ? reminder.doctor.name
-      : reminder.doctor || null;
-
-  const branchName =
-    typeof reminder.branch === 'object' && reminder.branch !== null
-      ? reminder.branch.name
-      : reminder.branch || null;
-
-  const isDueOrOverdue =
-    reminder.status === 'pending' &&
-    new Date(reminder.reminderDate).getTime() <= new Date().setHours(23, 59, 59, 999);
+  const {
+    patientName,
+    doctorName,
+    branchName,
+    isDueOrOverdue,
+    handleViewDetails,
+    handleWhatsApp,
+  } = useReminderCard({
+    reminder,
+    onViewDetails,
+    onWhatsApp,
+  });
 
   return (
     <Card
@@ -86,7 +80,7 @@ export default function ReminderCard({
                   cursor: 'pointer',
                   '&:hover': { color: 'primary.main' },
                 }}
-                onClick={() => onViewDetails(reminder)}
+                onClick={handleViewDetails}
               >
                 {patientName}
               </Typography>
@@ -210,10 +204,7 @@ export default function ReminderCard({
             <Tooltip title={t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}>
               <IconButton
                 size="small"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onWhatsApp(reminder);
-                }}
+                onClick={handleWhatsApp}
                 sx={{
                   color: 'success.main',
                   bgcolor: 'success.light',

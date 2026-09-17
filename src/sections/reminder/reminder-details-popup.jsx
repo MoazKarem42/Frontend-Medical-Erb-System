@@ -8,43 +8,36 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
 import { fDateTime } from 'src/utils/format-time';
-
 import { useTranslate } from 'src/locales';
 
 import Iconify from 'src/components/iconify';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
 
 import { getTypeColor } from './styles';
+import { useReminderDetails } from './hooks/use-reminder-details';
 
 // ----------------------------------------------------------------------
 
 export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsApp, onEdit }) {
   const { t } = useTranslate();
 
+  const {
+    patientName,
+    patientPhone,
+    doctorName,
+    branchName,
+    appointmentDetails,
+    statusColor,
+    handleWhatsApp,
+    handleEdit,
+  } = useReminderDetails({
+    data,
+    handleClose,
+    onWhatsApp,
+    onEdit,
+  });
+
   if (!data) return null;
-
-  const patientName =
-    typeof data.patient === 'object' && data.patient !== null ? data.patient.name : data.patient || '-';
-  const patientPhone =
-    typeof data.patient === 'object' && data.patient !== null ? data.patient.phone : '-';
-
-  const doctorName =
-    typeof data.doctor === 'object' && data.doctor !== null ? data.doctor.name : data.doctor || '-';
-
-  const branchName =
-    typeof data.branch === 'object' && data.branch !== null ? data.branch.name : data.branch || '-';
-
-  const appointmentDetails =
-    typeof data.appointment === 'object' && data.appointment !== null
-      ? `${data.appointment.date ? fDateTime(data.appointment.date) : ''} (${data.appointment.type || 'Appointment'})`
-      : null;
-
-  let statusColor = 'warning';
-  if (data.status === 'sent') {
-    statusColor = 'success';
-  } else if (data.status === 'cancelled') {
-    statusColor = 'error';
-  }
 
   return (
     <PopupModal
@@ -165,10 +158,7 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
             variant="contained"
             color="success"
             startIcon={<Iconify icon="logos:whatsapp-icon" />}
-            onClick={() => {
-              handleClose();
-              onWhatsApp(data);
-            }}
+            onClick={handleWhatsApp}
           >
             {t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}
           </Button>
@@ -176,10 +166,7 @@ export default function ReminderDetailsPopup({ open, handleClose, data, onWhatsA
           <Button
             variant="outlined"
             startIcon={<Iconify icon="solar:pen-bold" />}
-            onClick={() => {
-              handleClose();
-              onEdit(data);
-            }}
+            onClick={handleEdit}
           >
             {t('common.edit') || 'Edit'}
           </Button>
