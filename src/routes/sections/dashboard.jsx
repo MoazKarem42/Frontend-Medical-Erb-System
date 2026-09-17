@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { AuthGuard } from 'src/auth/guard';
+import PrivateRoute from 'src/components/private-route';
 import DashboardLayout from 'src/layouts/dashboard';
 
 import { LoadingScreen } from 'src/components/loading-screen';
@@ -11,25 +12,35 @@ import { LoadingScreen } from 'src/components/loading-screen';
 const HomeDashboardPage = lazy(() => import('src/pages/dashboard/home-dashboard/list'));
 const UserListPage = lazy(() => import('src/pages/dashboard/user/list'));
 const ClinicListPage = lazy(() => import('src/pages/dashboard/clinic/list'));
+
 const BranchListPage = lazy(() => import('src/pages/dashboard/branch/list'));
 const DoctorListPage = lazy(() => import('src/pages/dashboard/doctor/list'));
+
 const DoctorViewPage = lazy(() => import('src/pages/dashboard/doctor/view'));
 const PatientListPage = lazy(() => import('src/pages/dashboard/patient/list'));
+
 const PatientViewPage = lazy(() => import('src/pages/dashboard/patient/view'));
 const AppointmentListPage = lazy(() => import('src/pages/dashboard/appointment/list'));
+
 const AppointmentViewPage = lazy(() => import('src/pages/dashboard/appointment/view'));
 const PrescriptionListPage = lazy(() => import('src/pages/dashboard/prescription/list'));
+
 const PrescriptionViewPage = lazy(() => import('src/pages/dashboard/prescription/view'));
 const MedicalRecordListPage = lazy(() => import('src/pages/dashboard/medical-record/list'));
 const MedicalRecordViewPage = lazy(() => import('src/pages/dashboard/medical-record/view'));
+
 const ReminderListPage = lazy(() => import('src/pages/dashboard/reminder/list'));
+
 const ReminderDuePage = lazy(() => import('src/pages/dashboard/reminder/due'));
 const ServiceListPage = lazy(() => import('src/pages/dashboard/service/list'));
+
 const ServiceViewPage = lazy(() => import('src/pages/dashboard/service/view'));
 const InvoiceListPage = lazy(() => import('src/pages/dashboard/invoice/list'));
 const InvoiceViewPage = lazy(() => import('src/pages/dashboard/invoice/view'));
+
 const PaymentListPage = lazy(() => import('src/pages/dashboard/payment/list'));
 const PaymentViewPage = lazy(() => import('src/pages/dashboard/payment/view'));
+
 const ExpenseListPage = lazy(() => import('src/pages/dashboard/expense/list'));
 const ExpenseViewPage = lazy(() => import('src/pages/dashboard/expense/view'));
 
@@ -56,7 +67,11 @@ export const dashboardRoutes = [
         path: 'clinics',
         children: [
           {
-            element: <ClinicListPage />,
+            element: (
+              <PrivateRoute feature="clinics" action="view">
+                <ClinicListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
         ],
@@ -65,7 +80,11 @@ export const dashboardRoutes = [
         path: 'branches',
         children: [
           {
-            element: <BranchListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageBranches">
+                <BranchListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
         ],
@@ -74,12 +93,20 @@ export const dashboardRoutes = [
         path: 'doctors',
         children: [
           {
-            element: <DoctorListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageDoctors">
+                <DoctorListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <DoctorViewPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageDoctors">
+                <DoctorViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -87,12 +114,20 @@ export const dashboardRoutes = [
         path: 'patients',
         children: [
           {
-            element: <PatientListPage />,
+            element: (
+              <PrivateRoute feature="patientsAndReferences" action="viewPatients">
+                <PatientListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PatientViewPage />,
+            element: (
+              <PrivateRoute feature="patientsAndReferences" action="viewPatients">
+                <PatientViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -100,12 +135,20 @@ export const dashboardRoutes = [
         path: 'appointments',
         children: [
           {
-            element: <AppointmentListPage />,
+            element: (
+              <PrivateRoute feature="appointments" action="view">
+                <AppointmentListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <AppointmentViewPage />,
+            element: (
+              <PrivateRoute feature="appointments" action="viewDetails">
+                <AppointmentViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -113,12 +156,20 @@ export const dashboardRoutes = [
         path: 'prescriptions',
         children: [
           {
-            element: <PrescriptionListPage />,
+            element: (
+              <PrivateRoute feature="prescriptions" action="view">
+                <PrescriptionListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PrescriptionViewPage />,
+            element: (
+              <PrivateRoute feature="prescriptions" action="viewDetails">
+                <PrescriptionViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -126,12 +177,20 @@ export const dashboardRoutes = [
         path: 'medical-records',
         children: [
           {
-            element: <MedicalRecordListPage />,
+            element: (
+              <PrivateRoute feature="medicalRecords" action="view">
+                <MedicalRecordListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <MedicalRecordViewPage />,
+            element: (
+              <PrivateRoute feature="medicalRecords" action="viewDetails">
+                <MedicalRecordViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -139,12 +198,20 @@ export const dashboardRoutes = [
         path: 'reminders',
         children: [
           {
-            element: <ReminderListPage />,
+            element: (
+              <PrivateRoute feature="reminders" action="view">
+                <ReminderListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: 'due',
-            element: <ReminderDuePage />,
+            element: (
+              <PrivateRoute feature="reminders" action="viewDue">
+                <ReminderDuePage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -152,12 +219,20 @@ export const dashboardRoutes = [
         path: 'services',
         children: [
           {
-            element: <ServiceListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageServices">
+                <ServiceListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <ServiceViewPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageServices">
+                <ServiceViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -165,12 +240,20 @@ export const dashboardRoutes = [
         path: 'invoices',
         children: [
           {
-            element: <InvoiceListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageInvoices">
+                <InvoiceListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <InvoiceViewPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageInvoices">
+                <InvoiceViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -178,12 +261,20 @@ export const dashboardRoutes = [
         path: 'payments',
         children: [
           {
-            element: <PaymentListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="managePayments">
+                <PaymentListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PaymentViewPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="managePayments">
+                <PaymentViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -191,12 +282,20 @@ export const dashboardRoutes = [
         path: 'expenses',
         children: [
           {
-            element: <ExpenseListPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageExpenses">
+                <ExpenseListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <ExpenseViewPage />,
+            element: (
+              <PrivateRoute feature="financesAndManagement" action="manageExpenses">
+                <ExpenseViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -205,9 +304,9 @@ export const dashboardRoutes = [
         children: [
           {
             element: (
-             
+              <PrivateRoute feature="users" action="view">
                 <UserListPage />
-             
+              </PrivateRoute>
             ),
             index: true,
           },
