@@ -1,5 +1,6 @@
 // import from hooks
 import { useDebounce } from 'src/hooks/use-debounce';
+import { useFeaturePermissions } from 'src/hooks/use-permission';
 import { useSnackbar } from 'notistack';
 import { useState } from 'react';
 
@@ -10,6 +11,7 @@ import { useTranslate } from '@/locales';
 
 export function useUsersView() {
   const { enqueueSnackbar } = useSnackbar();
+  const { haveAccess } = useFeaturePermissions('users');
   const { t } = useTranslate();
   const [view, setView] = useState('list');
   const [searchValue, setSearchValue] = useState('');
@@ -116,7 +118,7 @@ export function useUsersView() {
     confirm,
     loading,
     filters,
-    
+    haveAddUserAccess: haveAccess('create'),
 
     // setters
     setView,
