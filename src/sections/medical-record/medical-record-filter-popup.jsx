@@ -18,7 +18,6 @@ export default function MedicalRecordFilterPopup(props) {
     methods,
     control,
     errors,
-    clinicOptions,
     branchOptions,
     doctorOptions,
     patientOptions,
@@ -53,22 +52,13 @@ export default function MedicalRecordFilterPopup(props) {
     >
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Stack spacing={2} mt={1}>
-          <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFSelect
-              name="clinic"
-              label={t('medical_records.filter_popup.fields.clinic.label') || 'Clinic'}
-              placeholder={t('medical_records.filter_popup.fields.clinic.placeholder') || 'Select Clinic'}
-              options={clinicOptions}
-              noSearch
-            />
-            <RHFSelect
-              name="branch"
-              label={t('medical_records.filter_popup.fields.branch.label') || 'Branch'}
-              placeholder={t('medical_records.filter_popup.fields.branch.placeholder') || 'Select Branch'}
-              options={branchOptions}
-              noSearch
-            />
-          </Stack>
+          <RHFSelect
+            name="branch"
+            label={t('medical_records.filter_popup.fields.branch.label') || 'Branch'}
+            placeholder={t('medical_records.filter_popup.fields.branch.placeholder') || 'Select Branch'}
+            options={branchOptions}
+            noSearch
+          />
 
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
             <RHFSelect

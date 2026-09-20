@@ -9,7 +9,6 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { queryClient } from 'src/utils/react-query';
 
 import { useTranslate } from 'src/locales';
-import { useGetAllClinics } from 'src/services/clinic/queries';
 import { useGetAllDoctors } from 'src/services/doctor/queries';
 import { useGetAllBranches } from 'src/services/branch/queries';
 import { useGetAllPatients } from 'src/services/patient/queries';
@@ -31,9 +30,6 @@ export default function useCreateEditMedicalRecord({
   const [existingAttachments, setExistingAttachments] = useState([]);
 
   // Fetch dropdown options
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), {
-    limit: 100,
-  });
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
     limit: 100,
   });
@@ -46,14 +42,6 @@ export default function useCreateEditMedicalRecord({
   const { data: appointmentsResponse } = useGetAllAppointments(i18next.language, Boolean(open), {
     limit: 100,
   });
-
-  const clinicOptions = useMemo(() => {
-    if (!clinicsResponse?.data || !Array.isArray(clinicsResponse.data)) return [];
-    return clinicsResponse.data.map((c) => ({
-      value: c._id || c.id,
-      label: c.name,
-    }));
-  }, [clinicsResponse]);
 
   const branchOptions = useMemo(() => {
     if (!branchesResponse?.data || !Array.isArray(branchesResponse.data)) return [];
@@ -96,7 +84,6 @@ export default function useCreateEditMedicalRecord({
   const MedicalRecordSchema = useMemo(
     () =>
       Yup.object().shape({
-        clinic: Yup.string().required(t('common.required_field')),
         patient: Yup.string().required(t('common.required_field')),
         doctor: Yup.string().required(t('common.required_field')),
         branch: Yup.string().nullable().notRequired(),
@@ -116,7 +103,6 @@ export default function useCreateEditMedicalRecord({
   const methods = useForm({
     resolver: yupResolver(MedicalRecordSchema),
     defaultValues: {
-      clinic: '',
       patient: id || '', // استخدام الـ id القادم من البروبس كقيمة افتراضية للمريض لو وجد
       doctor: '',
       branch: '',
@@ -197,7 +183,6 @@ export default function useCreateEditMedicalRecord({
         }
 
         reset({
-          clinic: clinicVal,
           patient: patientVal,
           doctor: doctorVal,
           branch: branchVal,
@@ -213,7 +198,6 @@ export default function useCreateEditMedicalRecord({
         setNewFiles([]);
       } else {
         reset({
-          clinic: '',
           patient: id || '',
           doctor: '',
           branch: '',
@@ -268,7 +252,6 @@ export default function useCreateEditMedicalRecord({
     const recordId = data?._id || data?.id;
 
     const formData = new FormData();
-    formData.append('clinic', formValues.clinic);
 
     formData.append('patient', id || formValues.patient);
 
@@ -324,7 +307,6 @@ export default function useCreateEditMedicalRecord({
     errors,
     newFiles,
     existingAttachments,
-    clinicOptions,
     branchOptions,
     doctorOptions,
     patientOptions,

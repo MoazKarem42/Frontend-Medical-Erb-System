@@ -37,7 +37,6 @@ export default function MedicalRecordCreateEditPopup({
     errors,
     newFiles,
     existingAttachments,
-    clinicOptions,
     branchOptions,
     doctorOptions,
     patientOptions,
@@ -87,23 +86,14 @@ export default function MedicalRecordCreateEditPopup({
             />
           </Stack>
 
-          {/* Clinic & Branch */}
-          <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFSelect
-              name="clinic"
-              label={t('medical_records.form.clinic')}
-              placeholder={t('medical_records.form.clinic_placeholder')}
-              options={clinicOptions}
-              noSearch={false}
-            />
-            <RHFSelect
-              name="branch"
-              label={t('medical_records.form.branch')}
-              placeholder={t('medical_records.form.branch_placeholder')}
-              options={branchOptions}
-              noSearch
-            />
-          </Stack>
+          {/* Branch */}
+          <RHFSelect
+            name="branch"
+            label={t('medical_records.form.branch')}
+            placeholder={t('medical_records.form.branch_placeholder')}
+            options={branchOptions}
+            noSearch
+          />
 
           {/* Title & Visit Date */}
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>

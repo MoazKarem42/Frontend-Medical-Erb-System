@@ -6,7 +6,7 @@ export const ROLES = [
   { value: 'nurse', label: 'Nurse' },
 ];
 
-
+export const SUPERADMIN_ROLE = "superadmin"
 export const STATEMENT_ROWS_PER_PAGE_OPTIONS = [5, 10, 25];
 
 export const GRID_ROWS_PER_PAGE_OPTIONS = [5, 10, 25];

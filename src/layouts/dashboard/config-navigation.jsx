@@ -5,6 +5,7 @@ import { paths } from 'src/routes/paths';
 
 import { useTranslate } from 'src/locales';
 
+import { useAuthContext } from 'src/auth/hooks';
 import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -50,15 +51,8 @@ const ICONS = {
 
   applications: iconName('proicons:apps-add'),
 
- 
-
-
-
   // Dark mode
   darkMode: iconName('material-symbols:dark-mode'),
-
- 
-
 
   // Main Menu icons
   home: iconName('si:dashboard-line'),
@@ -133,6 +127,20 @@ const ICONS = {
 
 export function useNavData() {
   const { t } = useTranslate();
+  const { user } = useAuthContext();
+
+  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const isSuperAdmin = userRole === 'superadmin';
+
+  const clinicSettings = useMemo(
+    () => ({
+      title: t('navigation.clinic_settings') || 'Clinic Settings',
+      path: paths.dashboard.clinics.settings,
+      icon: ICONS.settings,
+      iconActive: ICONS.settingsActive,
+    }),
+    [t]
+  );
 
   const clinicsList = useMemo(
     () => ({
@@ -276,7 +284,7 @@ export function useNavData() {
             iconActive: ICONS.homeActive,
           },
           ...(usersList ? [usersList] : []),
-          ...(clinicsList ? [clinicsList] : []),
+          ...(isSuperAdmin ? [clinicsList] : [clinicSettings]),
           ...(branchesList ? [branchesList] : []),
           ...(doctorsList ? [doctorsList] : []),
           ...(patientsList ? [patientsList] : []),
@@ -293,6 +301,8 @@ export function useNavData() {
     ],
     [
       t,
+      isSuperAdmin,
+      clinicSettings,
       clinicsList,
       branchesList,
       doctorsList,

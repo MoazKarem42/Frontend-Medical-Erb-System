@@ -11,34 +11,52 @@ import { setSession } from './utils';
 
 // ----------------------------------------------------------------------
 
+const storedClinicId = typeof window !== 'undefined' ? localStorage.getItem('clinicId') : null;
+const storedUser =
+  typeof window !== 'undefined' && localStorage.getItem('user')
+    ? (() => {
+        try {
+          return JSON.parse(localStorage.getItem('user'));
+        } catch {
+          return null;
+        }
+      })()
+    : null;
+
 const initialState = {
-  user: null,
+  user: storedUser,
+  clinicId: storedUser?.clinicId || storedClinicId || null,
   loading: true,
 };
 
 const reducer = (state, action) => {
-  console.log('state, action', state, action);
+  // console.log('state, action', state, action);
   if (action.type === 'INITIAL') {
     return {
       loading: false,
       user: action.payload.user,
+      clinicId: action.payload.clinicId || action.payload.user?.clinicId || null,
     };
   }
   if (action.type === 'LOGIN') {
     return {
       ...state,
+      user: action.payload.user || state.user,
+      clinicId: action.payload.clinicId || action.payload.user?.clinicId || state.clinicId,
     };
   }
   if (action.type === 'REGISTER') {
     return {
       ...state,
       user: action.payload.user,
+      clinicId: action.payload.clinicId || action.payload.user?.clinicId || state.clinicId,
     };
   }
   if (action.type === 'LOGOUT') {
     return {
       ...state,
       user: null,
+      clinicId: null,
     };
   }
   return state;
@@ -56,12 +74,27 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (profileData?.data) {
+      const profileUser = profileData.data?.user || profileData.data;
+      const clinicId =
+        profileUser?.clinicId ||
+        profileData.data?.clinicId ||
+        state.clinicId ||
+        (typeof window !== 'undefined' ? localStorage.getItem('clinicId') : null);
+
+      const userWithClinic = {
+        ...profileUser,
+        ...(clinicId ? { clinicId } : {}),
+      };
+
+      if (clinicId && typeof window !== 'undefined') {
+        localStorage.setItem('clinicId', clinicId);
+      }
+
       dispatch({
         type: 'INITIAL',
         payload: {
-          user: {
-            ...profileData.data,
-          },
+          user: userWithClinic,
+          clinicId: clinicId || null,
         },
       });
     }
@@ -70,6 +103,7 @@ export function AuthProvider({ children }) {
         type: 'INITIAL',
         payload: {
           user: null,
+          clinicId: null,
         },
       });
     }
@@ -84,17 +118,34 @@ export function AuthProvider({ children }) {
 
     const response = await AuthApiEndpoints.login(data);
 
-    const token = response?.data?.token;
-    const userData = response?.data;
+    const token = response?.data?.token || response?.token;
+    const userData = response?.data?.user || response?.data;
+    const clinicId = userData?.clinicId || response?.data?.clinicId || response?.clinicId;
 
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userData));
-    Cookies.set('access_token', token);
-    setSession(token);
+    const fullUserData = userData
+      ? { ...userData, ...(clinicId ? { clinicId } : {}) }
+      : null;
+
+    if (token) {
+      localStorage.setItem('token', token);
+      Cookies.set('access_token', token);
+      setSession(token);
+    }
+
+    if (fullUserData) {
+      localStorage.setItem('user', JSON.stringify(fullUserData));
+    }
+
+    if (clinicId) {
+      localStorage.setItem('clinicId', clinicId);
+    }
 
     dispatch({
       type: 'LOGIN',
-      payload: {},
+      payload: {
+        user: fullUserData,
+        clinicId: clinicId || null,
+      },
     });
   }, []);
 
@@ -104,6 +155,7 @@ export function AuthProvider({ children }) {
     Cookies.remove('access_token');
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    localStorage.removeItem('clinicId');
     dispatch({
       type: 'LOGOUT',
     });
@@ -118,6 +170,7 @@ export function AuthProvider({ children }) {
   const memoizedValue = useMemo(
     () => ({
       user: state.user,
+      clinicId: state.clinicId || state.user?.clinicId || null,
       method: 'jwt',
       loading: status === 'loading',
       authenticated: status === 'authenticated',
@@ -125,7 +178,7 @@ export function AuthProvider({ children }) {
       login,
       logout,
     }),
-    [login, logout, state.user, status]
+    [login, logout, state.user, state.clinicId, status]
   );
 
   return <AuthContext.Provider value={memoizedValue}>{children}</AuthContext.Provider>;

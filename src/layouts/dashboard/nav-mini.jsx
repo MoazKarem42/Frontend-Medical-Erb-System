@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 
-import { useMockedUser } from "src/hooks/use-mocked-user";
+import { useAuthContext } from "src/auth/hooks";
 
 import { hideScroll } from "src/theme/css";
 
@@ -13,7 +13,7 @@ import { NAV } from "../config-layout";
 // ----------------------------------------------------------------------
 
 export default function NavMini({ navData }) {
-  const { user } = useMockedUser();
+  const { user } = useAuthContext();
 
   return (
     <Box

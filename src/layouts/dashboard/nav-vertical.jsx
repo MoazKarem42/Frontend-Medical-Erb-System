@@ -7,7 +7,7 @@ import Stack from "@mui/material/Stack";
 
 import { usePathname } from "src/routes/hooks";
 
-import { useMockedUser } from "src/hooks/use-mocked-user";
+import { useAuthContext } from "src/auth/hooks";
 import { useResponsive } from "src/hooks/use-responsive";
 
 import { NavSectionVertical } from "src/components/nav-section";
@@ -20,7 +20,7 @@ import ToggleMode from "./toggle-mode";
 // ----------------------------------------------------------------------
 
 export default function NavVertical({ navData, openNav, onCloseNav }) {
-  const { user } = useMockedUser();
+  const { user } = useAuthContext();
 
   const pathname = usePathname();
 

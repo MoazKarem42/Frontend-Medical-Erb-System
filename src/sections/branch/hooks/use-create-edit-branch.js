@@ -8,7 +8,6 @@ import dayjs from 'dayjs';
 
 import { useTranslate } from 'src/locales';
 import BranchApiEndpoints from 'src/services/branch/api';
-import { useGetAllClinics } from 'src/services/clinic/queries';
 import { queryClient } from 'src/utils/react-query';
 
 const parseTimeStringToDate = (timeStr) => {
@@ -45,18 +44,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
 
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), {
-    limit: 100,
-  });
-
-  const clinicOptions = useMemo(() => {
-    if (!clinicsResponse?.data || !Array.isArray(clinicsResponse.data)) return [];
-    return clinicsResponse.data.map((c) => ({
-      value: c._id || c.id,
-      label: c.name,
-    }));
-  }, [clinicsResponse]);
-
   const weekdayOptions = useMemo(
     () => [
       { value: 'saturday', label: t('branches.days.saturday') || 'Saturday' },
@@ -73,7 +60,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   const BranchSchema = useMemo(
     () =>
       Yup.object().shape({
-        clinic: Yup.string().required(t('common.required_field')),
         name: Yup.string()
           .required(t('common.required_field'))
           .min(2, t('common.min_2_chars') || 'Must be at least 2 characters')
@@ -107,7 +93,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   const methods = useForm({
     resolver: yupResolver(BranchSchema),
     defaultValues: {
-      clinic: '',
       name: '',
       phone: '',
       email: '',
@@ -128,13 +113,7 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   useEffect(() => {
     if (open) {
       if (data && (data._id || data.id)) {
-        const clinicVal =
-          typeof data.clinic === 'object' && data.clinic !== null
-            ? data.clinic._id || data.clinic.id
-            : data.clinic || '';
-
         reset({
-          clinic: clinicVal,
           name: data.name || '',
           phone: data.phone || '',
           email: data.email || '',
@@ -145,7 +124,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
         });
       } else {
         reset({
-          clinic: '',
           name: '',
           phone: '',
           email: '',
@@ -164,7 +142,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
     const branchId = data?._id || data?.id;
 
     const payload = {
-      clinic: formValues.clinic,
       name: formValues.name,
       ...(formValues.phone ? { phone: formValues.phone } : {}),
       ...(formValues.email ? { email: formValues.email } : {}),
@@ -207,7 +184,6 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
     methods,
     control,
     errors,
-    clinicOptions,
     weekdayOptions,
     onSubmit,
   };

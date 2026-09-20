@@ -10,12 +10,32 @@ import UserApiEndpoints from 'src/services/user/api';
 import { queryClient } from 'src/utils/react-query';
 import { useTranslate } from 'src/locales';
 import { ROLES } from '@/constants/helpers';
+import { useAuthContext } from 'src/auth/hooks';
+import { useGetAllClinics } from '@/services/clinic/queries';
 
-export default function useUserCreateEditPopup({ handleClose, open, data }) {
+export default function useUserCreateEditPopup({ handleClose, open, data, isSuperAdmin }) {
   const { t } = useTranslate();
+  const { clinicId } = useAuthContext();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
   const password = useBoolean();
+
+  const { data: clinicsData } = useGetAllClinics({ enabled: isSuperAdmin });
+
+  const clinicOptions = useMemo(() => {
+    if (!isSuperAdmin || !clinicsData) return [];
+    return clinicsData.map((clinic) => ({
+      label: clinic.name,
+      value: clinic._id,
+    }));
+  }, [isSuperAdmin, clinicsData]);
+
+  const roleOptions = useMemo(() => {
+    if (isSuperAdmin) {
+      return [{ label: 'Super Admin', value: 'superadmin' }, ...ROLES];
+    }
+    return ROLES;
+  }, [isSuperAdmin]);
 
   const UserSchema = useMemo(
     () =>
@@ -24,13 +44,17 @@ export default function useUserCreateEditPopup({ handleClose, open, data }) {
         email: Yup.string().required(t('common.email_required')).email(t('common.email_invalid')),
         phone: Yup.string().required(t('common.required_field')),
         role: Yup.string().required(t('common.required_field')),
+        // لو superadmin لازم يختار clinic
+        ...(isSuperAdmin && {
+          clinicId: Yup.string().required(t('common.required_field')),
+        }),
         ...(!data && {
           password: Yup.string()
             .required(t('common.required_field'))
             .min(6, t('common.password_min_length')),
         }),
       }),
-    [data, t]
+    [data, t, isSuperAdmin]
   );
 
   const methods = useForm({
@@ -41,6 +65,7 @@ export default function useUserCreateEditPopup({ handleClose, open, data }) {
       phone: '',
       password: '',
       role: '',
+      clinicId: '',
     },
   });
 
@@ -58,6 +83,7 @@ export default function useUserCreateEditPopup({ handleClose, open, data }) {
           email: data.email || '',
           phone: data.phone || '',
           role: data.role || '',
+          clinicId: data.clinicId || '',
         });
       } else {
         reset({
@@ -66,44 +92,30 @@ export default function useUserCreateEditPopup({ handleClose, open, data }) {
           phone: '',
           password: '',
           role: '',
+          clinicId: '',
         });
       }
     }
   }, [open, data, reset]);
-
-  useEffect(() => {
-    if (data && data._id) {
-      reset({
-        name: data.name || '',
-        email: data.email || '',
-        phone: data.phone || '',
-        role: data.role || 'doctor',
-      });
-    }
-  }, [reset, data]);
-
-  const roleOptions = useMemo(() => ROLES, []);
 
   const onSubmit = handleSubmit((formValues) => {
     setLoading(true);
 
     const userId = data?._id || data?.id;
 
+    // لو مش superadmin الـ clinicId هيتبعت تلقائي من الـ backend
+    // لو superadmin هيتبعت من الـ form
+    const payload = {
+      name: formValues.name,
+      email: formValues.email,
+      phone: formValues.phone,
+      role: formValues.role,
+      ...(isSuperAdmin && { clinicId: formValues.clinicId }),
+    };
+
     (data
-      ? UserApiEndpoints.editUser({
-          _id: userId,
-          name: formValues.name,
-          email: formValues.email,
-          phone: formValues.phone,
-          role: formValues.role,
-        })
-      : UserApiEndpoints.createUser({
-          name: formValues.name,
-          email: formValues.email,
-          phone: formValues.phone,
-          password: formValues.password,
-          role: formValues.role,
-        })
+      ? UserApiEndpoints.editUser({ _id: userId, ...payload })
+      : UserApiEndpoints.createUser({ ...payload, password: formValues.password })
     )
       .then(() => {
         enqueueSnackbar(
@@ -129,6 +141,7 @@ export default function useUserCreateEditPopup({ handleClose, open, data }) {
     password,
     methods,
     roleOptions,
+    clinicOptions,
     errors,
     onSubmit,
   };

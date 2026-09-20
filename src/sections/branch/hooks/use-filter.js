@@ -1,27 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import i18next from 'i18next';
-
-import { useGetAllClinics } from 'src/services/clinic/queries';
 
 export function useBranchFilterPopup({ data, onFiltersChange, handleClearFilters, handleClose, open }) {
   const [loading] = useState(false);
 
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), {
-    limit: 100,
-  });
-
-  const clinicOptions = useMemo(() => {
-    if (!clinicsResponse?.data || !Array.isArray(clinicsResponse.data)) return [];
-    return clinicsResponse.data.map((c) => ({
-      value: c._id || c.id,
-      label: c.name,
-    }));
-  }, [clinicsResponse]);
-
   const methods = useForm({
     defaultValues: {
-      clinic: data?.clinic || '',
+      isActive: data?.isActive || '',
     },
   });
 
@@ -29,13 +14,13 @@ export function useBranchFilterPopup({ data, onFiltersChange, handleClearFilters
 
   useEffect(() => {
     reset({
-      clinic: data?.clinic || '',
+      isActive: data?.isActive || '',
     });
   }, [data, reset]);
 
   const onSubmit = handleSubmit((formValues) => {
     const formattedFilters = {};
-    if (formValues.clinic) formattedFilters.clinic = formValues.clinic;
+    if (formValues.isActive) formattedFilters.isActive = formValues.isActive;
 
     onFiltersChange(formattedFilters);
     handleClose();
@@ -44,7 +29,7 @@ export function useBranchFilterPopup({ data, onFiltersChange, handleClearFilters
   const handleClearAllClick = () => {
     handleClearFilters();
     reset({
-      clinic: '',
+      isActive: '',
     });
     handleClose();
   };
@@ -52,7 +37,6 @@ export function useBranchFilterPopup({ data, onFiltersChange, handleClearFilters
   return {
     loading,
     methods,
-    clinicOptions,
     onSubmit,
     handleClearAllClick,
   };

@@ -13,16 +13,21 @@ import { RHFSelect } from 'src/components/hook-form/rhf-select';
 import Iconify from 'src/components/iconify';
 
 // from hooks
+import { useAuthContext } from 'src/auth/hooks';
 import useUserCreateEditPopup from './hooks/use-create-edit-user';
 
 const UserCreateEditPopup = (props) => {
   const { handleClose, open, data } = props;
+  const { user } = useAuthContext();
+  const isSuperAdmin = user?.role?.toLowerCase() === 'superadmin';
 
-  const { t, loading, password, methods, roleOptions, errors, onSubmit } = useUserCreateEditPopup({
-    handleClose,
-    open,
-    data,
-  });
+  const { t, loading, password, methods, roleOptions, clinicOptions, errors, onSubmit } =
+    useUserCreateEditPopup({
+      handleClose,
+      open,
+      data,
+      isSuperAdmin,
+    });
 
   return (
     <PopupModal
@@ -61,6 +66,7 @@ const UserCreateEditPopup = (props) => {
           </Stack>
 
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
+            {/* الـ role select — لو superadmin هيظهر له option إضافية */}
             <RHFSelect
               sx={{ width: '100%' }}
               name="role"
@@ -69,6 +75,18 @@ const UserCreateEditPopup = (props) => {
               options={roleOptions}
               noSearch={true}
             />
+
+            {/* clinic select — بيظهر بس لو superadmin */}
+            {isSuperAdmin && (
+              <RHFSelect
+                sx={{ width: '100%' }}
+                name="clinicId"
+                label={t('users.form.clinic')}
+                InputLabelProps={{ shrink: true }}
+                options={clinicOptions}
+                noSearch={true}
+              />
+            )}
           </Stack>
         </Stack>
 

@@ -35,6 +35,10 @@ export const paths = {
     clinics: {
       root: '/clinics',
       details: (id) => `/clinics/${id}`,
+      settings: '/clinics/settings',
+    },
+    clinicSettings: {
+      root: '/clinic/settings',
     },
     user: {
       root: '/user',
