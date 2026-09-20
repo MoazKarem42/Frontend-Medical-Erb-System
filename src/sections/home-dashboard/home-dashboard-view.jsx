@@ -37,7 +37,7 @@ export default function HomeDashboardView() {
   const settings = useSettingsContext();
   const { user } = useAuthContext();
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
   const isAuthorized = !userRole || ['admin', 'accountant'].includes(userRole);
 
   const {

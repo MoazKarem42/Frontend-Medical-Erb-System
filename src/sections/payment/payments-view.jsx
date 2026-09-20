@@ -26,7 +26,7 @@ export default function PaymentsView({ paymentData = null }) {
   const { user } = useAuthContext();
   const settings = useSettingsContext();
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
   const canCreate = !userRole || ['admin', 'receptionist', 'accountant'].includes(userRole);
 
   const {

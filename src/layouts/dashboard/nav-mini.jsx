@@ -45,7 +45,7 @@ export default function NavMini({ navData }) {
         <NavSectionMini
           data={navData}
           slotProps={{
-            currentRole: user?.role,
+            currentRole: user?.data?.role,
           }}
         />
       </Stack>

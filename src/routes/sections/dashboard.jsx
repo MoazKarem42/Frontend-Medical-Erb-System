@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, Navigate } from 'react-router-dom';
 
 import { AuthGuard } from 'src/auth/guard';
 import PrivateRoute from 'src/components/private-route';
@@ -64,7 +64,7 @@ export const dashboardRoutes = [
         element: <HomeDashboardPage />,
         index: true,
       },
-    
+   
       {
         path: 'clinics',
         children: [

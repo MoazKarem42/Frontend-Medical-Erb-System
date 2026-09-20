@@ -48,7 +48,7 @@ function NavHorizontal() {
           <NavSectionHorizontal
             data={navData}
             slotProps={{
-              currentRole: user?.role,
+              currentRole: user?.data?.role,
             }}
             sx={{
               ...theme.mixins.toolbar,

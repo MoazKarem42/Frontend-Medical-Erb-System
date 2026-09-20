@@ -17,18 +17,12 @@ export default function ClinicSettingsPage() {
     return <LoadingScreen />;
   }
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
+  const isSuperAdmin = userRole === 'superadmin';
 
-  if (userRole === 'superadmin') {
+  if (isSuperAdmin) {
     return <Navigate to={paths.dashboard.clinics.root} replace />;
   }
-
-  if (userRole!== 'admin') {
-    return <Navigate to={paths.dashboard.root} replace />;
-  }
-
-  console.log(userRole, 'userrollll');
-  console.log(user, 'userdsfdsfdsfdsfsdfsdfsdfsdfsdfsdfsdfsdfsd');
 
   return (
     <>

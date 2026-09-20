@@ -49,7 +49,7 @@ export default function NavVertical({ navData, openNav, onCloseNav }) {
       <NavSectionVertical
         data={navData}
         slotProps={{
-          currentRole: user?.role,
+          currentRole: user?.data?.role,
         }}
       />
 

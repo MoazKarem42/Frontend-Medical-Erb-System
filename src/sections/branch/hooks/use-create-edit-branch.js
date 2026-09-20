@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useSnackbar } from 'notistack';
 import i18next from 'i18next';
 import dayjs from 'dayjs';
+import { useAuthContext } from 'src/auth/hooks';
 
 import { useTranslate } from 'src/locales';
 import BranchApiEndpoints from 'src/services/branch/api';
@@ -43,6 +44,7 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
+  const { clinicId } = useAuthContext();
 
   const weekdayOptions = useMemo(
     () => [
@@ -143,6 +145,7 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
 
     const payload = {
       name: formValues.name,
+      clinicId,
       ...(formValues.phone ? { phone: formValues.phone } : {}),
       ...(formValues.email ? { email: formValues.email } : {}),
       ...(formValues.address ? { address: formValues.address } : {}),
@@ -188,4 +191,3 @@ export default function useBranchCreateEditPopup({ handleClose, open, data }) {
     onSubmit,
   };
 }
-

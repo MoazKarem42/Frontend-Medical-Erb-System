@@ -38,7 +38,7 @@ export const paths = {
       settings: '/clinics/settings',
     },
     clinicSettings: {
-      root: '/clinic/settings',
+      root: '/clinics/settings',
     },
     user: {
       root: '/user',

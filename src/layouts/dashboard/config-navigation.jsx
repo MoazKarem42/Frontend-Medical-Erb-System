@@ -129,7 +129,7 @@ export function useNavData() {
   const { t } = useTranslate();
   const { user } = useAuthContext();
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
   const isSuperAdmin = userRole === 'superadmin';
 
   const clinicSettings = useMemo(
@@ -284,7 +284,8 @@ export function useNavData() {
             iconActive: ICONS.homeActive,
           },
           ...(usersList ? [usersList] : []),
-          ...(isSuperAdmin ? [clinicsList] : [clinicSettings]),
+          ...(isSuperAdmin && clinicsList ? [clinicsList] : []),
+          ...(!isSuperAdmin && clinicSettings ? [clinicSettings] : []),
           ...(branchesList ? [branchesList] : []),
           ...(doctorsList ? [doctorsList] : []),
           ...(patientsList ? [patientsList] : []),

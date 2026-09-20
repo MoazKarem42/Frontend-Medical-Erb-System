@@ -19,7 +19,8 @@ import useUserCreateEditPopup from './hooks/use-create-edit-user';
 const UserCreateEditPopup = (props) => {
   const { handleClose, open, data } = props;
   const { user } = useAuthContext();
-  const isSuperAdmin = user?.role?.toLowerCase() === 'superadmin';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
+  const isSuperAdmin = userRole === 'superadmin';
 
   const { t, loading, password, methods, roleOptions, clinicOptions, errors, onSubmit } =
     useUserCreateEditPopup({
