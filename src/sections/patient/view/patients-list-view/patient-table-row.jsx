@@ -38,16 +38,7 @@ export default function PatientTableRow({ row, selected, onEdit, onViewDetails, 
         onContextMenu={handleContextMenu}
         hover
         selected={selected}
-        onClick={(e) => {
-          if (
-            e.target.closest('[data-action="dropdown"]') ||
-            e.target.closest('.MuiIconButton-root')
-          ) {
-            return;
-          }
-          onViewDetails(row);
-        }}
-        sx={{ cursor: 'pointer' }}
+      
       >
         <TableCell sx={{ fontWeight: 600 }}>
           <Stack direction="row" alignItems="center" spacing={1.5}>

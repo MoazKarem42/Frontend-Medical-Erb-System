@@ -354,6 +354,7 @@
       "email": "البريد الإلكتروني",
       "phone": "رقم الهاتف",
       "password": "كلمة المرور",
+      "clinic": "العيادة",
       "role": "الصلاحية / الدور",
       "add_new_user_btn": "إضافة مستخدم جديد",
       "user_created_successfully": "تم إنشاء المستخدم بنجاح",
@@ -509,7 +510,8 @@
       "phone": "الهاتف",
       "address": "العنوان",
       "working_hours": "ساعات العمل",
-      "working_days": "أيام العمل"
+      "working_days": "أيام العمل",
+      "status":"الحاله"
     },
     "filter_popup": {
       "title": "تصفية الفروع",

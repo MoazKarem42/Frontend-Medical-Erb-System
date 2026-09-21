@@ -115,6 +115,7 @@ export default function PaymentCreateEditPopup({ handleClose, open, data }) {
               label={t('payments.form.amount') || 'Payment Amount'}
               placeholder={t('payments.form.amount_placeholder') || '0.00'}
               InputProps={{ inputProps: { min: 1, step: 'any' } }}
+              disabled={data}
             />
             <RHFSelect
               name="paymentMethod"

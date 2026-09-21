@@ -10,6 +10,7 @@ import { useTranslate } from 'src/locales';
 import { useGetAllDoctors } from 'src/services/doctor/queries';
 import { useGetConfirmedAppointments } from 'src/services/appointment/queries';
 import { useCreateMedicalRecordMutation } from 'src/services/medical-record/queries';
+import { useAuthContext } from '@/auth/hooks';
 
 export default function useCreateMedicalRecordFromAppointment({
   handleClose,
@@ -18,7 +19,7 @@ export default function useCreateMedicalRecordFromAppointment({
 }) {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
-
+  const { clinicId } = useAuthContext();
   const { data: confirmedResponse, isLoading: isLoadingAppointments } = useGetConfirmedAppointments(
     i18next.language,
     Boolean(open)
@@ -232,7 +233,7 @@ export default function useCreateMedicalRecordFromAppointment({
       const formData = new FormData();
       formData.append('patient', formValues.patient);
       formData.append('doctor', formValues.doctor);
-
+      formData.append('clinicId', clinicId);
       if (formValues.branch) formData.append('branch', formValues.branch);
       if (formValues.appointment) formData.append('appointment', formValues.appointment);
       if (formValues.title) formData.append('title', formValues.title);

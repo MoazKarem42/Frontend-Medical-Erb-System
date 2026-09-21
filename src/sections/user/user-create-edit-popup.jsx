@@ -67,7 +67,6 @@ const UserCreateEditPopup = (props) => {
           </Stack>
 
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            {/* الـ role select — لو superadmin هيظهر له option إضافية */}
             <RHFSelect
               sx={{ width: '100%' }}
               name="role"
@@ -76,8 +75,6 @@ const UserCreateEditPopup = (props) => {
               options={roleOptions}
               noSearch={true}
             />
-
-            {/* clinic select — بيظهر بس لو superadmin */}
             {isSuperAdmin && (
               <RHFSelect
                 sx={{ width: '100%' }}

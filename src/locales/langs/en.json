@@ -356,6 +356,7 @@
       "phone": "Phone",
       "password": "Password",
       "role": "Role",
+      "clinic": "Clinic",
       "add_new_user_btn": "Add New User",
       "user_created_successfully": "User created successfully",
       "user_updated_successfully": "User updated successfully"
@@ -510,7 +511,8 @@
       "phone": "Phone",
       "address": "Address",
       "working_hours": "Working Hours",
-      "working_days": "Working Days"
+      "working_days": "Working Days" ,
+      "status":"Status"
     },
     "filter_popup": {
       "title": "Filter Branches",

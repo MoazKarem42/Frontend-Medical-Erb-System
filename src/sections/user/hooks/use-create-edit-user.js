@@ -21,10 +21,10 @@ export default function useUserCreateEditPopup({ handleClose, open, data, isSupe
   const password = useBoolean();
 
   const { data: clinicsData } = useGetAllClinics({ enabled: isSuperAdmin });
-
+  // console.log("clinicsDataclinicsDataclinicsDataclinicsData", clinicsData);
   const clinicOptions = useMemo(() => {
-    if (!isSuperAdmin || !clinicsData) return [];
-    return clinicsData.map((clinic) => ({
+    if (!isSuperAdmin || !clinicsData?.data) return [];
+    return clinicsData?.data?.map((clinic) => ({
       label: clinic.name,
       value: clinic._id,
     }));
@@ -44,7 +44,6 @@ export default function useUserCreateEditPopup({ handleClose, open, data, isSupe
         email: Yup.string().required(t('common.email_required')).email(t('common.email_invalid')),
         phone: Yup.string().required(t('common.required_field')),
         role: Yup.string().required(t('common.required_field')),
-        // لو superadmin لازم يختار clinic
         ...(isSuperAdmin && {
           clinicId: Yup.string().required(t('common.required_field')),
         }),
@@ -103,14 +102,13 @@ export default function useUserCreateEditPopup({ handleClose, open, data, isSupe
 
     const userId = data?._id || data?.id;
 
-    // لو مش superadmin الـ clinicId هيتبعت تلقائي من الـ backend
-    // لو superadmin هيتبعت من الـ form
+ 
     const payload = {
       name: formValues.name,
       email: formValues.email,
       phone: formValues.phone,
       role: formValues.role,
-      ...(isSuperAdmin && { clinicId: formValues.clinicId }),
+    clinicId: isSuperAdmin ? formValues.clinicId : clinicId
     };
 
     (data

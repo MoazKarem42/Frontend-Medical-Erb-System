@@ -10,6 +10,7 @@ import { queryClient } from 'src/utils/react-query';
 import { useTranslate } from 'src/locales';
 import ExpenseApiEndpoints from 'src/services/expense/api';
 import { useGetAllBranches } from 'src/services/branch/queries';
+import { useAuthContext } from '@/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +18,7 @@ export default function useCreateEditExpense({ handleClose, data, open }) {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
   const [loading, setLoading] = useState(false);
-
+const {clinicId} = useAuthContext()
   // Queries for dynamic branch selector
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
     limit: 100,
@@ -181,7 +182,7 @@ export default function useCreateEditExpense({ handleClose, data, open }) {
       formData.append('branch', formValues.branch);
       formData.append('title', formValues.title.trim());
       formData.append('amount', String(formValues.amount));
-
+      formData.append('clinicId', clinicId);
       if (formValues.category) formData.append('category', formValues.category.trim());
       if (formValues.date) formData.append('date', new Date(formValues.date).toISOString());
       if (formValues.paymentMethod) formData.append('paymentMethod', formValues.paymentMethod.trim());

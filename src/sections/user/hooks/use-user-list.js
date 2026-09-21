@@ -7,12 +7,13 @@ import { useGetAllUsers } from 'src/services/user/queries';
 // components
 import { useTranslate } from 'src/locales';
 import { useTable } from 'src/components/table';
+import { useAuthContext } from '@/auth/hooks';
 
 export default function useUsersListView(props) {
   const { t } = useTranslate();
   const { searchValue, debouncedSearchValue, sort, filters } = props;
   const [internalFilters, setInternalFilters] = useState(filters);
-
+  const { clinicId } = useAuthContext();
   useEffect(() => {
     setInternalFilters(filters);
     setPage(1);
@@ -63,7 +64,6 @@ export default function useUsersListView(props) {
   const queryEnabled = page === 1 || !debouncedSearchValue;
   const queryPage = debouncedSearchValue ? 1 : page;
 
-  // تنقية الفلاتر بحيث لا يتم إرسال القيم الفارغة
   const cleanedFilters = useMemo(() => {
     if (!internalFilters) return {};
     const filtered = {};
@@ -80,6 +80,7 @@ export default function useUsersListView(props) {
     page: queryPage,
     limit: rowsPerPage,
     search: debouncedSearchValue || '',
+    clinicId,
     ...cleanedFilters,
   });
 

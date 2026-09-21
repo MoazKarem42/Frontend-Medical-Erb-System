@@ -47,7 +47,6 @@ const BranchFilterPopup = (props) => {
           <RHFSelect
             name="isActive"
             label={t('branches.table.status') || 'Status'}
-            placeholder={t('branches.filter_popup.fields.status_placeholder') || 'Select Status'}
             options={STATUS_OPTIONS}
             noSearch
           />
