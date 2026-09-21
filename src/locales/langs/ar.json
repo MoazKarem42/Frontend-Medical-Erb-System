@@ -10,6 +10,7 @@
     "dashboard": "لوحة التحكم",
     "homeDashboard": "الرئيسية / نظرة عامة",
     "clinics": "العيادات",
+    "clinic_settings": "إعدادات العيادة",
     "users": "المستخدمون",
     "groups": "المجموعات",
     "leads": "العملاء المحتملون",
@@ -70,6 +71,7 @@
     "expense_list_title": "لوحة التحكم: قائمة المصروفات",
     "expense_details_title": "لوحة التحكم: تفاصيل المصروف",
     "clinic_list_title": "لوحة التحكم: قائمة العيادات",
+    "clinic_settings_title": "لوحة التحكم: إعدادات العيادة",
     "user_list_title": "لوحة التحكم: قائمة المستخدمين",
     "groups_list_title": "لوحة التحكم: قائمة المجموعات",
     "communications_list_title": "لوحة التحكم: قائمة التواصل",
@@ -352,6 +354,7 @@
       "email": "البريد الإلكتروني",
       "phone": "رقم الهاتف",
       "password": "كلمة المرور",
+      "clinic": "العيادة",
       "role": "الصلاحية / الدور",
       "add_new_user_btn": "إضافة مستخدم جديد",
       "user_created_successfully": "تم إنشاء المستخدم بنجاح",
@@ -412,6 +415,13 @@
     "new_clinic": "عيادة جديدة",
     "search_placeholder": "البحث باسم العيادة...",
     "not_found": "لم يتم العثور على عيادات",
+    "settings": {
+      "title": "إعدادات العيادة",
+      "subtitle": "إدارة وتحديث بيانات العيادة",
+      "tabs": {
+        "clinic_info": "بيانات العيادة"
+      }
+    },
     "toast": {
       "clinic_deactivated_toast": "تم إلغاء تفعيل العيادة بنجاح",
       "clinic_reactivate_toast": "تمت إعادة تفعيل العيادة بنجاح",
@@ -500,7 +510,8 @@
       "phone": "الهاتف",
       "address": "العنوان",
       "working_hours": "ساعات العمل",
-      "working_days": "أيام العمل"
+      "working_days": "أيام العمل",
+      "status":"الحاله"
     },
     "filter_popup": {
       "title": "تصفية الفروع",

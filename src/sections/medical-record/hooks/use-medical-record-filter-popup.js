@@ -4,7 +4,6 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import { useTranslate } from 'src/locales';
-import { useGetAllClinics } from 'src/services/clinic/queries';
 import { useGetAllDoctors } from 'src/services/doctor/queries';
 import { useGetAllBranches } from 'src/services/branch/queries';
 import { useGetAllPatients } from 'src/services/patient/queries';
@@ -21,18 +20,9 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
   const { t } = useTranslate();
   const [loading] = useState(false);
 
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), { limit: 100 });
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), { limit: 100 });
   const { data: doctorsResponse } = useGetAllDoctors(i18next.language, Boolean(open), { limit: 100 });
   const { data: patientsResponse } = useGetAllPatients(i18next.language, Boolean(open), { limit: 100 });
-
-  const clinicOptions = useMemo(() => {
-    if (!clinicsResponse?.data || !Array.isArray(clinicsResponse.data)) return [];
-    return clinicsResponse.data.map((c) => ({
-      value: c._id || c.id,
-      label: c.name,
-    }));
-  }, [clinicsResponse]);
 
   const branchOptions = useMemo(() => {
     if (!branchesResponse?.data || !Array.isArray(branchesResponse.data)) return [];
@@ -84,7 +74,6 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
 
   const methods = useForm({
     defaultValues: {
-      clinic: data?.clinic || '',
       branch: data?.branch || '',
       doctor: data?.doctor || '',
       patient: data?.patient || '',
@@ -103,7 +92,6 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
 
   useEffect(() => {
     reset({
-      clinic: data?.clinic || '',
       branch: data?.branch || '',
       doctor: data?.doctor || '',
       patient: data?.patient || '',
@@ -115,7 +103,6 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
 
   const onSubmit = handleSubmit((formValues) => {
     const formattedFilters = {};
-    if (formValues.clinic) formattedFilters.clinic = formValues.clinic;
     if (formValues.branch) formattedFilters.branch = formValues.branch;
     if (formValues.doctor) formattedFilters.doctor = formValues.doctor;
     if (formValues.patient) formattedFilters.patient = formValues.patient;
@@ -135,7 +122,6 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
   const handleClearAllClick = () => {
     handleClearFilters();
     reset({
-      clinic: '',
       branch: '',
       doctor: '',
       patient: '',
@@ -152,7 +138,6 @@ export function useMedicalRecordFilterPopup({ data, onFiltersChange, handleClear
     methods,
     control,
     errors,
-    clinicOptions,
     branchOptions,
     doctorOptions,
     patientOptions,

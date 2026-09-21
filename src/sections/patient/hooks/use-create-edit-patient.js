@@ -7,6 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import { queryClient } from 'src/utils/react-query';
+import { useAuthContext } from 'src/auth/hooks';
 
 import { useTranslate } from 'src/locales';
 import PatientApiEndpoints from 'src/services/patient/api';
@@ -24,6 +25,7 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
+  const { clinicId } = useAuthContext();
 
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
     limit: 100,
@@ -201,6 +203,7 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
     formData.append('branch', formValues.branch);
     formData.append('name', formValues.name);
     formData.append('phone', formValues.phone);
+    formData.append('clinicId', clinicId);
 
     if (formValues.email) formData.append('email', formValues.email);
     if (formValues.gender) formData.append('gender', formValues.gender);

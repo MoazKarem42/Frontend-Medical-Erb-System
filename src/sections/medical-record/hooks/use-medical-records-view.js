@@ -16,7 +16,6 @@ export function useMedicalRecordsView(recordData = null) {
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
   const [filters, setFilters] = useState({
-    clinic: '',
     branch: '',
     patient: '',
     doctor: '',
@@ -58,7 +57,6 @@ export function useMedicalRecordsView(recordData = null) {
 
   const handleClearFilters = () => {
     setFilters({
-      clinic: '',
       branch: '',
       patient: '',
       doctor: '',

@@ -37,8 +37,7 @@ export default function HomeDashboardView() {
   const settings = useSettingsContext();
   const { user } = useAuthContext();
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
-  const isAuthorized = !userRole || ['admin', 'accountant'].includes(userRole);
+
 
   const {
     month,
@@ -59,29 +58,7 @@ export default function HomeDashboardView() {
     handleRefresh,
   } = useHomeDashboard();
 
-  if (!isAuthorized) {
-    return (
-      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
-        <Stack
-          sx={{
-            py: 12,
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-          }}
-        >
-          <ForbiddenIllustration sx={{ height: 260, mb: 4 }} />
-          <Typography variant="h4" sx={{ mb: 1.5, fontWeight: 700 }}>
-            {t('common.access_denied') || 'Access Denied'}
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', maxWidth: 480 }}>
-            {t('common.no_permission') ||
-              'You do not have sufficient permissions to view the Home Dashboard.'}
-          </Typography>
-        </Stack>
-      </Container>
-    );
-  }
+
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>

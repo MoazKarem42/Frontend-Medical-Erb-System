@@ -7,10 +7,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useMemo, useEffect, useCallback } from 'react';
 
 import { useTranslate } from 'src/locales';
-import { useGetAllClinics } from 'src/services/clinic/queries';
 import { useGetAllDoctors } from 'src/services/doctor/queries';
 import { useGetConfirmedAppointments } from 'src/services/appointment/queries';
 import { useCreateMedicalRecordMutation } from 'src/services/medical-record/queries';
+import { useAuthContext } from '@/auth/hooks';
 
 export default function useCreateMedicalRecordFromAppointment({
   handleClose,
@@ -19,15 +19,11 @@ export default function useCreateMedicalRecordFromAppointment({
 }) {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
-
-  // Queries for confirmed appointments and fallbacks
+  const { clinicId } = useAuthContext();
   const { data: confirmedResponse, isLoading: isLoadingAppointments } = useGetConfirmedAppointments(
     i18next.language,
     Boolean(open)
   );
-  const { data: clinicsResponse } = useGetAllClinics(i18next.language, Boolean(open), {
-    limit: 50,
-  });
   const { data: doctorsResponse } = useGetAllDoctors(i18next.language, Boolean(open), {
     limit: 100,
   });
@@ -73,7 +69,6 @@ export default function useCreateMedicalRecordFromAppointment({
     () =>
       Yup.object().shape({
         appointment: Yup.string().required(t('common.required_field')),
-        clinic: Yup.string().required(t('common.required_field')),
         patient: Yup.string().required(t('common.required_field')),
         doctor: Yup.string().required(t('common.required_field')),
         branch: Yup.string().nullable().notRequired(),
@@ -92,7 +87,6 @@ export default function useCreateMedicalRecordFromAppointment({
     resolver: yupResolver(QuickMedicalRecordSchema),
     defaultValues: {
       appointment: '',
-      clinic: '',
       patient: '',
       doctor: '',
       branch: '',
@@ -158,39 +152,6 @@ export default function useCreateMedicalRecordFromAppointment({
     };
   }, [selectedAppointment]);
 
-  // Helper to resolve clinic ID
-  const resolveClinicId = useCallback(
-    (apt) => {
-      // 1. Check appointment clinic
-      if (apt?.clinic) {
-        return typeof apt.clinic === 'object' ? apt.clinic._id || apt.clinic.id : apt.clinic;
-      }
-      // 2. Check doctor's clinic from populated appointment
-      if (apt?.doctor?.clinic) {
-        return typeof apt.doctor.clinic === 'object'
-          ? apt.doctor.clinic._id || apt.doctor.clinic.id
-          : apt.doctor.clinic;
-      }
-      // 3. Check doctors list query
-      const docId = typeof apt?.doctor === 'object' ? apt.doctor._id || apt.doctor.id : apt?.doctor;
-      if (docId && Array.isArray(doctorsResponse?.data)) {
-        const foundDoc = doctorsResponse.data.find((d) => (d._id || d.id) === docId);
-        if (foundDoc?.clinic) {
-          return typeof foundDoc.clinic === 'object'
-            ? foundDoc.clinic._id || foundDoc.clinic.id
-            : foundDoc.clinic;
-        }
-      }
-      // 4. Fallback to first available clinic
-      const clinicList = clinicsResponse?.data?.data || clinicsResponse?.data || [];
-      if (Array.isArray(clinicList) && clinicList.length > 0) {
-        return clinicList[0]._id || clinicList[0].id;
-      }
-      return '';
-    },
-    [doctorsResponse, clinicsResponse]
-  );
-
   // Auto-extract and populate fields when appointment is selected
   useEffect(() => {
     if (!selectedAppointment) return;
@@ -210,14 +171,9 @@ export default function useCreateMedicalRecordFromAppointment({
         ? selectedAppointment.branch._id || selectedAppointment.branch.id
         : selectedAppointment.branch || '';
 
-    const clinicId = resolveClinicId(selectedAppointment);
-
     setValue('patient', patientId, { shouldValidate: true });
     setValue('doctor', doctorId, { shouldValidate: true });
     setValue('branch', branchId, { shouldValidate: true });
-    if (clinicId) {
-      setValue('clinic', clinicId, { shouldValidate: true });
-    }
 
     if (selectedAppointment.date) {
       setValue('visitDate', dayjs(selectedAppointment.date).toDate(), { shouldValidate: true });
@@ -241,7 +197,7 @@ export default function useCreateMedicalRecordFromAppointment({
     if (!currentNote && selectedAppointment.notes) {
       setValue('note', selectedAppointment.notes, { shouldValidate: true });
     }
-  }, [selectedAppointment, resolveClinicId, setValue, getValues]);
+  }, [selectedAppointment, setValue, getValues]);
 
   // Reset form when modal opens or closes
   useEffect(() => {
@@ -249,7 +205,6 @@ export default function useCreateMedicalRecordFromAppointment({
       const initialAppointmentId = defaultAppointment?._id || defaultAppointment?.id || '';
       reset({
         appointment: initialAppointmentId,
-        clinic: '',
         patient: '',
         doctor: '',
         branch: '',
@@ -261,7 +216,6 @@ export default function useCreateMedicalRecordFromAppointment({
     } else {
       reset({
         appointment: '',
-        clinic: '',
         patient: '',
         doctor: '',
         branch: '',
@@ -277,10 +231,9 @@ export default function useCreateMedicalRecordFromAppointment({
   const onSubmit = handleSubmit(async (formValues) => {
     try {
       const formData = new FormData();
-      formData.append('clinic', formValues.clinic);
       formData.append('patient', formValues.patient);
       formData.append('doctor', formValues.doctor);
-
+      formData.append('clinicId', clinicId);
       if (formValues.branch) formData.append('branch', formValues.branch);
       if (formValues.appointment) formData.append('appointment', formValues.appointment);
       if (formValues.title) formData.append('title', formValues.title);

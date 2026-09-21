@@ -8,11 +8,16 @@ import FormProvider, { RHFSelect } from 'src/components/hook-form';
 import { useTranslate } from '@/locales';
 import { useBranchFilterPopup } from './hooks/use-filter';
 
+const STATUS_OPTIONS = [
+  { value: 'true', label: 'Active' },
+  { value: 'false', label: 'Deactivated' },
+];
+
 const BranchFilterPopup = (props) => {
   const { handleClose, open, data, onFiltersChange, handleClearFilters } = props;
   const { t } = useTranslate();
 
-  const { loading, methods, clinicOptions, onSubmit, handleClearAllClick } = useBranchFilterPopup({
+  const { loading, methods, onSubmit, handleClearAllClick } = useBranchFilterPopup({
     data,
     onFiltersChange,
     handleClearFilters,
@@ -40,10 +45,9 @@ const BranchFilterPopup = (props) => {
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Stack flexDirection="column" spacing={2} mt={1}>
           <RHFSelect
-            name="clinic"
-            label={t('branches.filter_popup.fields.clinic.label') || 'Clinic'}
-            placeholder={t('branches.filter_popup.fields.clinic.placeholder') || 'Select Clinic'}
-            options={clinicOptions}
+            name="isActive"
+            label={t('branches.table.status') || 'Status'}
+            options={STATUS_OPTIONS}
             noSearch
           />
         </Stack>

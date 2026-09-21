@@ -7,7 +7,6 @@ import { LoadingButton } from '@mui/lab';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
 import FormProvider, {
   RHFDate,
-  RHFSelect,
   RHFTextField,
   RHFWeekdayToggle,
 } from 'src/components/hook-form';
@@ -23,7 +22,6 @@ const BranchCreateEditPopup = (props) => {
     methods,
     control,
     errors,
-    clinicOptions,
     weekdayOptions,
     onSubmit,
   } = useBranchCreateEditPopup({
@@ -41,16 +39,7 @@ const BranchCreateEditPopup = (props) => {
     >
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Stack spacing={3}>
-          <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
-            <RHFSelect
-              name="clinic"
-              label={t('branches.form.clinic')}
-              placeholder={t('branches.form.clinic_placeholder')}
-              options={clinicOptions}
-              noSearch
-            />
-            <RHFTextField name="name" label={t('branches.form.name')} />
-          </Stack>
+          <RHFTextField name="name" label={t('branches.form.name')} />
 
           <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
             <RHFTextField name="phone" label={t('branches.form.phone')} />

@@ -14,7 +14,7 @@ export function useBranchesView() {
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
   const [filters, setFilters] = useState({
-    clinic: '',
+    isActive: '',
   });
 
   const [sort, setSort] = useState({
@@ -49,7 +49,7 @@ export function useBranchesView() {
 
   const handleClearFilters = () => {
     setFilters({
-      clinic: '',
+      isActive: '',
     });
   };
 

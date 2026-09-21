@@ -28,7 +28,7 @@ const ExpenseDropdownActions = ({
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
   const canEdit = !userRole || ['admin', 'receptionist', 'accountant'].includes(userRole);
   const canDelete = !userRole || userRole === 'admin';
 

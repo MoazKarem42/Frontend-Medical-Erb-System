@@ -4,7 +4,7 @@ import { permissions } from '@/constants/permissions';
 export const usePermission = (featureName) => {
   const { user } = useAuthContext();
 
-  const userRole = user?.role ? String(user.role).toLowerCase() : '';
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
 
   if (!userRole || !permissions[userRole]) {
     return {

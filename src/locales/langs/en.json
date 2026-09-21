@@ -10,6 +10,7 @@
     "dashboard": "Dashboard",
     "homeDashboard": "Home / Overview",
     "clinics": "Clinics",
+    "clinic_settings": "Clinic Settings",
     "users": "Users",
     "groups": "Groups",
     "leads": "Leads",
@@ -70,6 +71,7 @@
     "expense_list_title": "Dashboard: Expense List",
     "expense_details_title": "Dashboard: Expense Details",
     "clinic_list_title": "Dashboard: Clinic List",
+    "clinic_settings_title": "Dashboard: Clinic Settings",
     "user_list_title": "Dashboard: User List",
     "groups_list_title": "Dashboard: Groups List",
     "communications_list_title": "Dashboard: Communications List",
@@ -354,6 +356,7 @@
       "phone": "Phone",
       "password": "Password",
       "role": "Role",
+      "clinic": "Clinic",
       "add_new_user_btn": "Add New User",
       "user_created_successfully": "User created successfully",
       "user_updated_successfully": "User updated successfully"
@@ -413,6 +416,13 @@
     "new_clinic": "New Clinic",
     "search_placeholder": "Search by clinic name...",
     "not_found": "No clinics found",
+    "settings": {
+      "title": "Clinic Settings",
+      "subtitle": "Manage and update your clinic details",
+      "tabs": {
+        "clinic_info": "Clinic Information"
+      }
+    },
     "toast": {
       "clinic_deactivated_toast": "Clinic deactivated successfully",
       "clinic_reactivate_toast": "Clinic reactivated successfully",
@@ -501,7 +511,8 @@
       "phone": "Phone",
       "address": "Address",
       "working_hours": "Working Hours",
-      "working_days": "Working Days"
+      "working_days": "Working Days" ,
+      "status":"Status"
     },
     "filter_popup": {
       "title": "Filter Branches",

@@ -13,16 +13,22 @@ import { RHFSelect } from 'src/components/hook-form/rhf-select';
 import Iconify from 'src/components/iconify';
 
 // from hooks
+import { useAuthContext } from 'src/auth/hooks';
 import useUserCreateEditPopup from './hooks/use-create-edit-user';
 
 const UserCreateEditPopup = (props) => {
   const { handleClose, open, data } = props;
+  const { user } = useAuthContext();
+  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
+  const isSuperAdmin = userRole === 'superadmin';
 
-  const { t, loading, password, methods, roleOptions, errors, onSubmit } = useUserCreateEditPopup({
-    handleClose,
-    open,
-    data,
-  });
+  const { t, loading, password, methods, roleOptions, clinicOptions, errors, onSubmit } =
+    useUserCreateEditPopup({
+      handleClose,
+      open,
+      data,
+      isSuperAdmin,
+    });
 
   return (
     <PopupModal
@@ -69,6 +75,16 @@ const UserCreateEditPopup = (props) => {
               options={roleOptions}
               noSearch={true}
             />
+            {isSuperAdmin && (
+              <RHFSelect
+                sx={{ width: '100%' }}
+                name="clinicId"
+                label={t('users.form.clinic')}
+                InputLabelProps={{ shrink: true }}
+                options={clinicOptions}
+                noSearch={true}
+              />
+            )}
           </Stack>
         </Stack>
 
