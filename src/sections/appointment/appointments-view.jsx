@@ -14,6 +14,8 @@ import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import AppointmentsPopups from './appointments-popup';
 import AppointmentsGridView from './view/appointments-grid-view';
 import AppointmentsListView from './view/appointments-list-view';
@@ -26,6 +28,8 @@ import AppointmentConfirmDialogs from './appointment-confirm-dialog';
 export default function AppointmentsView({ appointmentData = null }) {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess: haveAccessAppointments } = usePermission('appointments');
+  const { haveAccess: haveAccessMedicalRecords } = usePermission('medicalRecords');
   const {
     view,
     setView,
@@ -55,7 +59,7 @@ export default function AppointmentsView({ appointmentData = null }) {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            {hasConfirmedAppointments && (
+            {hasConfirmedAppointments && haveAccessMedicalRecords('create') && (
               <Button
                 variant="outlined"
                 color="primary"
@@ -66,10 +70,12 @@ export default function AppointmentsView({ appointmentData = null }) {
               </Button>
             )}
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('appointments.new_appointment')}
-            </Button>
+            {haveAccessAppointments('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('appointments.new_appointment')}
+              </Button>
+            )}
           </>
         }
       />

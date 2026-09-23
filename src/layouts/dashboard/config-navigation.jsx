@@ -6,6 +6,7 @@ import { paths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { usePermission } from 'src/hooks/use-permission';
 import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -129,8 +130,26 @@ export function useNavData() {
   const { t } = useTranslate();
   const { user } = useAuthContext();
 
-  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
+  const userRole = user?.data?.role
+    ? String(user?.data?.role).toLowerCase()
+    : user?.role
+    ? String(user?.role).toLowerCase()
+    : '';
   const isSuperAdmin = userRole === 'superadmin';
+
+  const { haveAccess: haveAccessUsers } = usePermission('users');
+  const { haveAccess: haveAccessClinics } = usePermission('clinics');
+  const { haveAccess: haveAccessBranches } = usePermission('branches');
+  const { haveAccess: haveAccessDoctors } = usePermission('doctors');
+  const { haveAccess: haveAccessPatients } = usePermission('patients');
+  const { haveAccess: haveAccessAppointments } = usePermission('appointments');
+  const { haveAccess: haveAccessPrescriptions } = usePermission('prescriptions');
+  const { haveAccess: haveAccessMedicalRecords } = usePermission('medicalRecords');
+  const { haveAccess: haveAccessReminders } = usePermission('reminders');
+  const { haveAccess: haveAccessServices } = usePermission('services');
+  const { haveAccess: haveAccessInvoices } = usePermission('invoices');
+  const { haveAccess: haveAccessPayments } = usePermission('payments');
+  const { haveAccess: haveAccessExpenses } = usePermission('expenses');
 
   const clinicSettings = useMemo(
     () => ({
@@ -283,26 +302,40 @@ export function useNavData() {
             icon: ICONS.home,
             iconActive: ICONS.homeActive,
           },
-          ...(usersList ? [usersList] : []),
+          ...(haveAccessUsers('view') && usersList ? [usersList] : []),
           ...(isSuperAdmin && clinicsList ? [clinicsList] : []),
-          ...(!isSuperAdmin && clinicSettings ? [clinicSettings] : []),
-          ...(branchesList ? [branchesList] : []),
-          ...(doctorsList ? [doctorsList] : []),
-          ...(patientsList ? [patientsList] : []),
-          ...(appointmentsList ? [appointmentsList] : []),
-          ...(prescriptionsList ? [prescriptionsList] : []),
-          ...(medicalRecordsList ? [medicalRecordsList] : []),
-          ...(remindersList ? [remindersList] : []),
-          ...(servicesList ? [servicesList] : []),
-          ...(invoicesList ? [invoicesList] : []),
-          ...(paymentsList ? [paymentsList] : []),
-          ...(expensesList ? [expensesList] : []),
+          ...(!isSuperAdmin && (userRole === 'admin' || haveAccessClinics('viewSettings')) && clinicSettings ? [clinicSettings] : []),
+          ...(haveAccessBranches('view') && branchesList ? [branchesList] : []),
+          ...(haveAccessDoctors('view') && doctorsList ? [doctorsList] : []),
+          ...(haveAccessPatients('view') && patientsList ? [patientsList] : []),
+          ...(haveAccessAppointments('view') && appointmentsList ? [appointmentsList] : []),
+          ...(haveAccessPrescriptions('view') && prescriptionsList ? [prescriptionsList] : []),
+          ...(haveAccessMedicalRecords('view') && medicalRecordsList ? [medicalRecordsList] : []),
+          ...(haveAccessReminders('view') && remindersList ? [remindersList] : []),
+          ...(haveAccessServices('view') && servicesList ? [servicesList] : []),
+          ...(haveAccessInvoices('view') && invoicesList ? [invoicesList] : []),
+          ...(haveAccessPayments('view') && paymentsList ? [paymentsList] : []),
+          ...(haveAccessExpenses('view') && expensesList ? [expensesList] : []),
         ],
       },
     ],
     [
       t,
       isSuperAdmin,
+      userRole,
+      haveAccessUsers,
+      haveAccessClinics,
+      haveAccessBranches,
+      haveAccessDoctors,
+      haveAccessPatients,
+      haveAccessAppointments,
+      haveAccessPrescriptions,
+      haveAccessMedicalRecords,
+      haveAccessReminders,
+      haveAccessServices,
+      haveAccessInvoices,
+      haveAccessPayments,
+      haveAccessExpenses,
       clinicSettings,
       clinicsList,
       branchesList,

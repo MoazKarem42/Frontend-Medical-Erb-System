@@ -19,6 +19,7 @@ import BackHead from 'src/components/shared/back-head';
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 import { LoadingScreen } from 'src/components/loading-screen';
+import { usePermission } from 'src/hooks/use-permission';
 
 import DoctorDetailsCard from './doctor-details-card';
 import DoctorPatientsTab from './doctor-patients-tab';
@@ -30,6 +31,7 @@ import DoctorCreateEditPopup from '../doctor-create-edit-popup';
 export default function DoctorDetailsView({ id }) {
   const router = useRouter();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('doctors');
 
   const [patientsCount, setPatientsCount] = useState(0);
 
@@ -78,15 +80,17 @@ export default function DoctorDetailsView({ id }) {
         />
 
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<Iconify icon="solar:pen-bold" width={16} />}
-            onClick={() => setOpenEditDoctor(true)}
-            sx={{ px: 2 }}
-          >
-            {t('doctors.actions.edit') || 'Edit Doctor'}
-          </Button>
+          {haveAccess('edit') && (
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<Iconify icon="solar:pen-bold" width={16} />}
+              onClick={() => setOpenEditDoctor(true)}
+              sx={{ px: 2 }}
+            >
+              {t('doctors.actions.edit') || 'Edit Doctor'}
+            </Button>
+          )}
         </Stack>
       </Stack>
 

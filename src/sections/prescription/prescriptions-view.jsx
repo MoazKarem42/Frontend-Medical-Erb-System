@@ -14,6 +14,8 @@ import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import PrescriptionsPopups from './prescriptions-popup';
 import PrescriptionsGridView from './view/prescriptions-grid-view';
 import PrescriptionsListView from './view/prescriptions-list-view';
@@ -25,6 +27,7 @@ import PrescriptionConfirmDialogs from './prescription-confirm-dialog';
 export default function PrescriptionsView({ prescriptionData = null }) {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('prescriptions');
   const {
     view,
     setView,
@@ -53,10 +56,12 @@ export default function PrescriptionsView({ prescriptionData = null }) {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('prescriptions.new_prescription')}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('prescriptions.new_prescription')}
+              </Button>
+            )}
           </>
         }
       />

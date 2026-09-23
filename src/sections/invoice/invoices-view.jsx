@@ -14,6 +14,8 @@ import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import InvoicesPopups from './invoices-popup';
 import InvoicesGridView from './view/invoices-grid-view';
 import InvoicesListView from './view/invoices-list-view';
@@ -25,6 +27,7 @@ import InvoiceConfirmDialogs from './invoice-confirm-dialog';
 export default function InvoicesView({ invoiceData = null }) {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('invoices');
   const {
     view,
     setView,
@@ -53,10 +56,12 @@ export default function InvoicesView({ invoiceData = null }) {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('invoices.new_invoice') || 'New Invoice'}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('invoices.new_invoice') || 'New Invoice'}
+              </Button>
+            )}
           </>
         }
       />

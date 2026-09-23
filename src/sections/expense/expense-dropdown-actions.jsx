@@ -6,7 +6,8 @@ import IconButton from '@mui/material/IconButton';
 
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
-import { useAuthContext } from 'src/auth/hooks';
+
+import { usePermission } from '@/hooks/use-permission';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
@@ -24,13 +25,17 @@ const ExpenseDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
-  const { user } = useAuthContext();
+  const { haveAccess } = usePermission('expenses');
+
+  const canView = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+
+  if (!canView && !canEdit && !canDelete) {
+    return null;
+  }
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
-
-  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
-  const canEdit = !userRole || ['admin', 'receptionist', 'accountant'].includes(userRole);
-  const canDelete = !userRole || userRole === 'admin';
 
   return (
     <>

@@ -14,6 +14,8 @@ import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import MedicalRecordsPopups from './medical-records-popup';
 import MedicalRecordsGridView from './view/medical-records-grid-view';
 import MedicalRecordsListView from './view/medical-records-list-view';
@@ -25,6 +27,7 @@ import MedicalRecordConfirmDialogs from './medical-record-confirm-dialog';
 export default function MedicalRecordsView({ recordData = null }) {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('medicalRecords');
   const {
     view,
     setView,
@@ -55,10 +58,12 @@ export default function MedicalRecordsView({ recordData = null }) {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('medical_records.new_record') || 'New Medical Record'}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('medical_records.new_record') || 'New Medical Record'}
+              </Button>
+            )}
           </>
         }
       />

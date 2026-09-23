@@ -3,6 +3,7 @@ import CustomPopover from 'src/components/custom-popover';
 import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
+import { usePermission } from 'src/hooks/use-permission';
 
 const UseDropdownActions = ({
   row,
@@ -18,7 +19,20 @@ const UseDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('users');
   const { isActive } = row;
+
+  const canViewDetails = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+  const canDeactivate = haveAccess('deactivate');
+  const canReactivate = haveAccess('reactivate');
+  const canChangePassword = haveAccess('changePassword');
+
+  const hasAnyAction =
+    canViewDetails || canEdit || canDelete || canDeactivate || canReactivate || canChangePassword;
+
+  if (!hasAnyAction) return null;
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -48,16 +62,18 @@ const UseDropdownActions = ({
           sx: { minWidth: 140 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('users.actions.view_details')}
-        </MenuItem>
+        {canViewDetails && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('users.actions.view_details')}
+          </MenuItem>
+        )}
 
-        {!isActive && (
+        {canReactivate && !isActive && (
           <MenuItem
             onClick={() => {
               handleClose();
@@ -69,7 +85,7 @@ const UseDropdownActions = ({
           </MenuItem>
         )}
 
-        {isActive && (
+        {canDeactivate && isActive && (
           <MenuItem
             onClick={() => {
               handleClose();
@@ -80,32 +96,39 @@ const UseDropdownActions = ({
           </MenuItem>
         )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('users.actions.edit')}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('users.actions.edit')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-        >
-          {t('users.actions.delete')}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('users.actions.delete')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onPassword(row);
-          }}
-        >
-          {t('users.actions.change_password')}
-        </MenuItem>
+        {canChangePassword && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onPassword(row);
+            }}
+          >
+            {t('users.actions.change_password')}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

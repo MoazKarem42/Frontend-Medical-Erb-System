@@ -14,6 +14,8 @@ import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import ServicesPopups from './services-popup';
 import ServicesGridView from './view/services-grid-view';
 import ServicesListView from './view/services-list-view';
@@ -25,6 +27,7 @@ import ServiceConfirmDialogs from './service-confirm-dialog';
 export default function ServicesView({ serviceData = null }) {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('services');
   const {
     view,
     setView,
@@ -53,10 +56,12 @@ export default function ServicesView({ serviceData = null }) {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('services.new_service') || 'New Service'}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('services.new_service') || 'New Service'}
+              </Button>
+            )}
           </>
         }
       />

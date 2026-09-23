@@ -12,6 +12,7 @@ import { useSettingsContext } from 'src/components/settings';
 import FilterBtn from 'src/components/shared/filter-btn';
 import ViewToggle from 'src/components/view-toggle';
 import { useTranslate } from 'src/locales';
+import { usePermission } from 'src/hooks/use-permission';
 
 import ClinicConfirmDialogs from './clinic-confirm-dialog';
 import ClinicsPopups from './clinics-popup';
@@ -24,6 +25,7 @@ import ClinicsListView from './view/clinics-list-view';
 export default function ClinicsView() {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('clinics');
   const {
     view,
     setView,
@@ -54,10 +56,12 @@ export default function ClinicsView() {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('clinics.new_clinic')}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('clinics.new_clinic')}
+              </Button>
+            )}
           </>
         }
       />

@@ -8,6 +8,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 
 import Iconify from 'src/components/iconify';
+import { usePermission } from 'src/hooks/use-permission';
 import FilterBtn from 'src/components/shared/filter-btn';
 import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
@@ -23,6 +24,7 @@ import RemindersKanbanView from './view/reminders-kanban-view/reminders-kanban-v
 
 export default function RemindersView({ defaultDueOnly = false }) {
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('reminders');
 
   const {
     t,
@@ -64,15 +66,17 @@ export default function RemindersView({ defaultDueOnly = false }) {
         title={t('reminders.title') || 'Reminders & Follow-ups'}
         rightSection={
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <Button
-              variant="contained"
-              color="primary"
-              startIcon={<Iconify icon="line-md:plus" width={14} />}
-              onClick={() => openModal('create')}
-              sx={{ px: 2.5 }}
-            >
-              {t('reminders.new_reminder') || 'Add Reminder'}
-            </Button>
+            {haveAccess('create') && (
+              <Button
+                variant="contained"
+                color="primary"
+                startIcon={<Iconify icon="line-md:plus" width={14} />}
+                onClick={() => openModal('create')}
+                sx={{ px: 2.5 }}
+              >
+                {t('reminders.new_reminder') || 'Add Reminder'}
+              </Button>
+            )}
           </Stack>
         }
       />

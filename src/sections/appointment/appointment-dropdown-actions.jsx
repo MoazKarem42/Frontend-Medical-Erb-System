@@ -6,6 +6,8 @@ import IconButton from '@mui/material/IconButton';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
 
@@ -20,6 +22,15 @@ const AppointmentDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('appointments');
+
+  const canView = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+
+  if (!canView && !canEdit && !canDelete) {
+    return null;
+  }
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -49,33 +60,39 @@ const AppointmentDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('appointments.actions.view_details')}
-        </MenuItem>
+        {canView && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('appointments.actions.view_details')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('appointments.actions.edit')}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('appointments.actions.edit')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('appointments.actions.cancel')}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('appointments.actions.cancel')}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

@@ -13,13 +13,19 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import Iconify from 'src/components/iconify';
 import UploadBox from 'src/components/upload/upload-box';
 
+// from hooks
+import { usePermission } from 'src/hooks/use-permission';
+
 // ----------------------------------------------------------------------
 
 export default function ClinicInformationTab({ settings }) {
+  const { haveAccess } = usePermission('clinics');
+  const canEdit = haveAccess('editSettings') || haveAccess('edit');
+
   const {
     t,
-    loading,
     methods,
+    loading,
     logoPreview,
     handleDropLogo,
     handleRemoveLogo,
@@ -104,11 +110,13 @@ export default function ClinicInformationTab({ settings }) {
           </Stack>
         </Stack>
 
-        <Stack direction="row" justifyContent="flex-end" sx={{ mt: 4 }}>
-          <LoadingButton loading={loading} variant="contained" size="large" type="submit">
-            {t('common.save_changes') || 'Save Changes'}
-          </LoadingButton>
-        </Stack>
+        {canEdit && (
+          <Stack direction="row" justifyContent="flex-end" sx={{ mt: 4 }}>
+            <LoadingButton loading={loading} variant="contained" size="large" type="submit">
+              {t('common.save_changes') || 'Save Changes'}
+            </LoadingButton>
+          </Stack>
+        )}
       </FormProvider>
     </Card>
   );

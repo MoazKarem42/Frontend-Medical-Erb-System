@@ -13,6 +13,8 @@ import Container from '@mui/material/Container';
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import { mainCardStyle } from 'src/shared';
 
 import Iconify from 'src/components/iconify';
@@ -33,6 +35,10 @@ import PatientAccountStatementTab from './patient-account-statement-tab';
 export default function PatientDetailsView({ id }) {
   const router = useRouter();
   const settings = useSettingsContext();
+
+  const { haveAccess: haveAccessPatients } = usePermission('patients');
+  const { haveAccess: haveAccessMedicalRecords } = usePermission('medicalRecords');
+  const { haveAccess: haveAccessPrescriptions } = usePermission('prescriptions');
 
   const details = usePatientDetails(id);
   const { t, patient, isLoadingPatient, patientError } = details;
@@ -67,15 +73,17 @@ export default function PatientDetailsView({ id }) {
         />
 
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<Iconify icon="solar:pen-bold" width={16} />}
-            onClick={() => details.setOpenEditPatient(true)}
-            sx={{ px: 2 }}
-          >
-            {t('patients.actions.edit') || 'Edit Patient'}
-          </Button>
+          {haveAccessPatients('edit') && (
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<Iconify icon="solar:pen-bold" width={16} />}
+              onClick={() => details.setOpenEditPatient(true)}
+              sx={{ px: 2 }}
+            >
+              {t('patients.actions.edit') || 'Edit Patient'}
+            </Button>
+          )}
         </Stack>
       </Stack>
 
@@ -161,7 +169,7 @@ export default function PatientDetailsView({ id }) {
           </Tabs>
 
           <Box>
-            {details.currentTab === 0 && (
+            {details.currentTab === 0 && haveAccessMedicalRecords('create') && (
               <Button
                 variant="outlined"
                 color="primary"
@@ -172,7 +180,7 @@ export default function PatientDetailsView({ id }) {
                 {t('medical_records.new_record') || 'Add Medical Record'}
               </Button>
             )}
-            {details.currentTab === 1 && (
+            {details.currentTab === 1 && haveAccessPrescriptions('create') && (
               <Button
                 variant="outlined"
                 color="primary"

@@ -11,6 +11,8 @@ import { queryClient } from 'src/utils/react-query';
 import { useTranslate } from 'src/locales';
 import AppointmentApiEndpoints from 'src/services/appointment/api';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Status from 'src/components/status/Status';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -19,6 +21,8 @@ export default function StatusDropdownAction({ row, onSuccess }) {
   const { enqueueSnackbar } = useSnackbar();
   const popover = usePopover();
   const [loading, setLoading] = useState(false);
+  const { haveAccess } = usePermission('appointments');
+  const canEdit = haveAccess('edit');
 
   const currentStatus = row?.status || 'scheduled';
 
@@ -66,6 +70,17 @@ export default function StatusDropdownAction({ row, onSuccess }) {
       setLoading(false);
     }
   };
+
+  if (!canEdit) {
+    return (
+      <Box sx={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Status
+          status={currentStatus}
+          statusLabel={t(`appointments.status.${currentStatus}`) || currentStatus}
+        />
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ display: 'inline-flex', alignItems: 'center', position: 'relative' }}>

@@ -4,6 +4,7 @@ import { MenuItem, IconButton } from '@mui/material';
 
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
+import { usePermission } from 'src/hooks/use-permission';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
@@ -19,6 +20,15 @@ const DoctorDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('doctors');
+
+  const canViewDetails = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+
+  const hasAnyAction = canViewDetails || canEdit || canDelete;
+
+  if (!hasAnyAction) return null;
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -48,33 +58,39 @@ const DoctorDropdownActions = ({
           sx: { minWidth: 140 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('doctors.actions.view_details')}
-        </MenuItem>
+        {canViewDetails && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('doctors.actions.view_details')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('doctors.actions.edit')}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('doctors.actions.edit')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('doctors.actions.delete')}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('doctors.actions.delete')}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

@@ -8,6 +8,8 @@ import IconButton from '@mui/material/IconButton';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
 
@@ -23,6 +25,17 @@ const InvoiceDropdownActions = ({
 }) => {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
+  const { haveAccess } = usePermission('invoices');
+
+  const canView = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+  const canDownloadPdf = haveAccess('view') || haveAccess('viewDetails');
+  const canViewPdf = haveAccess('view') || haveAccess('viewDetails');
+
+  if (!canView && !canEdit && !canDelete && !canDownloadPdf && !canViewPdf) {
+    return null;
+  }
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -88,43 +101,53 @@ const InvoiceDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('invoices.actions.view_details') || 'View Details'}
-        </MenuItem>
+        {canView && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('invoices.actions.view_details') || 'View Details'}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('invoices.actions.edit') || 'Edit'}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('invoices.actions.edit') || 'Edit'}
+          </MenuItem>
+        )}
 
-        <MenuItem onClick={handleDownloadPdf}>
-          {t('invoices.actions.download_pdf') || 'Download PDF'}
-        </MenuItem>
+        {canDownloadPdf && (
+          <MenuItem onClick={handleDownloadPdf}>
+            {t('invoices.actions.download_pdf') || 'Download PDF'}
+          </MenuItem>
+        )}
 
-        <MenuItem onClick={handleViewPdf}>
-          {t('invoices.actions.view_pdf') || 'View PDF'}
-        </MenuItem>
+        {canViewPdf && (
+          <MenuItem onClick={handleViewPdf}>
+            {t('invoices.actions.view_pdf') || 'View PDF'}
+          </MenuItem>
+        )}
 
-        <Divider sx={{ borderStyle: 'dashed' }} />
+        {canDelete && <Divider sx={{ borderStyle: 'dashed' }} />}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('invoices.actions.delete') || 'Delete'}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('invoices.actions.delete') || 'Delete'}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );
