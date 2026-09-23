@@ -2,6 +2,7 @@ import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
 
 import { useDebounce } from 'src/hooks/use-debounce';
+import { useViewMode } from 'src/hooks/use-view-mode';
 
 import { queryClient } from 'src/utils/react-query';
 
@@ -13,7 +14,7 @@ import ExpenseApiEndpoints from 'src/services/expense/api';
 export function useExpensesView(expenseData = null) {
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslate();
-  const [view, setView] = useState('list');
+  const { view, setView } = useViewMode('list');
   const [searchValue, setSearchValue] = useState('');
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 

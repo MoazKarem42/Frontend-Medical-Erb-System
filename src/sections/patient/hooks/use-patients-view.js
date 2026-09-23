@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSnackbar } from 'notistack';
 
 import { useDebounce } from 'src/hooks/use-debounce';
+import { useViewMode } from 'src/hooks/use-view-mode';
 
 import { queryClient } from 'src/utils/react-query';
 
@@ -11,7 +12,7 @@ import PatientApiEndpoints from 'src/services/patient/api';
 export function usePatientsView() {
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslate();
-  const [view, setView] = useState('list');
+  const { view, setView } = useViewMode('list');
   const [searchValue, setSearchValue] = useState('');
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 

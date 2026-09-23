@@ -4,24 +4,30 @@ import { Stack, Typography } from '@mui/material';
 export default function PageHeader({
   title,
   rightSection,
+  right,
 }) {
+  const actions = rightSection || right;
+
   return (
     <Stack
-      direction={{ xs: 'column', sm: 'row' }}
+      direction={{ xs: 'column', md: 'row' }}
       spacing={2}
-      justifyContent="space-between"
-      alignItems="center"
+      justifyContent={{ xs: 'flex-start', md: 'space-between' }}
+      alignItems={{ xs: 'flex-start', md: 'center' }}
     >
       <Typography variant="h5">{title}</Typography>
 
-      <Stack direction="row" gap={1} alignItems="center">
-        {rightSection}
-      </Stack>
+      {actions && (
+        <Stack direction="row" gap={1} alignItems="center">
+          {actions}
+        </Stack>
+      )}
     </Stack>
   );
 }
 
 PageHeader.propTypes = {
   title: PropTypes.string.isRequired,
+  rightSection: PropTypes.node,
   right: PropTypes.node,
 };
