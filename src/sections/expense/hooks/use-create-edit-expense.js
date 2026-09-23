@@ -11,6 +11,7 @@ import { useTranslate } from 'src/locales';
 import ExpenseApiEndpoints from 'src/services/expense/api';
 import { useGetAllBranches } from 'src/services/branch/queries';
 import { useAuthContext } from '@/auth/hooks';
+import useExpenseReceiptUpload from './use-expense-receipt-upload';
 
 // ----------------------------------------------------------------------
 
@@ -137,71 +138,63 @@ const {clinicId} = useAuthContext()
     formState: { errors },
   } = methods;
 
+  const {
+    receiptData,
+    receiptImagePreview,
+    progress: receiptProgress,
+    isUploading: isReceiptUploading,
+    handleDropReceiptImage,
+    handleRemoveReceiptImage,
+    reset: resetReceipt,
+  } = useExpenseReceiptUpload(data?.receiptImage || null);
+
   useEffect(() => {
     if (open) {
       reset(defaultValues);
-    }
-  }, [open, defaultValues, reset]);
-
-  // Handle Receipt Image preview and upload
-  const receiptImageValue = watch('receiptImage');
-
-  const receiptImagePreview = useMemo(() => {
-    if (!receiptImageValue) return null;
-    if (typeof receiptImageValue === 'string') return receiptImageValue;
-    if (typeof receiptImageValue === 'object' && receiptImageValue.url) return receiptImageValue.url;
-    if (receiptImageValue instanceof File || receiptImageValue instanceof Blob) {
-      return receiptImageValue.preview || URL.createObjectURL(receiptImageValue);
-    }
-    return receiptImageValue?.preview || null;
-  }, [receiptImageValue]);
-
-  const handleDropReceiptImage = useCallback(
-    (acceptedFiles) => {
-      const file = acceptedFiles[0];
-      if (file) {
-        Object.assign(file, {
-          preview: URL.createObjectURL(file),
-        });
-        setValue('receiptImage', file, { shouldValidate: true, shouldDirty: true });
+      if (!data) {
+        resetReceipt();
       }
-    },
-    [setValue]
-  );
+    }
+  }, [open, defaultValues, reset, data, resetReceipt]);
 
-  const handleRemoveReceiptImage = useCallback(() => {
-    setValue('receiptImage', null, { shouldValidate: true, shouldDirty: true });
-  }, [setValue]);
-
-  // Form Submit Handler (FormData / Multipart)
+  // Form Submit Handler (Pure JSON payload with direct upload metadata)
   const onSubmit = handleSubmit(async (formValues) => {
+    if (isReceiptUploading) {
+      enqueueSnackbar(
+        t('expenses.form.uploading_receipt_warning') || 'Please wait for receipt image to finish uploading',
+        { variant: 'warning' }
+      );
+      return;
+    }
+
     try {
       setLoading(true);
 
-      const formData = new FormData();
-      formData.append('branch', formValues.branch);
-      formData.append('title', formValues.title.trim());
-      formData.append('amount', String(formValues.amount));
-      formData.append('clinicId', clinicId);
-      if (formValues.category) formData.append('category', formValues.category.trim());
-      if (formValues.date) formData.append('date', new Date(formValues.date).toISOString());
-      if (formValues.paymentMethod) formData.append('paymentMethod', formValues.paymentMethod.trim());
-      if (formValues.receiptNumber) formData.append('receiptNumber', formValues.receiptNumber.trim());
-      if (formValues.description) formData.append('description', formValues.description.trim());
-
-      // Append file only if it is a new File/Blob upload
-      if (formValues.receiptImage instanceof File || formValues.receiptImage instanceof Blob) {
-        formData.append('receiptImage', formValues.receiptImage);
-      }
+      const jsonPayload = {
+        branch: formValues.branch,
+        title: formValues.title.trim(),
+        amount: Number(formValues.amount),
+        clinicId,
+        category: formValues.category?.trim() || undefined,
+        date: formValues.date ? new Date(formValues.date).toISOString() : undefined,
+        paymentMethod: formValues.paymentMethod?.trim() || undefined,
+        receiptNumber: formValues.receiptNumber?.trim() || undefined,
+        description: formValues.description?.trim() || undefined,
+        receiptImage: receiptData
+          ? typeof receiptData === 'object' && receiptData.url
+            ? { url: receiptData.url, publicId: receiptData.publicId || '' }
+            : receiptData
+          : null,
+      };
 
       if (data) {
-        formData.append('_id', data._id || data.id);
-        await ExpenseApiEndpoints.editExpense(formData);
+        jsonPayload._id = data._id || data.id;
+        await ExpenseApiEndpoints.editExpense(jsonPayload);
         enqueueSnackbar(
           t('expenses.toast.expense_updated_toast') || 'Expense updated successfully'
         );
       } else {
-        await ExpenseApiEndpoints.createExpense(formData);
+        await ExpenseApiEndpoints.createExpense(jsonPayload);
         enqueueSnackbar(
           t('expenses.toast.expense_created_toast') || 'Expense created successfully'
         );
@@ -213,6 +206,7 @@ const {clinicId} = useAuthContext()
 
       handleClose();
       reset();
+      resetReceipt();
     } catch (e) {
       const errorMsg =
         e?.response?.data?.message ||
@@ -233,6 +227,8 @@ const {clinicId} = useAuthContext()
     categoryOptions,
     paymentMethodOptions,
     receiptImagePreview,
+    receiptProgress,
+    isReceiptUploading,
     handleDropReceiptImage,
     handleRemoveReceiptImage,
     onSubmit,

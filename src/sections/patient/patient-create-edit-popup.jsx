@@ -6,6 +6,8 @@ import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
+import CircularProgress from '@mui/material/CircularProgress';
+
 import Iconify from 'src/components/iconify';
 import UploadBox from 'src/components/upload/upload-box';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
@@ -30,6 +32,8 @@ const PatientCreateEditPopup = (props) => {
     genderOptions,
     maritalStatusOptions,
     photoPreview,
+    photoProgress,
+    isPhotoUploading,
     handleDropPhoto,
     handleRemovePhoto,
     onSubmit,
@@ -109,17 +113,19 @@ const PatientCreateEditPopup = (props) => {
               {t('patients.form.photo')}
             </Typography>
 
-            <Box>
+            <Box sx={{ position: 'relative' }}>
               <UploadBox
                 onDrop={handleDropPhoto}
                 accept={{ 'image/*': [] }}
                 multiple={false}
+                disabled={isPhotoUploading}
                 sx={{
                   width: '100%',
                   height: 180,
                   borderRadius: 1.5,
                   p: 0.5,
                   overflow: 'hidden',
+                  position: 'relative',
                 }}
                 placeholder={
                   photoPreview ? (
@@ -145,7 +151,33 @@ const PatientCreateEditPopup = (props) => {
                 }
               />
 
-              {photoPreview && (
+              {isPhotoUploading && (
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 180,
+                    borderRadius: 1.5,
+                    bgcolor: 'rgba(0, 0, 0, 0.45)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 1,
+                    zIndex: 2,
+                    p: 2,
+                  }}
+                >
+                  <CircularProgress size={32} sx={{ color: 'white' }} />
+                  <Typography variant="caption" sx={{ color: 'white', fontWeight: 600 }}>
+                    {photoProgress > 0 ? `${photoProgress}%` : t('common.uploading') || 'Uploading...'}
+                  </Typography>
+                </Box>
+              )}
+
+              {photoPreview && !isPhotoUploading && (
                 <Button
                   color="error"
                   size="small"
@@ -165,7 +197,13 @@ const PatientCreateEditPopup = (props) => {
           <Button onClick={handleClose} variant="outlined" type="button">
             {t('common.cancel')}
           </Button>
-          <LoadingButton loading={loading} variant="contained" sx={{ py: 1.25 }} type="submit">
+          <LoadingButton
+            loading={loading}
+            disabled={isPhotoUploading}
+            variant="contained"
+            sx={{ py: 1.25 }}
+            type="submit"
+          >
             {data ? t('common.save_changes') : t('patients.form.add_new_patient_btn')}
           </LoadingButton>
         </Stack>

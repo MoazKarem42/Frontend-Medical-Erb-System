@@ -230,21 +230,21 @@ export default function useCreateMedicalRecordFromAppointment({
   // Form submission handler
   const onSubmit = handleSubmit(async (formValues) => {
     try {
-      const formData = new FormData();
-      formData.append('patient', formValues.patient);
-      formData.append('doctor', formValues.doctor);
-      formData.append('clinicId', clinicId);
-      if (formValues.branch) formData.append('branch', formValues.branch);
-      if (formValues.appointment) formData.append('appointment', formValues.appointment);
-      if (formValues.title) formData.append('title', formValues.title);
-      if (formValues.diagnosis) formData.append('diagnosis', formValues.diagnosis);
-      if (formValues.note) formData.append('note', formValues.note);
-      if (formValues.visitDate) {
-        formData.append('visitDate', dayjs(formValues.visitDate).toISOString());
-      }
-      formData.append('isPrinted', 'false');
+      const jsonPayload = {
+        patient: formValues.patient,
+        doctor: formValues.doctor,
+        clinicId,
+        branch: formValues.branch || undefined,
+        appointment: formValues.appointment || undefined,
+        title: formValues.title?.trim() || undefined,
+        diagnosis: formValues.diagnosis?.trim() || undefined,
+        note: formValues.note?.trim() || undefined,
+        visitDate: formValues.visitDate ? dayjs(formValues.visitDate).toISOString() : undefined,
+        isPrinted: false,
+        attachments: [],
+      };
 
-      await createMutation.mutateAsync(formData);
+      await createMutation.mutateAsync(jsonPayload);
 
       enqueueSnackbar(
         t('appointments.quick_record_modal.success_toast') ||

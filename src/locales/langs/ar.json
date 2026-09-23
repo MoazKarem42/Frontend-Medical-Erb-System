@@ -1830,6 +1830,8 @@
     "deactivated": "غير نشط",
     "cancel": "إلغاء",
     "currency":"جنيه",
+     "uploaded":"تم الرفع ",
+    "uploading":"جارى الرفع",
 "view":"التفاصيل" ,
 "edit":"تعديل" ,
 "status":"الحالات" ,

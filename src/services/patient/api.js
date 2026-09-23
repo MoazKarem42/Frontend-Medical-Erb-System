@@ -21,17 +21,24 @@ const PatientApiEndpoints = {
     return HttpHelpers.authenticatedAxios.post('patients', payload, { headers });
   },
 
-  editPatient: (dataObj) => {
+  editPatient: (patientIdOrData, optionalPayload) => {
     let patientId;
-    let payload = dataObj;
+    let payload;
     let headers = {};
 
-    if (dataObj instanceof FormData) {
-      patientId = dataObj.get('_id') || dataObj.get('id');
+    if (optionalPayload !== undefined) {
+      patientId =
+        typeof patientIdOrData === 'object'
+          ? patientIdOrData._id || patientIdOrData.id
+          : patientIdOrData;
+      payload = optionalPayload;
+    } else if (patientIdOrData instanceof FormData) {
+      patientId = patientIdOrData.get('_id') || patientIdOrData.get('id');
+      payload = patientIdOrData;
       headers = { 'Content-Type': 'multipart/form-data' };
     } else {
-      patientId = dataObj._id || dataObj.id;
-      const cleanObj = { ...dataObj };
+      patientId = patientIdOrData._id || patientIdOrData.id;
+      const cleanObj = { ...patientIdOrData };
       delete cleanObj._id;
       delete cleanObj.id;
       payload = cleanObj;

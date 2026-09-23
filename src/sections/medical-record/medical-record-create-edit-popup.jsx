@@ -8,6 +8,9 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 
+import LinearProgress from '@mui/material/LinearProgress';
+
+import { fData } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
 import { Upload } from 'src/components/upload';
 import PopupModal from 'src/components/base-popup-modal/popup-modal';
@@ -35,7 +38,8 @@ export default function MedicalRecordCreateEditPopup({
     methods,
     control,
     errors,
-    newFiles,
+    attachments,
+    isUploading,
     existingAttachments,
     branchOptions,
     doctorOptions,
@@ -44,6 +48,7 @@ export default function MedicalRecordCreateEditPopup({
     handleDrop,
     handleRemoveFile,
     handleRemoveAllFiles,
+    handleRetry,
     handleDeleteExistingAttachment,
     onSubmit,
   } = useCreateEditMedicalRecord({
@@ -222,11 +227,7 @@ export default function MedicalRecordCreateEditPopup({
 
             <Upload
               multiple
-              thumbnail
-              files={newFiles}
               onDrop={handleDrop}
-              onRemove={handleRemoveFile}
-              onRemoveAll={handleRemoveAllFiles}
               helperText={
                 <Typography
                   variant="caption"
@@ -241,6 +242,126 @@ export default function MedicalRecordCreateEditPopup({
                 </Typography>
               }
             />
+
+            {/* Uploading & Uploaded Attachments with Progress Tracking */}
+            {attachments.length > 0 && (
+              <Stack spacing={1} sx={{ mt: 2 }}>
+                {attachments.map((att) => {
+                  const isPdf =
+                    att.type?.includes('pdf') || att.name?.toLowerCase().endsWith('.pdf');
+
+                  return (
+                    <Card
+                      key={att.id}
+                      variant="outlined"
+                      sx={{
+                        p: 1.5,
+                        bgcolor: 'background.paper',
+                        borderColor: att.status === 'error' ? 'error.light' : 'divider',
+                      }}
+                    >
+                      <Stack direction="row" spacing={1.5} alignItems="center">
+                        <Iconify
+                          icon={isPdf ? 'solar:document-bold' : 'solar:gallery-bold'}
+                          width={28}
+                          color={
+                            att.status === 'error'
+                              ? 'error.main'
+                              : att.status === 'success'
+                              ? 'success.main'
+                              : 'primary.main'
+                          }
+                        />
+
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                          <Stack
+                            direction="row"
+                            justifyContent="space-between"
+                            alignItems="center"
+                            spacing={1}
+                          >
+                            <Typography variant="subtitle2" noWrap sx={{ maxWidth: '70%' }}>
+                              {att.name}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {fData(att.size)}
+                            </Typography>
+                          </Stack>
+
+                          {/* Progress bar when uploading */}
+                          {att.status === 'uploading' && (
+                            <Box sx={{ mt: 0.75 }}>
+                              <LinearProgress
+                                variant="determinate"
+                                value={att.progress}
+                                color="primary"
+                                sx={{ height: 6, borderRadius: 1 }}
+                              />
+                              <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                sx={{ display: 'block', mt: 0.25 }}
+                              >
+                                {att.progress}% {t('common.uploading') || 'uploading...'}
+                              </Typography>
+                            </Box>
+                          )}
+
+                          {/* Upload completed successfully */}
+                          {att.status === 'success' && (
+                            <Stack
+                              direction="row"
+                              spacing={0.5}
+                              alignItems="center"
+                              sx={{ mt: 0.25 }}
+                            >
+                              <Iconify
+                                icon="eva:checkmark-circle-2-fill"
+                                width={14}
+                                color="success.main"
+                              />
+                              <Typography variant="caption" color="success.main" fontWeight={600}>
+                                {t('common.uploaded') || 'Uploaded successfully'}
+                              </Typography>
+                            </Stack>
+                          )}
+
+                          {/* Upload failed with retry */}
+                          {att.status === 'error' && (
+                            <Stack
+                              direction="row"
+                              spacing={1}
+                              alignItems="center"
+                              sx={{ mt: 0.25 }}
+                            >
+                              <Typography variant="caption" color="error.main">
+                                {att.error || 'Upload failed'}
+                              </Typography>
+                              <Button
+                                size="small"
+                                color="primary"
+                                onClick={() => handleRetry(att.id)}
+                                sx={{ height: 20, minWidth: 40, p: 0, fontSize: 11 }}
+                              >
+                                {t('common.retry') || 'Retry'}
+                              </Button>
+                            </Stack>
+                          )}
+                        </Box>
+
+                        <IconButton
+                          size="small"
+                          color="error"
+                          onClick={() => handleRemoveFile(att.id)}
+                        >
+                          <Iconify icon="solar:trash-bin-trash-bold" width={18} />
+                        </IconButton>
+                      </Stack>
+                    </Card>
+                  );
+                })}
+              </Stack>
+            )}
           </Box>
         </Stack>
 
@@ -248,7 +369,13 @@ export default function MedicalRecordCreateEditPopup({
           <Button onClick={handleClose} variant="outlined" type="button">
             {t('common.cancel')}
           </Button>
-          <LoadingButton loading={loading} variant="contained" sx={{ py: 1.25 }} type="submit">
+          <LoadingButton
+            loading={loading}
+            disabled={isUploading}
+            variant="contained"
+            sx={{ py: 1.25 }}
+            type="submit"
+          >
             {data ? t('common.save_changes') : t('medical_records.form.add_new_record_btn')}
           </LoadingButton>
         </Stack>

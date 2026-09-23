@@ -22,17 +22,24 @@ const ExpenseApiEndpoints = {
     return HttpHelpers.authenticatedAxios.post('expenses', payload, { headers });
   },
 
-  editExpense: (dataObj) => {
+  editExpense: (expenseIdOrData, optionalPayload) => {
     let expenseId;
-    let payload = dataObj;
+    let payload;
     let headers = {};
 
-    if (dataObj instanceof FormData) {
-      expenseId = dataObj.get('_id') || dataObj.get('id');
+    if (optionalPayload !== undefined) {
+      expenseId =
+        typeof expenseIdOrData === 'object'
+          ? expenseIdOrData._id || expenseIdOrData.id
+          : expenseIdOrData;
+      payload = optionalPayload;
+    } else if (expenseIdOrData instanceof FormData) {
+      expenseId = expenseIdOrData.get('_id') || expenseIdOrData.get('id');
+      payload = expenseIdOrData;
       headers = { 'Content-Type': 'multipart/form-data' };
     } else {
-      expenseId = dataObj._id || dataObj.id;
-      const cleanObj = { ...dataObj };
+      expenseId = expenseIdOrData._id || expenseIdOrData.id;
+      const cleanObj = { ...expenseIdOrData };
       delete cleanObj._id;
       delete cleanObj.id;
       payload = cleanObj;

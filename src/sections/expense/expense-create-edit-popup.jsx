@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import CircularProgress from '@mui/material/CircularProgress';
 
 import { useTranslate } from 'src/locales';
 
@@ -27,6 +28,8 @@ export default function ExpenseCreateEditPopup({ handleClose, data, open }) {
     categoryOptions,
     paymentMethodOptions,
     receiptImagePreview,
+    receiptProgress,
+    isReceiptUploading,
     handleDropReceiptImage,
     handleRemoveReceiptImage,
     onSubmit,
@@ -132,48 +135,78 @@ export default function ExpenseCreateEditPopup({ handleClose, data, open }) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 width: '100%',
+                position: 'relative',
               }}
             >
-              <UploadBox
-                onDrop={handleDropReceiptImage}
-                accept={{ 'image/*': [] }}
-                multiple={false}
-                sx={{
-                  width: '100%',
-                  height: 180,
-                  borderRadius: 1.5,
-                  p: 0.5,
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                }}
-                placeholder={
-                  receiptImagePreview ? (
-                    <Box
-                      component="img"
-                      src={receiptImagePreview}
-                      alt="receipt preview"
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                        borderRadius: 1,
-                      }}
-                    />
-                  ) : (
-                    <Stack alignItems="center" justifyContent="center" spacing={0.5}>
-                      <Iconify icon="eva:cloud-upload-fill" width={36} sx={{ color: 'text.secondary' }} />
-                      <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-                        {t('expenses.form.receipt_image_placeholder') || 'Drop receipt image here, or browse'}
-                      </Typography>
-                      <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-                        {t('expenses.form.receipt_image_hint') || 'Allowed *.jpeg, *.jpg, *.png, *.webp'}
-                      </Typography>
-                    </Stack>
-                  )
-                }
-              />
+              <Box sx={{ width: '100%', position: 'relative' }}>
+                <UploadBox
+                  onDrop={handleDropReceiptImage}
+                  accept={{ 'image/*': [] }}
+                  multiple={false}
+                  disabled={isReceiptUploading}
+                  sx={{
+                    width: '100%',
+                    height: 180,
+                    borderRadius: 1.5,
+                    p: 0.5,
+                    overflow: 'hidden',
+                    cursor: isReceiptUploading ? 'default' : 'pointer',
+                  }}
+                  placeholder={
+                    receiptImagePreview ? (
+                      <Box
+                        component="img"
+                        src={receiptImagePreview}
+                        alt="receipt preview"
+                        sx={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          borderRadius: 1,
+                        }}
+                      />
+                    ) : (
+                      <Stack alignItems="center" justifyContent="center" spacing={0.5}>
+                        <Iconify icon="eva:cloud-upload-fill" width={36} sx={{ color: 'text.secondary' }} />
+                        <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+                          {t('expenses.form.receipt_image_placeholder') || 'Drop receipt image here, or browse'}
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                          {t('expenses.form.receipt_image_hint') || 'Allowed *.jpeg, *.jpg, *.png, *.webp'}
+                        </Typography>
+                      </Stack>
+                    )
+                  }
+                />
 
-              {receiptImagePreview && (
+                {isReceiptUploading && (
+                  <Box
+                    sx={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      borderRadius: 1.5,
+                      bgcolor: 'rgba(0, 0, 0, 0.45)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 1,
+                      zIndex: 2,
+                      p: 2,
+                    }}
+                  >
+                    <CircularProgress size={32} sx={{ color: 'white' }} />
+                    <Typography variant="caption" sx={{ color: 'white', fontWeight: 600 }}>
+                      {receiptProgress > 0 ? `${receiptProgress}%` : t('common.uploading') || 'Uploading...'}
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+
+              {receiptImagePreview && !isReceiptUploading && (
                 <Button
                   color="error"
                   size="small"
@@ -193,7 +226,12 @@ export default function ExpenseCreateEditPopup({ handleClose, data, open }) {
           <Button onClick={handleClose} variant="outlined" type="button">
             {t('expenses.form.cancel') || 'Cancel'}
           </Button>
-          <LoadingButton loading={loading} variant="contained" type="submit">
+          <LoadingButton
+            loading={loading}
+            disabled={isReceiptUploading}
+            variant="contained"
+            type="submit"
+          >
             {data
               ? t('expenses.form.update') || 'Save Changes'
               : t('expenses.form.create') || 'Create Expense'}

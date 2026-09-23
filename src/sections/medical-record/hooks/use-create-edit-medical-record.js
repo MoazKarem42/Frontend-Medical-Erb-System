@@ -15,6 +15,7 @@ import { useGetAllBranches } from 'src/services/branch/queries';
 import { useGetAllPatients } from 'src/services/patient/queries';
 import MedicalRecordApiEndpoints from 'src/services/medical-record/api';
 import { useGetAllAppointments } from 'src/services/appointment/queries';
+import useAttachmentsUpload from './use-attachments-upload';
 
 export default function useCreateEditMedicalRecord({
   handleClose,
@@ -26,10 +27,23 @@ export default function useCreateEditMedicalRecord({
   const { t } = useTranslate();
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
-  const { clinicId } = useAuthContext(); // ← اتنقلت هنا صح
+  const { clinicId } = useAuthContext();
 
-  const [newFiles, setNewFiles] = useState([]);
   const [existingAttachments, setExistingAttachments] = useState([]);
+
+  const {
+    attachments,
+    isUploading,
+    handleDrop,
+    handleRemoveFile,
+    handleRemoveAllFiles,
+    handleRetry,
+    getUploadedMetadata,
+    reset: resetAttachments,
+  } = useAttachmentsUpload({
+    maxFiles: 10,
+    existingCount: existingAttachments.length,
+  });
 
   // Fetch dropdown options
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
@@ -185,7 +199,7 @@ export default function useCreateEditMedicalRecord({
         });
 
         setExistingAttachments(Array.isArray(data.attachments) ? data.attachments : []);
-        setNewFiles([]);
+        resetAttachments();
       } else {
         reset({
           patient: id || '',
@@ -199,31 +213,10 @@ export default function useCreateEditMedicalRecord({
           isPrinted: false,
         });
         setExistingAttachments([]);
-        setNewFiles([]);
+        resetAttachments();
       }
     }
-  }, [open, data, id, reset]);
-
-  const handleDrop = useCallback(
-    (acceptedFiles) => {
-      const maxAllowed = 10 - existingAttachments.length;
-      if (maxAllowed <= 0) {
-        enqueueSnackbar(t('medical_records.form.max_attachments_warning'), { variant: 'warning' });
-        return;
-      }
-      const filesToAdd = acceptedFiles.slice(0, maxAllowed);
-      setNewFiles((prev) => [...prev, ...filesToAdd]);
-    },
-    [existingAttachments.length, enqueueSnackbar, t]
-  );
-
-  const handleRemoveFile = (inputFile) => {
-    setNewFiles((prev) => prev.filter((file) => file !== inputFile));
-  };
-
-  const handleRemoveAllFiles = () => {
-    setNewFiles([]);
-  };
+  }, [open, data, id, reset, resetAttachments]);
 
   const handleDeleteExistingAttachment = (attachment) => {
     if (onDeleteAttachmentConfirm && data) {
@@ -235,37 +228,42 @@ export default function useCreateEditMedicalRecord({
   };
 
   const onSubmit = handleSubmit((formValues) => {
+    if (isUploading) {
+      enqueueSnackbar(t('medical_records.form.uploading_attachments_warning') || 'Please wait for attachments to finish uploading', {
+        variant: 'warning',
+      });
+      return;
+    }
+
     setLoading(true);
 
     const recordId = data?._id || data?.id;
 
-    const formData = new FormData();
+    // Combine existing attachments with newly uploaded metadata
+    const uploadedMetadata = getUploadedMetadata();
+    const finalAttachments = [...existingAttachments, ...uploadedMetadata];
 
-    formData.append('patient', id || formValues.patient);
-    formData.append('doctor', formValues.doctor);
-    formData.append('clinicId', clinicId); // ← إضافة clinicId صح
-
-    if (formValues.branch) formData.append('branch', formValues.branch);
-    if (formValues.appointment) formData.append('appointment', formValues.appointment);
-    if (formValues.title) formData.append('title', formValues.title);
-    if (formValues.diagnosis) formData.append('diagnosis', formValues.diagnosis);
-    if (formValues.note) formData.append('note', formValues.note);
-    if (formValues.visitDate) {
-      formData.append('visitDate', dayjs(formValues.visitDate).toISOString());
-    }
-    formData.append('isPrinted', formValues.isPrinted ? 'true' : 'false');
-
-    newFiles.forEach((file) => {
-      formData.append('attachments', file);
-    });
+    const jsonPayload = {
+      patient: id || formValues.patient,
+      doctor: formValues.doctor,
+      clinicId,
+      branch: formValues.branch || undefined,
+      appointment: formValues.appointment || undefined,
+      title: formValues.title?.trim() || undefined,
+      diagnosis: formValues.diagnosis?.trim() || undefined,
+      note: formValues.note?.trim() || undefined,
+      visitDate: formValues.visitDate ? dayjs(formValues.visitDate).toISOString() : undefined,
+      isPrinted: Boolean(formValues.isPrinted),
+      attachments: finalAttachments,
+    };
 
     if (data) {
-      formData.append('_id', recordId);
+      jsonPayload._id = recordId;
     }
 
     const action = data
-      ? MedicalRecordApiEndpoints.editMedicalRecord(formData)
-      : MedicalRecordApiEndpoints.createMedicalRecord(formData);
+      ? MedicalRecordApiEndpoints.editMedicalRecord(jsonPayload)
+      : MedicalRecordApiEndpoints.createMedicalRecord(jsonPayload);
 
     action
       .then(() => {
@@ -292,7 +290,8 @@ export default function useCreateEditMedicalRecord({
     methods,
     control,
     errors,
-    newFiles,
+    attachments,
+    isUploading,
     existingAttachments,
     branchOptions,
     doctorOptions,
@@ -301,6 +300,7 @@ export default function useCreateEditMedicalRecord({
     handleDrop,
     handleRemoveFile,
     handleRemoveAllFiles,
+    handleRetry,
     handleDeleteExistingAttachment,
     onSubmit,
   };

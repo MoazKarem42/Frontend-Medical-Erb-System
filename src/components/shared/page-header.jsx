@@ -14,11 +14,19 @@ export default function PageHeader({
       spacing={2}
       justifyContent={{ xs: 'flex-start', md: 'space-between' }}
       alignItems={{ xs: 'flex-start', md: 'center' }}
+      sx={{ width: '100%' }}
     >
       <Typography variant="h5">{title}</Typography>
 
       {actions && (
-        <Stack direction="row" gap={1} alignItems="center">
+        <Stack
+          direction="row"
+          gap={1}
+          alignItems="center"
+          justifyContent={{ xs: 'flex-start', md: 'flex-end' }}
+          flexWrap="wrap"
+          sx={{ width: { xs: '100%', md: 'auto' } }}
+        >
           {actions}
         </Stack>
       )}

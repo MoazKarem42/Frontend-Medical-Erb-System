@@ -12,6 +12,7 @@ import { useAuthContext } from 'src/auth/hooks';
 import { useTranslate } from 'src/locales';
 import PatientApiEndpoints from 'src/services/patient/api';
 import { useGetAllBranches } from 'src/services/branch/queries';
+import usePatientPhotoUpload from './use-patient-photo-upload';
 
 const formatDateToISO = (date) => {
   if (!date) return '';
@@ -26,6 +27,16 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
   const [loading, setLoading] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
   const { clinicId } = useAuthContext();
+
+  const {
+    photoData,
+    photoPreview,
+    progress: photoProgress,
+    isUploading: isPhotoUploading,
+    handleDropPhoto,
+    handleRemovePhoto,
+    reset: resetPhoto,
+  } = usePatientPhotoUpload(data?.photo || null);
 
   const { data: branchesResponse } = useGetAllBranches(i18next.language, Boolean(open), {
     limit: 100,
@@ -127,34 +138,6 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
     formState: { errors },
   } = methods;
 
-  const photoValue = watch('photo');
-
-  const photoPreview = useMemo(() => {
-    if (!photoValue) return null;
-    if (typeof photoValue === 'string') return photoValue;
-    if (photoValue instanceof File || photoValue instanceof Blob) {
-      return photoValue.preview || URL.createObjectURL(photoValue);
-    }
-    return photoValue?.preview || null;
-  }, [photoValue]);
-
-  const handleDropPhoto = useCallback(
-    (acceptedFiles) => {
-      const file = acceptedFiles[0];
-      if (file) {
-        const newFile = Object.assign(file, {
-          preview: URL.createObjectURL(file),
-        });
-        setValue('photo', newFile, { shouldValidate: true });
-      }
-    },
-    [setValue]
-  );
-
-  const handleRemovePhoto = useCallback(() => {
-    setValue('photo', null, { shouldValidate: true });
-  }, [setValue]);
-
   useEffect(() => {
     if (open) {
       if (data && (data._id || data.id)) {
@@ -190,44 +173,46 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
           notes: '',
           photo: null,
         });
+        resetPhoto();
       }
     }
-  }, [open, data, reset]);
+  }, [open, data, reset, resetPhoto]);
 
   const onSubmit = handleSubmit((formValues) => {
+    if (isPhotoUploading) {
+      enqueueSnackbar(
+        t('patients.form.uploading_photo_warning') || 'Please wait for photo to finish uploading',
+        { variant: 'warning' }
+      );
+      return;
+    }
+
     setLoading(true);
 
     const patientId = data?._id || data?.id;
 
-    const formData = new FormData();
-    formData.append('branch', formValues.branch);
-    formData.append('name', formValues.name);
-    formData.append('phone', formValues.phone);
-    formData.append('clinicId', clinicId);
-
-    if (formValues.email) formData.append('email', formValues.email);
-    if (formValues.gender) formData.append('gender', formValues.gender);
-    if (formValues.dateOfBirth) {
-      formData.append('dateOfBirth', formatDateToISO(formValues.dateOfBirth));
-    }
-    if (formValues.maritalStatus) formData.append('maritalStatus', formValues.maritalStatus);
-    if (formValues.nationalId) formData.append('nationalId', formValues.nationalId);
-    if (formValues.address) formData.append('address', formValues.address);
-    if (formValues.notes) formData.append('notes', formValues.notes);
-
-    if (formValues.photo instanceof File || formValues.photo instanceof Blob) {
-      formData.append('photo', formValues.photo);
-    } else if (typeof formValues.photo === 'string' && formValues.photo) {
-      formData.append('photo', formValues.photo);
-    }
+    const jsonPayload = {
+      branch: formValues.branch,
+      name: formValues.name.trim(),
+      phone: formValues.phone.trim(),
+      clinicId,
+      email: formValues.email?.trim() || undefined,
+      gender: formValues.gender || undefined,
+      dateOfBirth: formValues.dateOfBirth ? formatDateToISO(formValues.dateOfBirth) : undefined,
+      maritalStatus: formValues.maritalStatus || undefined,
+      nationalId: formValues.nationalId || undefined,
+      address: formValues.address?.trim() || undefined,
+      notes: formValues.notes?.trim() || undefined,
+      photo: photoData ? photoData.url || photoData : null,
+    };
 
     if (data) {
-      formData.append('_id', patientId);
+      jsonPayload._id = patientId;
     }
 
     (data
-      ? PatientApiEndpoints.editPatient(formData)
-      : PatientApiEndpoints.createPatient(formData)
+      ? PatientApiEndpoints.editPatient(jsonPayload)
+      : PatientApiEndpoints.createPatient(jsonPayload)
     )
       .then(() => {
         enqueueSnackbar(
@@ -258,6 +243,8 @@ export default function usePatientCreateEditPopup({ handleClose, open, data }) {
     genderOptions,
     maritalStatusOptions,
     photoPreview,
+    photoProgress,
+    isPhotoUploading,
     handleDropPhoto,
     handleRemovePhoto,
     onSubmit,

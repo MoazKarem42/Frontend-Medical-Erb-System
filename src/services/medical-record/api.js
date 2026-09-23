@@ -18,17 +18,24 @@ const MedicalRecordApiEndpoints = {
     return HttpHelpers.authenticatedAxios.post('medical-records', payload, { headers });
   },
 
-  editMedicalRecord: (dataObj) => {
+  editMedicalRecord: (recordIdOrData, optionalPayload) => {
     let recordId;
-    let payload = dataObj;
+    let payload;
     let headers = {};
 
-    if (dataObj instanceof FormData) {
-      recordId = dataObj.get('_id') || dataObj.get('id');
+    if (optionalPayload !== undefined) {
+      recordId =
+        typeof recordIdOrData === 'object'
+          ? recordIdOrData._id || recordIdOrData.id
+          : recordIdOrData;
+      payload = optionalPayload;
+    } else if (recordIdOrData instanceof FormData) {
+      recordId = recordIdOrData.get('_id') || recordIdOrData.get('id');
+      payload = recordIdOrData;
       headers = { 'Content-Type': 'multipart/form-data' };
     } else {
-      recordId = dataObj._id || dataObj.id;
-      const cleanObj = { ...dataObj };
+      recordId = recordIdOrData._id || recordIdOrData.id;
+      const cleanObj = { ...recordIdOrData };
       delete cleanObj._id;
       delete cleanObj.id;
       payload = cleanObj;
