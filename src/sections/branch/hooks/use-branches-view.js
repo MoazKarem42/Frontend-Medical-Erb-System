@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSnackbar } from 'notistack';
 
 import { useDebounce } from 'src/hooks/use-debounce';
+import { useViewMode } from 'src/hooks/use-view-mode';
 import { useTranslate } from '@/locales';
 import BranchApiEndpoints from '@/services/branch/api';
 import { queryClient } from '@/utils/react-query';
@@ -9,7 +10,7 @@ import { queryClient } from '@/utils/react-query';
 export function useBranchesView() {
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslate();
-  const [view, setView] = useState('list');
+  const { view, setView } = useViewMode('list');
   const [searchValue, setSearchValue] = useState('');
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
