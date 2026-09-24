@@ -1,439 +1,370 @@
-// import { m } from 'framer-motion';
-// import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 
-// import Badge from '@mui/material/Badge';
-// import Box from '@mui/material/Box';
-// import Button from '@mui/material/Button';
-// import CircularProgress from '@mui/material/CircularProgress';
-// import Divider from '@mui/material/Divider';
-// import IconButton from '@mui/material/IconButton';
-// import MenuItem from '@mui/material/MenuItem';
-// import Stack from '@mui/material/Stack';
-// import { alpha } from '@mui/material/styles';
-// import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import List from '@mui/material/List';
+import Badge from '@mui/material/Badge';
+import Stack from '@mui/material/Stack';
+import Avatar from '@mui/material/Avatar';
+import Tooltip from '@mui/material/Tooltip';
+import Divider from '@mui/material/Divider';
+import { alpha } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import ListItemText from '@mui/material/ListItemText';
+import ListItemButton from '@mui/material/ListItemButton';
+import CircularProgress from '@mui/material/CircularProgress';
 
-// import { queryClient } from '@/utils/react-query';
-// import dayjs from 'dayjs';
-// import { varHover } from 'src/components/animate';
-// import CustomPopover, { usePopover } from 'src/components/custom-popover';
-// import Iconify from 'src/components/iconify';
-// import { useSnackbar } from 'src/components/snackbar';
-// import SystemApiEndpoints from 'src/services/system/api';
-// import { useGetNotificationsInfinite } from 'src/services/system/queries';
+import { fToNow } from 'src/utils/format-time';
 
-// import { Tooltip } from '@mui/material';
-// import relativeTime from 'dayjs/plugin/relativeTime';
-// import { useTranslate } from '@/locales';
-// dayjs.extend(relativeTime);
+import { useNotificationContext } from 'src/contexts/notification-context';
 
-// // ----------------------------------------------------------------------
+import Iconify from 'src/components/iconify';
+import Scrollbar from 'src/components/scrollbar';
+import EmptyContent from 'src/components/empty-content';
+import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
-// export default function NotificationPopover() {
-//   const { enqueueSnackbar } = useSnackbar();
-//   const { t } = useTranslate();
-//   const popover = usePopover();
-//   const scrollContainerRef = useRef(null);
-//   const [markingRead, setMarkingRead] = useState(false);
-//   const [markingAllRead, setMarkingAllRead] = useState(false);
+// ----------------------------------------------------------------------
 
-//   // Memoize enabled to prevent unnecessary re-renders
-//   const isEnabled = useMemo(() => Boolean(popover.open), [popover.open]);
+export default function NotificationPopover() {
+  const { t } = useTranslation();
+  const popover = usePopover();
 
-//   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-//     useGetNotificationsInfinite(isEnabled, 5);
+  const {
+    notifications,
+    unreadCount,
+    loading,
+    initialLoaded,
+    fetchNotifications,
+    markAsRead,
+    markAllAsRead,
+    handleNotificationClick,
+    getNotificationTypeConfig,
+  } = useNotificationContext();
 
-//   // Flatten all pages into a single array
-//   const notifications = data?.pages?.flatMap((page) => page?.results || []) || [];
+  const handleOpen = (event) => {
+    popover.onOpen(event);
+    if (!initialLoaded) {
+      fetchNotifications();
+    }
+  };
 
-//   // Count unread notifications
-//   const unreadCount = notifications.filter((notif) => !notif.is_read).length;
+  const handleClickItem = (notification) => {
+    handleNotificationClick(notification);
+    popover.onClose();
+  };
 
-//   // Debug logging
-//   useEffect(() => {
-//     if (popover.open) {
-//       console.log('NotificationPopover Debug:', {
-//         hasNextPage,
-//         isFetchingNextPage,
-//         isLoading,
-//         notificationsCount: notifications.length,
-//         pagesCount: data?.pages?.length,
-//         lastPage: data?.pages?.[data.pages.length - 1],
-//       });
-//     }
-//   }, [popover.open, hasNextPage, isFetchingNextPage, isLoading, notifications.length, data]);
+  const handleSingleMarkRead = (event, notificationId) => {
+    event.stopPropagation();
+    markAsRead(notificationId);
+  };
 
-//   // Ref for the sentinel element
-//   const sentinelRef = useRef(null);
+  const renderContentList = () => {
+    if (loading && notifications.length === 0) {
+      return (
+        <Stack alignItems="center" justifyContent="center" sx={{ height: 260, p: 3 }}>
+          <CircularProgress size={32} thickness={4} />
+          <Typography variant="caption" sx={{ color: 'text.secondary', mt: 2 }}>
+            {t('common.loading', 'Loading notifications...')}
+          </Typography>
+        </Stack>
+      );
+    }
 
-//   // Infinite scroll handler using both IntersectionObserver and scroll event listener
-//   useEffect(() => {
-//     if (!hasNextPage || !popover.open || isLoading) {
-//       return;
-//     }
+    if (notifications.length === 0) {
+      return (
+        <EmptyContent
+          title={t('common.no_notifications', 'No notifications')}
+          description={t(
+            'common.no_notifications_desc',
+            "You have no notifications at this time."
+          )}
+          sx={{ py: 6, px: 2 }}
+        />
+      );
+    }
 
-//     const sentinel = sentinelRef.current;
-//     if (!sentinel) return;
+    return (
+      <List disablePadding>
+        {notifications.map((notification) => {
+          const notifId = notification.id || notification._id;
+          const isRead = Boolean(notification.isRead ?? notification.is_read);
+          const config = getNotificationTypeConfig(notification.type);
 
-//     const container = scrollContainerRef.current;
-//     if (!container) return;
+          return (
+            <NotificationItem
+              key={notifId}
+              notification={notification}
+              isRead={isRead}
+              config={config}
+              onClick={() => handleClickItem(notification)}
+              onMarkRead={(e) => handleSingleMarkRead(e, notifId)}
+            />
+          );
+        })}
+      </List>
+    );
+  };
 
-//     let observer = null;
-//     let scrollHandler = null;
-//     let isFetching = false;
+  return (
+    <>
+      <IconButton
+        color={popover.open ? 'primary' : 'default'}
+        onClick={handleOpen}
+        sx={{
+          width: 40,
+          height: 40,
+          transition: (theme) =>
+            theme.transitions.create(['background-color', 'transform'], {
+              duration: theme.transitions.duration.shorter,
+            }),
+          '&:hover': {
+            transform: 'scale(1.06)',
+          },
+          ...(popover.open && {
+            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
+          }),
+        }}
+        aria-label="Notifications"
+      >
+        <Badge
+          badgeContent={unreadCount}
+          color="error"
+          max={99}
+          invisible={unreadCount === 0}
+          sx={{
+            '& .MuiBadge-badge': {
+              fontWeight: 700,
+              fontSize: '0.72rem',
+              height: 18,
+              minWidth: 18,
+              px: 0.5,
+              boxShadow: (theme) => `0 0 0 2px ${theme.palette.background.paper}`,
+            },
+          }}
+        >
+          <Iconify
+            icon={unreadCount > 0 ? 'solar:bell-bing-bold-duotone' : 'solar:bell-bold-duotone'}
+            width={24}
+            sx={{
+              color: unreadCount > 0 ? 'primary.main' : 'text.secondary',
+            }}
+          />
+        </Badge>
+      </IconButton>
 
-//     const triggerFetch = () => {
-//       if (hasNextPage && !isFetchingNextPage && !isFetching) {
-//         isFetching = true;
-//         console.log('Triggering fetchNextPage', {
-//           hasNextPage,
-//           isFetchingNextPage,
-//           notificationsCount: notifications.length,
-//         });
-//         fetchNextPage().finally(() => {
-//           isFetching = false;
-//         });
-//       }
-//     };
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        sx={{
+          width: { xs: 340, sm: 400 },
+          p: 0,
+        }}
+      >
+        {/* Header */}
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ py: 2, px: 2.5 }}
+        >
+          <Box sx={{ flexGrow: 1 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+              {t('common.notifications', 'Notifications')}
+            </Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {unreadCount > 0
+                ? `${unreadCount} ${t('common.unread', 'unread')}`
+                : t('common.all_read', 'All caught up')}
+            </Typography>
+          </Box>
 
-//     // Method 1: IntersectionObserver (primary method)
-//     const setupIntersectionObserver = () => {
-//       try {
-//         // Use container as root since it's the scrollable element
-//         observer = new IntersectionObserver(
-//           (entries) => {
-//             entries.forEach((entry) => {
-//               if (entry.isIntersecting) {
-//                 triggerFetch();
-//               }
-//             });
-//           },
-//           {
-//             root: container,
-//             rootMargin: '100px', // Trigger 100px before reaching bottom
-//             threshold: [0, 0.1, 0.5, 1],
-//           }
-//         );
+          {unreadCount > 0 && (
+            <Tooltip title={t('common.mark_all_read', 'Mark all as read')} arrow>
+              <IconButton
+                color="primary"
+                size="small"
+                onClick={markAllAsRead}
+                sx={{
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                  '&:hover': {
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.16),
+                  },
+                }}
+              >
+                <Iconify icon="solar:check-read-bold-duotone" width={20} />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Stack>
 
-//         observer.observe(sentinel);
-//         console.log('IntersectionObserver set up');
-//       } catch (error) {
-//         console.warn('Failed to set up IntersectionObserver:', error);
-//       }
-//     };
+        <Divider sx={{ borderStyle: 'dashed' }} />
 
-//     // Method 2: Scroll event listener (reliable fallback)
-//     const setupScrollListener = () => {
-//       scrollHandler = () => {
-//         const { scrollTop, scrollHeight, clientHeight } = container;
-//         const distanceFromBottom = scrollHeight - scrollTop - clientHeight;
+        {/* Scrollable Container without Pagination */}
+        <Scrollbar
+          sx={{
+            height: { xs: 340, sm: 420 },
+            maxHeight: 420,
+          }}
+        >
+          {renderContentList()}
+        </Scrollbar>
+      </CustomPopover>
+    </>
+  );
+}
 
-//         // Trigger when within 150px of bottom
-//         if (distanceFromBottom < 150 && hasNextPage && !isFetchingNextPage && !isFetching) {
-//           triggerFetch();
-//         }
-//       };
+// ----------------------------------------------------------------------
 
-//       container.addEventListener('scroll', scrollHandler, { passive: true });
-//       console.log('Scroll listener set up');
-//     };
+function NotificationItem({ notification, isRead, config, onClick, onMarkRead }) {
+  const { t } = useTranslation();
 
-//     // Set up both methods for maximum reliability
-//     setupIntersectionObserver();
-//     setupScrollListener();
+  return (
+    <ListItemButton
+      disableRipple
+      onClick={onClick}
+      sx={{
+        py: 1.5,
+        px: 2.5,
+        alignItems: 'flex-start',
+        borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+        transition: (theme) =>
+          theme.transitions.create(['background-color'], {
+            duration: theme.transitions.duration.shorter,
+          }),
+        ...(!isRead && {
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.05),
+        }),
+        '&:hover': {
+          bgcolor: (theme) =>
+            !isRead
+              ? alpha(theme.palette.primary.main, 0.1)
+              : alpha(theme.palette.action.hover, 0.8),
+        },
+      }}
+    >
+      {/* Type Icon Avatar */}
+      <Avatar
+        sx={{
+          width: 40,
+          height: 40,
+          mr: 1.75,
+          flexShrink: 0,
+          color: config.color,
+          bgcolor: (theme) =>
+            alpha(
+              theme.palette[config.color.split('.')[0]]?.main || theme.palette.primary.main,
+              0.12
+            ),
+        }}
+      >
+        <Iconify icon={config.icon} width={22} />
+      </Avatar>
 
-//     return () => {
-//       if (observer) {
-//         observer.disconnect();
-//       }
-//       if (scrollHandler && container) {
-//         container.removeEventListener('scroll', scrollHandler);
-//       }
-//     };
-//   }, [
-//     fetchNextPage,
-//     hasNextPage,
-//     isFetchingNextPage,
-//     popover.open,
-//     isLoading,
-//     notifications.length,
-//   ]);
+      {/* Texts Content */}
+      <ListItemText
+        disableTypography
+        primary={
+          <Stack direction="row" alignItems="center" spacing={0.75} sx={{ mb: 0.5 }}>
+            <Typography
+              variant="subtitle2"
+              sx={{
+                fontWeight: isRead ? 600 : 700,
+                color: 'text.primary',
+                fontSize: '0.875rem',
+                lineHeight: 1.3,
+                flexGrow: 1,
+              }}
+            >
+              {notification.title}
+            </Typography>
 
-//   const handleMarkAsRead = useCallback(
-//     async (notificationId, event) => {
-//       // Prevent event bubbling
-//       if (event) {
-//         event.stopPropagation();
-//         event.preventDefault();
-//       }
+            {!isRead && (
+              <Box
+                sx={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  bgcolor: 'info.main',
+                  flexShrink: 0,
+                }}
+              />
+            )}
+          </Stack>
+        }
+        secondary={
+          <Stack spacing={0.5}>
+            {notification.message && (
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: '0.8125rem',
+                  lineHeight: 1.4,
+                  wordBreak: 'break-word',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                }}
+              >
+                {notification.message}
+              </Typography>
+            )}
 
-//       // Check if notification is already read
-//       const notification = notifications.find((notif) => notif.id === notificationId);
-//       if (notification?.is_read) {
-//         return; // Don't call API if already read
-//       }
+            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pt: 0.25 }}>
+              <Typography
+                variant="caption"
+                sx={{
+                  color: 'text.disabled',
+                  fontSize: '0.72rem',
+                }}
+              >
+                {fToNow(notification.createdAt)}
+              </Typography>
 
-//       if (markingRead) return;
+              {!isRead && (
+                <Tooltip title={t('common.mark_read', 'Mark as read')} arrow>
+                  <IconButton
+                    size="small"
+                    onClick={onMarkRead}
+                    sx={{
+                      p: 0.5,
+                      color: 'text.disabled',
+                      '&:hover': {
+                        color: 'primary.main',
+                        bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                      },
+                    }}
+                  >
+                    <Iconify icon="solar:check-circle-bold-duotone" width={18} />
+                  </IconButton>
+                </Tooltip>
+              )}
+            </Stack>
+          </Stack>
+        }
+      />
+    </ListItemButton>
+  );
+}
 
-//       setMarkingRead(true);
-//       try {
-//         await SystemApiEndpoints.markNotificationRead({ notif_id: notificationId });
-
-//         // Update the notification in the cache
-//         queryClient.setQueryData(['notifications-infinite', 5], (oldData) => {
-//           if (!oldData) return oldData;
-
-//           return {
-//             ...oldData,
-//             pages: oldData.pages.map((page) => ({
-//               ...page,
-//               results: page.results.map((notif) =>
-//                 notif.id === notificationId ? { ...notif, is_read: true } : notif
-//               ),
-//             })),
-//           };
-//         });
-
-//         enqueueSnackbar('Notification marked as read', { variant: 'success' });
-//       } catch (error) {
-//         console.error('Error marking notification as read:', error);
-//         enqueueSnackbar('Failed to mark notification as read', { variant: 'error' });
-//       } finally {
-//         setMarkingRead(false);
-//       }
-//     },
-//     [markingRead, queryClient, enqueueSnackbar, notifications]
-//   );
-
-//   const handleMarkAllAsRead = useCallback(async () => {
-//     if (markingAllRead) return;
-
-//     setMarkingAllRead(true);
-//     try {
-//       await SystemApiEndpoints.markAllNotificationsRead();
-
-//       // Update all notifications in the cache
-//       queryClient.setQueryData(['notifications-infinite', 5], (oldData) => {
-//         if (!oldData) return oldData;
-
-//         return {
-//           ...oldData,
-//           pages: oldData.pages.map((page) => ({
-//             ...page,
-//             results: page.results.map((notif) => ({ ...notif, is_read: true })),
-//           })),
-//         };
-//       });
-
-//       enqueueSnackbar('All notifications marked as read', { variant: 'success' });
-//     } catch (error) {
-//       console.error('Error marking all notifications as read:', error);
-//       enqueueSnackbar('Failed to mark all notifications as read', { variant: 'error' });
-//     } finally {
-//       setMarkingAllRead(false);
-//     }
-//   }, [markingAllRead, queryClient, enqueueSnackbar]);
-
-//   return (
-//     <>
-//       <IconButton
-//         component={m.button}
-//         whileTap="tap"
-//         whileHover="hover"
-//         variants={varHover(1.05)}
-//         onClick={popover.onOpen}
-//         sx={{
-//           width: 40,
-//           height: 40,
-//           background: (theme) => alpha(theme.palette.grey[500], 0.08),
-//           ...(popover.open && {
-//             background: (theme) =>
-//               `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 100%)`,
-//           }),
-//         }}
-//       >
-//         <Badge badgeContent={unreadCount} color="error">
-//           <Iconify icon="eva:bell-outline" width={24} height={24} />
-//         </Badge>
-//       </IconButton>
-
-//       <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 380, p: 0 }}>
-//         <Box sx={{ p: 2, pb: 1.5 }}>
-//           <Stack direction="row" justifyContent="space-between" alignItems="center">
-//             <Typography variant="h6">{t('common.notifications')}</Typography>
-//             {unreadCount > 0 && (
-//               <Button
-//                 size="small"
-//                 onClick={handleMarkAllAsRead}
-//                 disabled={markingAllRead}
-//                 sx={{ minWidth: 'auto', px: 1.5 }}
-//               >
-//                 {markingAllRead ? (
-//                   <CircularProgress size={16} />
-//                 ) : (
-//                   <Typography variant="caption">{t('common.mark_all_read')}</Typography>
-//                 )}
-//               </Button>
-//             )}
-//           </Stack>
-//         </Box>
-
-//         <Divider sx={{ borderStyle: 'dashed' }} />
-
-//         <Box>
-//           <Box
-//             sx={{
-//               maxHeight: 400,
-//               overflowY: 'auto',
-//             }}
-//             ref={scrollContainerRef}
-//           >
-//             {isLoading ? (
-//               <Box sx={{ p: 2, textAlign: 'center' }}>
-//                 <CircularProgress size={24} />
-//               </Box>
-//             ) : notifications.length === 0 ? (
-//               <Box sx={{ p: 3, textAlign: 'center' }}>
-//                 <Typography variant="body2" color="text.secondary">
-//                   No notifications
-//                 </Typography>
-//               </Box>
-//             ) : (
-//               <Stack
-//                 sx={{
-//                   p: 1,
-//                 }}
-//               >
-//                 {notifications.map((notification) => (
-//                   <MenuItem
-//                     key={notification.id}
-//                     sx={{
-//                       py: 1.5,
-//                       px: 2,
-//                       borderRadius: 1,
-//                       mb: 0.5,
-//                       backgroundColor: notification.is_read
-//                         ? 'transparent'
-//                         : (theme) => alpha(theme.palette.primary.main, 0.08),
-//                       '&:hover': {
-//                         backgroundColor: (theme) =>
-//                           notification.is_read
-//                             ? alpha(theme.palette.grey[500], 0.08)
-//                             : alpha(theme.palette.primary.main, 0.12),
-//                       },
-//                       cursor: 'default',
-//                       flexDirection: 'column',
-//                       alignItems: 'flex-start',
-//                       position: 'relative',
-//                       '&:not(:last-child)': {
-//                         borderBottom: '1px solid',
-//                         borderColor: 'divider',
-//                       },
-//                     }}
-//                   >
-//                     <Stack direction="row" justifyContent="space-between" width="100%" mb={0.5}>
-//                       <Typography
-//                         variant="subtitle1"
-//                         sx={{
-//                           fontWeight: notification.is_read ? 400 : 600,
-//                           color: notification.is_read ? 'text.primary' : 'text.primary',
-//                         }}
-//                       >
-//                         {notification.title}
-//                       </Typography>
-//                       {!notification.is_read && (
-//                         <Box
-//                           sx={{
-//                             width: 8,
-//                             height: 8,
-//                             borderRadius: '50%',
-//                             backgroundColor: 'primary.main',
-//                             ml: 1,
-//                           }}
-//                         />
-//                       )}
-//                     </Stack>
-//                     <Typography
-//                       variant="body2"
-//                       sx={{
-//                         // color: notification.is_read ? "text.secondary" : "text.primary",
-//                         mb: 0.5,
-//                         pr: notification.is_read ? 0 : 4, // Add padding for icon
-//                         whiteSpace: 'normal',
-//                         overflowWrap: 'break-word',
-//                         wordBreak: 'break-word',
-//                       }}
-//                     >
-//                       {notification.message}
-//                     </Typography>
-//                     <Stack
-//                       direction="row"
-//                       justifyContent="space-between"
-//                       alignItems="center"
-//                       width="100%"
-//                     >
-//                       <Typography variant="caption" color="text.disabled">
-//                         {dayjs(notification.created_at).fromNow()}
-//                       </Typography>
-//                       {!notification.is_read && (
-//                         <Tooltip title={t('common.mark_read')} placement="top">
-//                           <IconButton
-//                             size="small"
-//                             onClick={(e) => handleMarkAsRead(notification.id, e)}
-//                             sx={{
-//                               position: 'absolute',
-//                               right: 8,
-//                               top: '50%',
-//                               transform: 'translateY(-50%)',
-//                               color: 'text.secondary',
-//                               '& svg': {
-//                                 margin: '0 !important',
-//                               },
-
-//                               '&:hover': {
-//                                 color: 'primary.main',
-//                                 backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.08),
-//                               },
-//                             }}
-//                             aria-label="Mark as read"
-//                           >
-//                             <Iconify icon="eva:checkmark-circle-2-outline" width={20} height={20} />
-//                           </IconButton>
-//                         </Tooltip>
-//                       )}
-//                     </Stack>
-//                   </MenuItem>
-//                 ))}
-//                 {hasNextPage && (
-//                   <Box
-//                     ref={sentinelRef}
-//                     sx={{
-//                       p: 2,
-//                       textAlign: 'center',
-//                       minHeight: 40,
-//                       display: 'flex',
-//                       alignItems: 'center',
-//                       justifyContent: 'center',
-//                     }}
-//                     data-scroll-sentinel="true"
-//                   >
-//                     {isFetchingNextPage ? (
-//                       <CircularProgress size={20} />
-//                     ) : (
-//                       <Typography
-//                         variant="caption"
-//                         color="text.secondary"
-//                         sx={{ fontSize: '0.7rem' }}
-//                       >
-//                         Scroll for more
-//                       </Typography>
-//                     )}
-//                   </Box>
-//                 )}
-//               </Stack>
-//             )}
-//           </Box>
-//         </Box>
-//       </CustomPopover>
-//     </>
-//   );
-// }
+NotificationItem.propTypes = {
+  notification: PropTypes.shape({
+    _id: PropTypes.string,
+    id: PropTypes.string,
+    title: PropTypes.string,
+    message: PropTypes.string,
+    type: PropTypes.string,
+    isRead: PropTypes.bool,
+    is_read: PropTypes.bool,
+    createdAt: PropTypes.string,
+  }).isRequired,
+  isRead: PropTypes.bool.isRequired,
+  config: PropTypes.shape({
+    color: PropTypes.string,
+    icon: PropTypes.string,
+  }).isRequired,
+  onClick: PropTypes.func.isRequired,
+  onMarkRead: PropTypes.func.isRequired,
+};
