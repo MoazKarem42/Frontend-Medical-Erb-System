@@ -12,8 +12,12 @@ import Iconify from 'src/components/iconify';
 
 import useMedicalRecordCard from '../../hooks/use-medical-record-card';
 import MedicalRecordDropdownActions from '../../medical-record-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const MedicalRecordCard = ({ row, onEdit, onViewDetails, onDelete, onRestore }) => {
+  const { haveAccess } = usePermission('medicalRecords');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     id,
@@ -57,10 +61,10 @@ const MedicalRecordCard = ({ row, onEdit, onViewDetails, onDelete, onRestore }) 
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

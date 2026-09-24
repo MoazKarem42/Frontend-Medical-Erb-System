@@ -11,13 +11,24 @@ import PrescriptionApiEndpoints from 'src/services/prescription/api';
 import MedicalRecordApiEndpoints from 'src/services/medical-record/api';
 import { useGetAllPrescriptions } from 'src/services/prescription/queries';
 import { useGetAllMedicalRecords } from 'src/services/medical-record/queries';
+import { usePermission } from 'src/hooks/use-permission';
 
 export function usePatientDetails(id) {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
 
-  // Active Tab: 0 = Medical Records, 1 = Prescriptions
-  const [currentTab, setCurrentTab] = useState(0);
+  const { haveAccess: haveAccessMedicalRecords } = usePermission('medicalRecords');
+  const { haveAccess: haveAccessPrescriptions } = usePermission('prescriptions');
+  const { haveAccess: haveAccessInvoices } = usePermission('invoices');
+  const { haveAccess: haveAccessPayments } = usePermission('payments');
+
+  const canViewMedicalRecords = haveAccessMedicalRecords('view');
+  const canViewPrescriptions = haveAccessPrescriptions('view');
+  const canViewStatement = haveAccessInvoices('view') || haveAccessPayments('view');
+
+  // Active Tab: 0 = Medical Records, 1 = Prescriptions, 2 = Statement
+  const initialTab = canViewMedicalRecords ? 0 : canViewPrescriptions ? 1 : canViewStatement ? 2 : 0;
+  const [currentTab, setCurrentTab] = useState(initialTab);
 
   // Edit Patient Modal state
   const [openEditPatient, setOpenEditPatient] = useState(false);
@@ -48,7 +59,7 @@ export function usePatientDetails(id) {
   // 2. Fetch Medical Records
   const { isLoading: isLoadingRecords, data: recordsResponse } = useGetAllMedicalRecords(
     i18next.language,
-    Boolean(id),
+    Boolean(id) && canViewMedicalRecords,
     { patient: id, limit: 100 }
   );
 
@@ -62,7 +73,7 @@ export function usePatientDetails(id) {
   // 3. Fetch Prescriptions
   const { isLoading: isLoadingPrescriptions, data: prescriptionsResponse } = useGetAllPrescriptions(
     i18next.language,
-    Boolean(id),
+    Boolean(id) && canViewPrescriptions,
     { patient: id, limit: 100 }
   );
 
@@ -78,7 +89,7 @@ export function usePatientDetails(id) {
     isLoading: isLoadingStatement,
     data: statementResponse,
     error: statementError,
-  } = useGetPatientStatement(i18next.language, id, Boolean(id));
+  } = useGetPatientStatement(i18next.language, id, Boolean(id) && canViewStatement);
 
   const statementData = useMemo(() => {
     if (!statementResponse) return null;
@@ -231,6 +242,9 @@ export function usePatientDetails(id) {
     t,
     currentTab,
     setCurrentTab,
+    canViewMedicalRecords,
+    canViewPrescriptions,
+    canViewStatement,
     openEditPatient,
     setOpenEditPatient,
     // Patient Data

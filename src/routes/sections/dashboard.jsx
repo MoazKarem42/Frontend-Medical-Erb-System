@@ -69,12 +69,20 @@ export const dashboardRoutes = [
         path: 'clinics',
         children: [
           {
-            element: <ClinicListPage />,
+            element: (
+              <PrivateRoute feature="clinics" action="view">
+                <ClinicListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: 'settings',
-            element: <ClinicSettingsPage />,
+            element: (
+              <PrivateRoute feature="clinics" action={['viewSettings', 'view']}>
+                <ClinicSettingsPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -82,7 +90,11 @@ export const dashboardRoutes = [
         path: 'branches',
         children: [
           {
-            element: <BranchListPage />,
+            element: (
+              <PrivateRoute feature="branches" action="view">
+                <BranchListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
         ],
@@ -91,12 +103,20 @@ export const dashboardRoutes = [
         path: 'doctors',
         children: [
           {
-            element: <DoctorListPage />,
+            element: (
+              <PrivateRoute feature="doctors" action="view">
+                <DoctorListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <DoctorViewPage />,
+            element: (
+              <PrivateRoute feature="doctors" action={['viewDetails', 'view']}>
+                <DoctorViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -104,12 +124,20 @@ export const dashboardRoutes = [
         path: 'patients',
         children: [
           {
-            element: <PatientListPage />,
+            element: (
+              <PrivateRoute feature="patients" action="view">
+                <PatientListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PatientViewPage />,
+            element: (
+              <PrivateRoute feature="patients" action={['viewDetails', 'view']}>
+                <PatientViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -117,12 +145,20 @@ export const dashboardRoutes = [
         path: 'appointments',
         children: [
           {
-            element: <AppointmentListPage />,
+            element: (
+              <PrivateRoute feature="appointments" action="view">
+                <AppointmentListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <AppointmentViewPage />,
+            element: (
+              <PrivateRoute feature="appointments" action={['viewDetails', 'view']}>
+                <AppointmentViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -130,12 +166,20 @@ export const dashboardRoutes = [
         path: 'prescriptions',
         children: [
           {
-            element: <PrescriptionListPage />,
+            element: (
+              <PrivateRoute feature="prescriptions" action="view">
+                <PrescriptionListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PrescriptionViewPage />,
+            element: (
+              <PrivateRoute feature="prescriptions" action={['viewDetails', 'view']}>
+                <PrescriptionViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -143,12 +187,20 @@ export const dashboardRoutes = [
         path: 'medical-records',
         children: [
           {
-            element: <MedicalRecordListPage />,
+            element: (
+              <PrivateRoute feature="medicalRecords" action="view">
+                <MedicalRecordListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <MedicalRecordViewPage />,
+            element: (
+              <PrivateRoute feature="medicalRecords" action={['viewDetails', 'view']}>
+                <MedicalRecordViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -156,12 +208,20 @@ export const dashboardRoutes = [
         path: 'reminders',
         children: [
           {
-            element: <ReminderListPage />,
+            element: (
+              <PrivateRoute feature="reminders" action="view">
+                <ReminderListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: 'due',
-            element: <ReminderDuePage />,
+            element: (
+              <PrivateRoute feature="reminders" action={['viewDue', 'view']}>
+                <ReminderDuePage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -169,12 +229,20 @@ export const dashboardRoutes = [
         path: 'services',
         children: [
           {
-            element: <ServiceListPage />,
+            element: (
+              <PrivateRoute feature="services" action="view">
+                <ServiceListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <ServiceViewPage />,
+            element: (
+              <PrivateRoute feature="services" action={['viewDetails', 'view']}>
+                <ServiceViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -182,12 +250,20 @@ export const dashboardRoutes = [
         path: 'invoices',
         children: [
           {
-            element: <InvoiceListPage />,
+            element: (
+              <PrivateRoute feature="invoices" action="view">
+                <InvoiceListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <InvoiceViewPage />,
+            element: (
+              <PrivateRoute feature="invoices" action={['viewDetails', 'view']}>
+                <InvoiceViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -195,12 +271,20 @@ export const dashboardRoutes = [
         path: 'payments',
         children: [
           {
-            element: <PaymentListPage />,
+            element: (
+              <PrivateRoute feature="payments" action="view">
+                <PaymentListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <PaymentViewPage />,
+            element: (
+              <PrivateRoute feature="payments" action={['viewDetails', 'view']}>
+                <PaymentViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -208,12 +292,20 @@ export const dashboardRoutes = [
         path: 'expenses',
         children: [
           {
-            element: <ExpenseListPage />,
+            element: (
+              <PrivateRoute feature="expenses" action="view">
+                <ExpenseListPage />
+              </PrivateRoute>
+            ),
             index: true,
           },
           {
             path: ':id',
-            element: <ExpenseViewPage />,
+            element: (
+              <PrivateRoute feature="expenses" action={['viewDetails', 'view']}>
+                <ExpenseViewPage />
+              </PrivateRoute>
+            ),
           },
         ],
       },
@@ -222,9 +314,9 @@ export const dashboardRoutes = [
         children: [
           {
             element: (
-             
+              <PrivateRoute feature="users" action="view">
                 <UserListPage />
-            
+              </PrivateRoute>
             ),
             index: true,
           },

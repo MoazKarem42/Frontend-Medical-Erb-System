@@ -13,8 +13,12 @@ import TypesDropdown from '../../types-dropdown';
 import useAppointmentTableRow from '../../hooks/use-table-row';
 import StatusDropdownAction from '../../status-dropdown-action';
 import AppointmentDropdownActions from '../../appointment-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function AppointmentTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
+  const { haveAccess } = usePermission('appointments');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     formattedDate,
     timeRange,
@@ -40,7 +44,10 @@ export default function AppointmentTableRow({ row, selected, onEdit, onViewDetai
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Date & Time */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{

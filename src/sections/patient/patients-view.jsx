@@ -16,6 +16,7 @@ import FilterBtn from 'src/components/shared/filter-btn';
 import PageHeader from 'src/components/shared/page-header';
 import SearchField from 'src/components/shared/search-field';
 import { useSettingsContext } from 'src/components/settings';
+import { usePermission } from 'src/hooks/use-permission';
 
 import PatientsPopups from './patients-popup';
 import PatientsGridView from './view/patients-grid-view';
@@ -28,6 +29,7 @@ import PatientConfirmDialogs from './patient-confirm-dialog';
 export default function PatientsView() {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('patients');
   const {
     view,
     setView,
@@ -68,10 +70,12 @@ export default function PatientsView() {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('patients.new_patient')}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('patients.new_patient')}
+              </Button>
+            )}
           </>
         }
       />

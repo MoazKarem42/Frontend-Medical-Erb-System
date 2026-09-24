@@ -8,6 +8,8 @@ import IconButton from '@mui/material/IconButton';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
 
@@ -24,6 +26,18 @@ const PrescriptionDropdownActions = ({
 }) => {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
+  const { haveAccess } = usePermission('prescriptions');
+
+  const canViewDetails = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canViewPdf = haveAccess('view') || haveAccess('viewDetails');
+  const canDownloadPdf = haveAccess('view') || haveAccess('viewDetails');
+  const canWhatsApp = haveAccess('whatsapp');
+  const canDelete = haveAccess('delete');
+
+  if (!canViewDetails && !canEdit && !canViewPdf && !canDownloadPdf && !canWhatsApp && !canDelete) {
+    return null;
+  }
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -90,52 +104,64 @@ const PrescriptionDropdownActions = ({
           sx: { minWidth: 180 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('prescriptions.actions.view_details')}
-        </MenuItem>
+        {canViewDetails && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('prescriptions.actions.view_details')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('prescriptions.actions.edit')}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('prescriptions.actions.edit')}
+          </MenuItem>
+        )}
 
-        <MenuItem onClick={handleDownloadPdf}>
-          {t('prescriptions.actions.download_pdf')}
-        </MenuItem>
+        {canDownloadPdf && (
+          <MenuItem onClick={handleDownloadPdf}>
+            {t('prescriptions.actions.download_pdf')}
+          </MenuItem>
+        )}
 
-        <MenuItem onClick={handleViewPdf}>
-          {t('prescriptions.actions.view_pdf')}
-        </MenuItem>
+        {canViewPdf && (
+          <MenuItem onClick={handleViewPdf}>
+            {t('prescriptions.actions.view_pdf')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            if (onWhatsApp) onWhatsApp(row);
-          }}
-        >
-          {t('prescriptions.actions.send_whatsapp')}
-        </MenuItem>
+        {canWhatsApp && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              if (onWhatsApp) onWhatsApp(row);
+            }}
+          >
+            {t('prescriptions.actions.send_whatsapp')}
+          </MenuItem>
+        )}
 
-        <Divider sx={{ borderStyle: 'dashed' }} />
+        {canDelete && <Divider sx={{ borderStyle: 'dashed' }} />}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('prescriptions.actions.delete')}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('prescriptions.actions.delete')}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

@@ -11,6 +11,7 @@ import SearchField from '@/components/shared/search-field';
 import FilterBtn from 'src/components/shared/filter-btn';
 import { useSettingsContext } from 'src/components/settings';
 import { useTranslate } from 'src/locales';
+import { usePermission } from 'src/hooks/use-permission';
 
 import UsersGridView from './view/users-grid-view';
 import UsersListView from './view/users-list-view';
@@ -23,6 +24,7 @@ import { useUsersView } from './hooks/use-users-view';
 export default function UsersView() {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('users');
   const {
     view,
     setView,
@@ -53,12 +55,12 @@ export default function UsersView() {
           <>
             <ViewToggle view={view} setView={setView} />
 
-         
+            {haveAccess('create') && (
               <Button variant="contained" onClick={() => openModal('create')}>
                 <Iconify icon="line-md:plus" width={13} />
                 {t('users.new_user')}
               </Button>
-      
+            )}
           </>
         }
       />

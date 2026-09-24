@@ -12,8 +12,12 @@ import Iconify from 'src/components/iconify';
 
 import usePrescriptionCard from '../../hooks/use-prescription-card';
 import PrescriptionDropdownActions from '../../prescription-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const PrescriptionCard = ({ row, onEdit, onViewDetails, onDelete, onWhatsApp }) => {
+  const { haveAccess } = usePermission('prescriptions');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     id,
     formattedDate,
@@ -49,10 +53,10 @@ const PrescriptionCard = ({ row, onEdit, onViewDetails, onDelete, onWhatsApp }) 
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

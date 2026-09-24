@@ -10,6 +10,7 @@ import Status from 'src/components/status/Status';
 import { mainCardStyle } from 'src/shared';
 import UseDropdownActions from '../../user-dropdown-actions';
 import useUserCard from '../../hooks/use-user-card';
+import { usePermission } from 'src/hooks/use-permission';
 
 const UserCard = ({
   row,
@@ -20,6 +21,9 @@ const UserCard = ({
   onDelete,
   onReactivate,
 }) => {
+  const { haveAccess } = usePermission('users');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     name,
     email,
@@ -38,10 +42,10 @@ const UserCard = ({
     <Box onContextMenu={handleContextMenu} sx={mainCardStyle} p={2}>
       <Stack direction="row" justifyContent="space-between" spacing={2}>
         <Stack
-          onClick={() => onViewDetails(row)}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
           direction="row"
           spacing={1}
-          sx={{ flex: 1, cursor: 'pointer', alignItems: 'center' }}
+          sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', alignItems: 'center' }}
         >
           <Avatar sx={{ width: { xs: 38, md: 48 }, height: { xs: 38, md: 48 } }} src={avatar} />
           <Box>

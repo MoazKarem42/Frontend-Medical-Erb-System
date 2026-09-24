@@ -8,8 +8,12 @@ import Chip from '@mui/material/Chip';
 import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import BranchDropdownActions from '../../branch-dropdown-actions';
 import useBranchTableRow from '../../hooks/use-table-row';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function BranchTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
+  const { haveAccess } = usePermission('branches');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -31,7 +35,10 @@ export default function BranchTableRow({ row, selected, onEdit, onViewDetails, o
     <>
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
-        <TableCell sx={{ cursor: 'pointer', fontWeight: 600 }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default', fontWeight: 600 }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           {name || '~'}
         </TableCell>
         <TableCell>{clinicName || '~'}</TableCell>

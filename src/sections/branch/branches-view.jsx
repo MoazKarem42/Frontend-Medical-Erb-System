@@ -12,6 +12,7 @@ import { useSettingsContext } from 'src/components/settings';
 import FilterBtn from 'src/components/shared/filter-btn';
 import ViewToggle from 'src/components/view-toggle';
 import { useTranslate } from 'src/locales';
+import { usePermission } from 'src/hooks/use-permission';
 
 import BranchConfirmDialogs from './branch-confirm-dialog';
 import BranchesPopups from './branches-popup';
@@ -24,6 +25,7 @@ import BranchesListView from './view/branches-list-view';
 export default function BranchesView() {
   const { t } = useTranslate();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('branches');
   const {
     view,
     setView,
@@ -52,10 +54,12 @@ export default function BranchesView() {
           <>
             <ViewToggle view={view} setView={setView} />
 
-            <Button variant="contained" onClick={() => openModal('create')}>
-              <Iconify icon="line-md:plus" width={13} />
-              {t('branches.new_branch')}
-            </Button>
+            {haveAccess('create') && (
+              <Button variant="contained" onClick={() => openModal('create')}>
+                <Iconify icon="line-md:plus" width={13} />
+                {t('branches.new_branch')}
+              </Button>
+            )}
           </>
         }
       />

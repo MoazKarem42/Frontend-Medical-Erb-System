@@ -13,12 +13,15 @@ import AppointmentApiEndpoints from 'src/services/appointment/api';
 
 import Status from 'src/components/status/Status';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function TypesDropdown({ row, onSuccess }) {
   const { t } = useTranslate();
   const { enqueueSnackbar } = useSnackbar();
   const popover = usePopover();
   const [loading, setLoading] = useState(false);
+  const { haveAccess } = usePermission('appointments');
+  const canEdit = haveAccess('edit');
 
   const currentType = row?.type || 'consultation';
 
@@ -64,6 +67,17 @@ export default function TypesDropdown({ row, onSuccess }) {
       setLoading(false);
     }
   };
+
+  if (!canEdit) {
+    return (
+      <Box sx={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Status
+          status={currentType}
+          statusLabel={t(`appointments.type.${currentType}`) || currentType}
+        />
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ display: 'inline-flex', alignItems: 'center', position: 'relative' }}>

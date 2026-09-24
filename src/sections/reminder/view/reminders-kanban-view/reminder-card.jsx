@@ -18,6 +18,7 @@ import Iconify from 'src/components/iconify';
 import { getTypeColor, reminderCardStyle } from '../../styles';
 import ReminderDropdownActions from '../../reminder-dropdown-actions';
 import { useReminderCard } from '../../hooks/use-reminder-card';
+import { usePermission } from 'src/hooks/use-permission';
 
 // ----------------------------------------------------------------------
 
@@ -33,6 +34,10 @@ export default function ReminderCard({
 }) {
   const { t } = useTranslate();
   const theme = useTheme();
+
+  const { haveAccess } = usePermission('reminders');
+  const canViewDetails = haveAccess('viewDetails');
+  const canSendWhatsApp = haveAccess('whatsapp');
 
   const {
     patientName,
@@ -77,10 +82,12 @@ export default function ReminderCard({
                 noWrap
                 sx={{
                   fontWeight: 700,
-                  cursor: 'pointer',
-                  '&:hover': { color: 'primary.main' },
+                  ...(canViewDetails && {
+                    cursor: 'pointer',
+                    '&:hover': { color: 'primary.main' },
+                  }),
                 }}
-                onClick={handleViewDetails}
+                onClick={canViewDetails ? handleViewDetails : undefined}
               >
                 {patientName}
               </Typography>
@@ -201,20 +208,22 @@ export default function ReminderCard({
               </Tooltip>
             )}
 
-            <Tooltip title={t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}>
-              <IconButton
-                size="small"
-                onClick={handleWhatsApp}
-                sx={{
-                  color: 'success.main',
-                  bgcolor: 'success.light',
-                  p: 0.5,
-                  '&:hover': { bgcolor: 'success.light' },
-                }}
-              >
-                <Iconify icon="logos:whatsapp-icon" width={16} />
-              </IconButton>
-            </Tooltip>
+            {canSendWhatsApp && (
+              <Tooltip title={t('reminders.actions.send_whatsapp') || 'Send WhatsApp'}>
+                <IconButton
+                  size="small"
+                  onClick={handleWhatsApp}
+                  sx={{
+                    color: 'success.main',
+                    bgcolor: 'success.light',
+                    p: 0.5,
+                    '&:hover': { bgcolor: 'success.light' },
+                  }}
+                >
+                  <Iconify icon="logos:whatsapp-icon" width={16} />
+                </IconButton>
+              </Tooltip>
+            )}
           </Stack>
         </Stack>
       </Stack>

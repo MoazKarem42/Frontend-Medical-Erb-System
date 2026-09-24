@@ -7,9 +7,9 @@ import Typography from '@mui/material/Typography';
 // from components
 import Iconify from 'src/components/iconify';
 import Status from 'src/components/status/Status';
-import { mainCardStyle } from 'src/shared';
 import ClinicDropdownActions from '../../clinic-dropdown-actions';
 import useClinicCard from '../../hooks/use-clinic-card';
+import { usePermission } from 'src/hooks/use-permission';
 
 const ClinicCard = ({
   row,
@@ -19,6 +19,9 @@ const ClinicCard = ({
   onDelete,
   onReactivate,
 }) => {
+  const { haveAccess } = usePermission('clinics');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     name,
     email,
@@ -38,10 +41,10 @@ const ClinicCard = ({
     <Box onContextMenu={handleContextMenu} sx={mainCardStyle} p={2}>
       <Stack direction="row" justifyContent="space-between" spacing={2}>
         <Stack
-          onClick={() => onViewDetails(row)}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
           direction="row"
           spacing={1.5}
-          sx={{ flex: 1, cursor: 'pointer', alignItems: 'center' }}
+          sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', alignItems: 'center' }}
         >
           <Avatar
             sx={{ width: { xs: 38, md: 48 }, height: { xs: 38, md: 48 }, borderRadius: 1 }}

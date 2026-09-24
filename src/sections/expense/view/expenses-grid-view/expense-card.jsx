@@ -13,11 +13,14 @@ import Iconify from 'src/components/iconify';
 import { expenseCardStyle } from '../../styles';
 import useExpenseCard from '../../hooks/use-expense-card';
 import ExpenseDropdownActions from '../../expense-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 // ----------------------------------------------------------------------
 
 const ExpenseCard = ({ row, onEdit, onViewDetails, onDelete }) => {
   const theme = useTheme();
+  const { haveAccess } = usePermission('expenses');
+  const canViewDetails = haveAccess('viewDetails');
 
   const {
     t,
@@ -97,9 +100,14 @@ const ExpenseCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        cursor: 'pointer',
+        cursor: canViewDetails ? 'pointer' : 'default',
       }}
-      onClick={() => onViewDetails(row)}
+      onClick={(e) => {
+        if (!canViewDetails || e.target.closest('[data-action="dropdown"]') || e.target.closest('.MuiIconButton-root')) {
+          return;
+        }
+        onViewDetails(row);
+      }}
     >
       <Box>
         {/* Header Section */}

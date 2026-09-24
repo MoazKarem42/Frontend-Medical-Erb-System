@@ -3,6 +3,7 @@ import CustomPopover from 'src/components/custom-popover';
 import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
+import { usePermission } from 'src/hooks/use-permission';
 
 const BranchDropdownActions = ({
   row,
@@ -15,6 +16,15 @@ const BranchDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('branches');
+
+  const canViewDetails = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+
+  const hasAnyAction = canViewDetails || canEdit || canDelete;
+
+  if (!hasAnyAction) return null;
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -44,33 +54,39 @@ const BranchDropdownActions = ({
           sx: { minWidth: 140 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('branches.actions.view_details')}
-        </MenuItem>
+        {canViewDetails && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('branches.actions.view_details')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('branches.actions.edit')}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('branches.actions.edit')}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('branches.actions.delete')}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('branches.actions.delete')}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

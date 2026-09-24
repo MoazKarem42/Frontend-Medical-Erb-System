@@ -6,7 +6,8 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 
 import { useTranslate } from 'src/locales';
-import { useAuthContext } from 'src/auth/hooks';
+
+import { usePermission } from '@/hooks/use-permission';
 
 import Iconify from 'src/components/iconify';
 import ViewToggle from 'src/components/view-toggle';
@@ -23,11 +24,10 @@ import PaymentConfirmDialogs from './payment-confirm-dialog';
 
 export default function PaymentsView({ paymentData = null }) {
   const { t } = useTranslate();
-  const { user } = useAuthContext();
   const settings = useSettingsContext();
+  const { haveAccess } = usePermission('payments');
 
-  const userRole = user?.data?.role ? String(user?.data?.role).toLowerCase() : '';
-  const canCreate = !userRole || ['admin', 'receptionist', 'accountant'].includes(userRole);
+  const canCreate = haveAccess('create');
 
   const {
     view,

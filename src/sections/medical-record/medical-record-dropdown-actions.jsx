@@ -6,6 +6,8 @@ import IconButton from '@mui/material/IconButton';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
 
@@ -21,9 +23,21 @@ const MedicalRecordDropdownActions = ({
   onRestore,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('medicalRecords');
+
+  const canViewDetails = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canRestore = haveAccess('restore');
+  const canDelete = haveAccess('delete');
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
   const isDeleted = Boolean(row.isDeleted);
+
+  const canActionDeleteOrRestore = isDeleted ? canRestore : canDelete;
+
+  if (!canViewDetails && !canEdit && !canActionDeleteOrRestore) {
+    return null;
+  }
 
   return (
     <>
@@ -51,45 +65,51 @@ const MedicalRecordDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('medical_records.actions.view_details')}
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('medical_records.actions.edit')}
-        </MenuItem>
-
-        {isDeleted ? (
+        {canViewDetails && (
           <MenuItem
             onClick={() => {
               handleClose();
-              if (onRestore) onRestore(row);
+              onViewDetails(row);
             }}
-            sx={{ color: 'info.main' }}
           >
-            {t('medical_records.actions.restore')}
-          </MenuItem>
-        ) : (
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              onDelete(row);
-            }}
-            sx={{ color: 'error.main' }}
-          >
-            {t('medical_records.actions.delete')}
+            {t('medical_records.actions.view_details')}
           </MenuItem>
         )}
+
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('medical_records.actions.edit')}
+          </MenuItem>
+        )}
+
+        {isDeleted
+          ? canRestore && (
+              <MenuItem
+                onClick={() => {
+                  handleClose();
+                  if (onRestore) onRestore(row);
+                }}
+                sx={{ color: 'info.main' }}
+              >
+                {t('medical_records.actions.restore')}
+              </MenuItem>
+            )
+          : canDelete && (
+              <MenuItem
+                onClick={() => {
+                  handleClose();
+                  onDelete(row);
+                }}
+                sx={{ color: 'error.main' }}
+              >
+                {t('medical_records.actions.delete')}
+              </MenuItem>
+            )}
       </CustomPopover>
     </>
   );

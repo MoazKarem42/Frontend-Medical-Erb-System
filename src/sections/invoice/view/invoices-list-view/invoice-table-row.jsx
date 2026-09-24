@@ -12,6 +12,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import useInvoiceTableRow from '../../hooks/use-table-row';
 import InvoiceDropdownActions from '../../invoice-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function InvoiceTableRow({
   row,
@@ -20,6 +21,9 @@ export default function InvoiceTableRow({
   onViewDetails,
   onDelete,
 }) {
+  const { haveAccess } = usePermission('invoices');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     invoiceNumber,
@@ -66,7 +70,10 @@ export default function InvoiceTableRow({
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Invoice # & Date */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{
@@ -91,7 +98,10 @@ export default function InvoiceTableRow({
         </TableCell>
 
         {/* Patient */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

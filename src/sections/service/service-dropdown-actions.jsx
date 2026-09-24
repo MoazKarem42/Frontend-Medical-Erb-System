@@ -6,6 +6,8 @@ import IconButton from '@mui/material/IconButton';
 import { useTranslate } from 'src/locales';
 import { mainCardStyle } from 'src/shared';
 
+import { usePermission } from '@/hooks/use-permission';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover from 'src/components/custom-popover';
 
@@ -20,6 +22,15 @@ const ServiceDropdownActions = ({
   onDelete,
 }) => {
   const { t } = useTranslate();
+  const { haveAccess } = usePermission('services');
+
+  const canView = haveAccess('viewDetails');
+  const canEdit = haveAccess('edit');
+  const canDelete = haveAccess('delete');
+
+  if (!canView && !canEdit && !canDelete) {
+    return null;
+  }
 
   const open = Boolean(anchorEl) || Boolean(mousePos);
 
@@ -49,33 +60,39 @@ const ServiceDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('services.actions.view_details') || 'View Details'}
-        </MenuItem>
+        {canView && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('services.actions.view_details') || 'View Details'}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onEdit(row);
-          }}
-        >
-          {t('services.actions.edit') || 'Edit'}
-        </MenuItem>
+        {canEdit && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onEdit(row);
+            }}
+          >
+            {t('services.actions.edit') || 'Edit'}
+          </MenuItem>
+        )}
 
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onDelete(row);
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          {t('services.actions.delete') || 'Delete'}
-        </MenuItem>
+        {canDelete && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onDelete(row);
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            {t('services.actions.delete') || 'Delete'}
+          </MenuItem>
+        )}
       </CustomPopover>
     </>
   );

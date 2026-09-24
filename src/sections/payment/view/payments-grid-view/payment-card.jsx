@@ -12,8 +12,12 @@ import Iconify from 'src/components/iconify';
 import { paymentCardStyle } from '../../styles';
 import usePaymentCard from '../../hooks/use-payment-card';
 import PaymentDropdownActions from '../../payment-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const PaymentCard = ({ row, onEdit, onViewDetails, onDelete }) => {
+  const { haveAccess } = usePermission('payments');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     paymentRef,
@@ -61,10 +65,10 @@ const PaymentCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

@@ -13,8 +13,12 @@ import TypesDropdown from '../../types-dropdown';
 import StatusDropdownAction from '../../status-dropdown-action';
 import useAppointmentCard from '../../hooks/use-appointment-card';
 import AppointmentDropdownActions from '../../appointment-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const AppointmentCard = ({ row, onEdit, onViewDetails, onDelete }) => {
+  const { haveAccess } = usePermission('appointments');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     formattedDate,
     timeRange,
@@ -50,10 +54,10 @@ const AppointmentCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}
