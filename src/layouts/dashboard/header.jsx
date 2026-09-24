@@ -1,26 +1,27 @@
-import PropTypes from 'prop-types';
 import * as React from 'react';
+import PropTypes from 'prop-types';
 
-import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
-import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+
+import { bgBlur } from 'src/theme/css';
 
 import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import { bgBlur } from 'src/theme/css';
-import AccountPopover from '../common/account-popover';
+import LanguageSwitcher from 'src/components/shared/LanguageSwitcher';
+
 import { createHeaderStyles } from '../config-layout';
-import LanguageSwitcher from '@/components/shared/LanguageSwitcher';
+import AccountPopover from '../common/account-popover';
+import NotificationPopover from '../common/notification-popover';
 
 // ----------------------------------------------------------------------
 
 function Header({ onOpenNav }) {
   const theme = useTheme();
-  const settings = useSettingsContext();
   const headerStyles = createHeaderStyles(theme);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -29,7 +30,6 @@ function Header({ onOpenNav }) {
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
-  const handleProfileMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleMobileMenuClose = () => setMobileMoreAnchorEl(null);
   const handleMenuClose = () => {
     setAnchorEl(null);
@@ -97,7 +97,11 @@ function Header({ onOpenNav }) {
 
           <headerStyles.LogoBlock>
             <headerStyles.LogoImage />
-            <headerStyles.LogoText>MedFlow</headerStyles.LogoText>
+            <headerStyles.LogoText 
+            sx={{
+                display: { xs: 'none', sm: 'block' }
+              }}
+            >MedFlow</headerStyles.LogoText>
           </headerStyles.LogoBlock>
 
           <Box sx={{ flexGrow: 1 }} />
@@ -105,11 +109,15 @@ function Header({ onOpenNav }) {
           <Box gap={1} sx={{ display: { xs: 'none', md: 'flex' } }} alignItems="center">
             <LanguageSwitcher />
 
+            <NotificationPopover />
+
             <AccountPopover />
           </Box>
 
           <Box sx={{ display: { xs: 'flex', md: 'none' } }} alignItems="center" gap={1}>
             <LanguageSwitcher />
+
+            <NotificationPopover />
 
             <AccountPopover />
             <IconButton
