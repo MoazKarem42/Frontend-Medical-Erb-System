@@ -12,8 +12,12 @@ import Iconify from 'src/components/iconify';
 import { invoiceCardStyle } from '../../styles';
 import useInvoiceCard from '../../hooks/use-invoice-card';
 import InvoiceDropdownActions from '../../invoice-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const InvoiceCard = ({ row, onEdit, onViewDetails, onDelete }) => {
+  const { haveAccess } = usePermission('invoices');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     invoiceNumber,
@@ -71,10 +75,10 @@ const InvoiceCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

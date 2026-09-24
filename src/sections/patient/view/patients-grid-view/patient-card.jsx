@@ -9,11 +9,14 @@ import Typography from '@mui/material/Typography';
 import { mainCardStyle } from 'src/shared';
 
 import Iconify from 'src/components/iconify';
-
 import usePatientCard from '../../hooks/use-patient-card';
 import PatientDropdownActions from '../../patient-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const PatientCard = ({ row, onEdit, onViewDetails, onDelete }) => {
+  const { haveAccess } = usePermission('patients');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -37,6 +40,7 @@ const PatientCard = ({ row, onEdit, onViewDetails, onDelete }) => {
       onContextMenu={handleContextMenu}
       onClick={(e) => {
         if (
+          !canViewDetails ||
           e.target.closest('[data-action="dropdown"]') ||
           e.target.closest('.MuiIconButton-root')
         ) {
@@ -50,12 +54,14 @@ const PatientCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        cursor: 'pointer',
+        cursor: canViewDetails ? 'pointer' : 'default',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-        '&:hover': {
-          transform: 'translateY(-2px)',
-          boxShadow: (theme) => theme.customShadows.z8,
-        },
+        ...(canViewDetails && {
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: (theme) => theme.customShadows.z8,
+          },
+        }),
       }}
       p={2}
     >

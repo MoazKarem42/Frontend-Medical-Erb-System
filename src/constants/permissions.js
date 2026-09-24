@@ -122,7 +122,6 @@ export const permissions = {
       reactivate: 'can_reactivate_user',
     },
     clinics: {
-      view: 'can_view_clinic_settings',
       viewDetails: 'can_view_clinic_details',
       viewSettings: 'can_view_clinic_settings',
       editSettings: 'can_update_clinic_settings',
@@ -230,10 +229,7 @@ export const permissions = {
   },
 
   doctor: {
-    clinics: {
-      view: 'can_view_clinics',
-      viewDetails: 'can_view_clinic_details',
-    },
+    clinics: {},
     branches: {
       view: 'can_view_branches',
       viewDetails: 'can_view_branch_details',
@@ -301,10 +297,7 @@ export const permissions = {
   },
 
   receptionist: {
-    clinics: {
-      view: 'can_view_clinics',
-      viewDetails: 'can_view_clinic_details',
-    },
+    clinics: {},
     branches: {
       view: 'can_view_branches',
       viewDetails: 'can_view_branch_details',
@@ -392,10 +385,7 @@ export const permissions = {
   },
 
   accountant: {
-    clinics: {
-      view: 'can_view_clinics',
-      viewDetails: 'can_view_clinic_details',
-    },
+    clinics: {},
     branches: {
       view: 'can_view_branches',
       viewDetails: 'can_view_branch_details',
@@ -475,10 +465,7 @@ export const permissions = {
   },
 
   nurse: {
-    clinics: {
-      view: 'can_view_clinics',
-      viewDetails: 'can_view_clinic_details',
-    },
+    clinics: {},
     branches: {
       view: 'can_view_branches',
       viewDetails: 'can_view_branch_details',

@@ -7,7 +7,9 @@ import TextField from '@mui/material/TextField';
 import PropTypes from 'prop-types';
 import { useMemo, useRef, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { usePermission } from 'src/hooks/use-permission';
 import { LabelStyles } from './styles';
+import { CROSS_FEATURE_MAP } from './rhf-select';
 
 export default function RHFAutocomplete({
   name,
@@ -26,11 +28,26 @@ export default function RHFAutocomplete({
   size = 'medium',
   required = false,
   filterOptions,
+  targetFeature,
+  feature,
+  requiredPermission,
   ...other
 }) {
   const { control } = useFormContext();
   const [localSearchTerm, setLocalSearchTerm] = useState('');
   const autocompleteRef = useRef();
+
+  const resolvedFeature = targetFeature || feature || CROSS_FEATURE_MAP[name];
+  const { haveAccess, isSuperAdmin } = usePermission(resolvedFeature || 'users');
+
+  const hasPermission = useMemo(() => {
+    if (!resolvedFeature) return true;
+    if (isSuperAdmin) return true;
+    const req = requiredPermission || (resolvedFeature === 'clinics' ? ['view', 'viewSettings'] : 'view');
+    return haveAccess(req);
+  }, [resolvedFeature, isSuperAdmin, requiredPermission, haveAccess]);
+
+  const isDisabled = Boolean(other.disabled || !hasPermission);
 
   const effectiveSearchTerm = searchFromApi ? externalSearchTerm : localSearchTerm;
 
@@ -91,6 +108,7 @@ export default function RHFAutocomplete({
         return (
           <Autocomplete
             {...field}
+            disabled={isDisabled}
             freeSolo={freeSolo}
             multiple={multiple}
             options={filteredOptions}
@@ -114,6 +132,7 @@ export default function RHFAutocomplete({
             renderInput={(params) => (
               <TextField
                 {...params}
+                disabled={isDisabled}
                 label={label}
                 placeholder={placeholder}
                 error={!!error}
@@ -213,4 +232,7 @@ RHFAutocomplete.propTypes = {
   hasMore: PropTypes.bool,
   size: PropTypes.oneOf(['small', 'medium']),
   required: PropTypes.bool,
+  targetFeature: PropTypes.string,
+  feature: PropTypes.string,
+  requiredPermission: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
 };

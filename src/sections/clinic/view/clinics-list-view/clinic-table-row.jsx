@@ -9,6 +9,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import Status from 'src/components/status/Status';
 import ClinicDropdownActions from '../../clinic-dropdown-actions';
 import useClinicTableRow from '../../hooks/use-table-row';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function ClinicTableRow({
   row,
@@ -19,6 +20,9 @@ export default function ClinicTableRow({
   onDelete,
   onReactivate,
 }) {
+  const { haveAccess } = usePermission('clinics');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -41,8 +45,8 @@ export default function ClinicTableRow({
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         <TableCell
-          sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
-          onClick={() => onViewDetails(row)}
+          sx={{ display: 'flex', alignItems: 'center', cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
         >
           <Avatar alt={name} src={logo} sx={{ mr: 2, borderRadius: 1 }}>
             {name?.charAt(0)?.toUpperCase()}

@@ -11,8 +11,12 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 import useDoctorTableRow from '../../hooks/use-table-row';
 import DoctorDropdownActions from '../../doctor-dropdown-actions';
 import { bgcolor } from '@mui/system';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function DoctorTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
+  const { haveAccess } = usePermission('doctors');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -37,7 +41,10 @@ export default function DoctorTableRow({ row, selected, onEdit, onViewDetails, o
     <>
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
-        <TableCell sx={{ cursor: 'pointer', fontWeight: 600 }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default', fontWeight: 600 }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           {name || '~'}
         </TableCell>
         <TableCell>

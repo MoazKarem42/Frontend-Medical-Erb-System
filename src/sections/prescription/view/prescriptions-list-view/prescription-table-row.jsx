@@ -12,6 +12,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import usePrescriptionTableRow from '../../hooks/use-table-row';
 import PrescriptionDropdownActions from '../../prescription-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function PrescriptionTableRow({
   row,
@@ -21,6 +22,9 @@ export default function PrescriptionTableRow({
   onDelete,
   onWhatsApp,
 }) {
+  const { haveAccess } = usePermission('prescriptions');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     id,
     formattedDate,
@@ -47,7 +51,10 @@ export default function PrescriptionTableRow({
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Date & Ref */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{

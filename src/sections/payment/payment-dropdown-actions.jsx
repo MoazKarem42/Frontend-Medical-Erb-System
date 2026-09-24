@@ -61,14 +61,16 @@ const PaymentDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('payments.actions.view_details') || 'View Details'}
-        </MenuItem>
+        {canView && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('payments.actions.view_details') || 'View Details'}
+          </MenuItem>
+        )}
 
         {canEdit && (
           <MenuItem

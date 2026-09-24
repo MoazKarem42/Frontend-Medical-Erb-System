@@ -7,6 +7,7 @@ import Iconify from 'src/components/iconify';
 import { mainCardStyle } from 'src/shared';
 import BranchDropdownActions from '../../branch-dropdown-actions';
 import useBranchCard from '../../hooks/use-branch-card';
+import { usePermission } from 'src/hooks/use-permission';
 
 const BranchCard = ({
   row,
@@ -14,6 +15,9 @@ const BranchCard = ({
   onViewDetails,
   onDelete,
 }) => {
+  const { haveAccess } = usePermission('branches');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -34,10 +38,10 @@ const BranchCard = ({
     <Box onContextMenu={handleContextMenu} sx={mainCardStyle} p={2}>
       <Stack direction="row" justifyContent="space-between" spacing={2}>
         <Stack
-          onClick={() => onViewDetails(row)}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
           direction="row"
           spacing={1.5}
-          sx={{ flex: 1, cursor: 'pointer', alignItems: 'center' }}
+          sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', alignItems: 'center' }}
         >
           <Box
             sx={{

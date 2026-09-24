@@ -12,6 +12,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import useMedicalRecordTableRow from '../../hooks/use-table-row';
 import MedicalRecordDropdownActions from '../../medical-record-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function MedicalRecordTableRow({
   row,
@@ -21,6 +22,9 @@ export default function MedicalRecordTableRow({
   onDelete,
   onRestore,
 }) {
+  const { haveAccess } = usePermission('medicalRecords');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     id,
@@ -61,7 +65,10 @@ export default function MedicalRecordTableRow({
       
 
         {/* Patient */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               src={typeof patientPhoto === 'string' ? patientPhoto : undefined}

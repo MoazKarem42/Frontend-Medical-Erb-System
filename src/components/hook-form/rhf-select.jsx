@@ -14,10 +14,90 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { LabelStyles, MainSelect } from './styles';
 import { useTranslation } from 'react-i18next';
+import { usePermission } from 'src/hooks/use-permission';
 
 // ----------------------------------------------------------------------
 
+export const CROSS_FEATURE_MAP = {
+  branch: 'branches',
+  branchId: 'branches',
+  branch_id: 'branches',
+  branches: 'branches',
+  branchIds: 'branches',
+  branch_ids: 'branches',
 
+  doctor: 'doctors',
+  doctorId: 'doctors',
+  doctor_id: 'doctors',
+  doctors: 'doctors',
+  doctorIds: 'doctors',
+  doctor_ids: 'doctors',
+
+  patient: 'patients',
+  patientId: 'patients',
+  patient_id: 'patients',
+  patients: 'patients',
+  patientIds: 'patients',
+  patient_ids: 'patients',
+
+  clinic: 'clinics',
+  clinicId: 'clinics',
+  clinic_id: 'clinics',
+  clinics: 'clinics',
+  clinicIds: 'clinics',
+  clinic_ids: 'clinics',
+
+  service: 'services',
+  serviceId: 'services',
+  service_id: 'services',
+  services: 'services',
+  serviceIds: 'services',
+  service_ids: 'services',
+
+  appointment: 'appointments',
+  appointmentId: 'appointments',
+  appointment_id: 'appointments',
+  appointments: 'appointments',
+  appointmentIds: 'appointments',
+  appointment_ids: 'appointments',
+
+  prescription: 'prescriptions',
+  prescriptionId: 'prescriptions',
+  prescription_id: 'prescriptions',
+  prescriptions: 'prescriptions',
+
+  medicalRecord: 'medicalRecords',
+  medicalRecordId: 'medicalRecords',
+  medical_record_id: 'medicalRecords',
+  medicalRecords: 'medicalRecords',
+  'medical-record': 'medicalRecords',
+  'medical-records': 'medicalRecords',
+
+  reminder: 'reminders',
+  reminderId: 'reminders',
+  reminder_id: 'reminders',
+  reminders: 'reminders',
+
+  invoice: 'invoices',
+  invoiceId: 'invoices',
+  invoice_id: 'invoices',
+  invoices: 'invoices',
+
+  payment: 'payments',
+  paymentId: 'payments',
+  payment_id: 'payments',
+  payments: 'payments',
+
+  expense: 'expenses',
+  expenseId: 'expenses',
+  expense_id: 'expenses',
+  expenses: 'expenses',
+
+  user: 'users',
+  userId: 'users',
+  user_id: 'users',
+  users: 'users',
+};
 
 // ----------------------------------------------------------------------
 
@@ -42,6 +122,9 @@ export function RHFSelect({
   required = false,
   noSearch,
   defaultValue,
+  targetFeature,
+  feature,
+  requiredPermission,
   ...other
 }) {
   const { control } = useFormContext();
@@ -49,6 +132,18 @@ export function RHFSelect({
   const searchInputRef = useRef();
 
   const {t} = useTranslation()
+
+  const resolvedFeature = targetFeature || feature || CROSS_FEATURE_MAP[name];
+  const { haveAccess, isSuperAdmin } = usePermission(resolvedFeature || 'users');
+
+  const hasPermission = useMemo(() => {
+    if (!resolvedFeature) return true;
+    if (isSuperAdmin) return true;
+    const req = requiredPermission || (resolvedFeature === 'clinics' ? ['view', 'viewSettings'] : 'view');
+    return haveAccess(req);
+  }, [resolvedFeature, isSuperAdmin, requiredPermission, haveAccess]);
+
+  const isDisabled = Boolean(other.disabled || !hasPermission);
 
   // Keep focus on search
   useEffect(() => {
@@ -123,7 +218,7 @@ export function RHFSelect({
         control={control}
         rules={{ required: required ? 'This field is required' : false }}
         render={({ field, fieldState: { error } }) => (
-          <FormControl fullWidth error={!!error} size={size}>
+          <FormControl fullWidth error={!!error} size={size} disabled={isDisabled}>
             {label && (
               <InputLabel shrink htmlFor={name} sx={{ fontWeight: 500 }}>
                 {label}
@@ -131,6 +226,7 @@ export function RHFSelect({
             )}
             <MainSelect
               {...field}
+              disabled={isDisabled}
               displayEmpty={!!placeholder}
               id={`single-${name}`}
               value={field.value === true || field.value === false ? field.value : field.value ?? ''} // allow undefined
@@ -216,6 +312,9 @@ RHFSelect.propTypes = {
   hasMore: PropTypes.bool,
   size: PropTypes.oneOf(['small', 'medium', 'large']),
   required: PropTypes.bool,
+  targetFeature: PropTypes.string,
+  feature: PropTypes.string,
+  requiredPermission: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
 };
 
 
@@ -237,6 +336,9 @@ export function RHFMultiSelect({
   infiniteScroll = false,
   onLoadMore,
   hasMore = false,
+  targetFeature,
+  feature,
+  requiredPermission,
   ...other
 }) {
   const { control } = useFormContext();
@@ -244,7 +346,19 @@ export function RHFMultiSelect({
   const searchInputRef = useRef();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const { t } = useTranslation()
+  const { t } = useTranslation();
+
+  const resolvedFeature = targetFeature || feature || CROSS_FEATURE_MAP[name];
+  const { haveAccess, isSuperAdmin } = usePermission(resolvedFeature || 'users');
+
+  const hasPermission = useMemo(() => {
+    if (!resolvedFeature) return true;
+    if (isSuperAdmin) return true;
+    const req = requiredPermission || (resolvedFeature === 'clinics' ? ['view', 'viewSettings'] : 'view');
+    return haveAccess(req);
+  }, [resolvedFeature, isSuperAdmin, requiredPermission, haveAccess]);
+
+  const isDisabled = Boolean(other.disabled || !hasPermission);
 
   useEffect(() => {
     if (searchInputRef.current) {
@@ -336,12 +450,13 @@ export function RHFMultiSelect({
           };
 
           return (
-            <FormControl error={!!error} fullWidth {...other}>
+            <FormControl error={!!error} fullWidth disabled={isDisabled} {...other}>
               {label && <InputLabel shrink id={name} htmlFor={name} sx={{ fontWeight: 500 }}>
                 {label}
               </InputLabel>}
               <MainSelect
                 {...field}
+                disabled={isDisabled}
                 multiple
                 displayEmpty={!!placeholder}
                 id={`multiple-${name}`}
@@ -443,5 +558,8 @@ RHFMultiSelect.propTypes = {
   label: PropTypes.string,
   name: PropTypes.string.isRequired,
   options: PropTypes.array.isRequired,
-  placeholder: PropTypes.string
+  placeholder: PropTypes.string,
+  targetFeature: PropTypes.string,
+  feature: PropTypes.string,
+  requiredPermission: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
 };

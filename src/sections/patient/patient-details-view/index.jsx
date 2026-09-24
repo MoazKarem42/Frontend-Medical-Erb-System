@@ -97,137 +97,148 @@ export default function PatientDetailsView({ id }) {
       />
 
       {/* 3. Clinical History & Financial Statement Tabbed Section */}
-      <Card sx={{ ...mainCardStyle, p: { xs: 2, md: 3 }, mb: 4 }}>
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
-          spacing={2}
-          mb={3}
-        >
-          <Tabs
-            value={details.currentTab}
-            onChange={(e, val) => details.setCurrentTab(val)}
-            sx={{
-              minHeight: 48,
-              '& .MuiTab-root': {
-                minHeight: 48,
-                fontSize: 15,
-                fontWeight: 600,
-                textTransform: 'none',
-              },
-            }}
+      {(details.canViewMedicalRecords || details.canViewPrescriptions || details.canViewStatement) && (
+        <Card sx={{ ...mainCardStyle, p: { xs: 2, md: 3 }, mb: 4 }}>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            justifyContent="space-between"
+            alignItems={{ xs: 'flex-start', sm: 'center' }}
+            spacing={2}
+            mb={3}
           >
-            <Tab
-              icon={<Iconify icon="solar:clipboard-medical-bold" width={20} />}
-              iconPosition="start"
-              label={
-                <Stack direction="row" alignItems="center" spacing={1}>
-                  <span>{t('medical_records.title') || 'Medical Records'}</span>
-                  <Chip
-                    size="small"
-                    label={details.records.length}
-                    variant={details.currentTab === 0 ? 'filled' : 'soft'}
-                    color={details.currentTab === 0 ? 'primary' : 'default'}
-                    sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
-                  />
-                </Stack>
-              }
-            />
-            <Tab
-              icon={<Iconify icon="solar:document-medicine-bold" width={20} />}
-              iconPosition="start"
-              label={
-                <Stack direction="row" alignItems="center" spacing={1}>
-                  <span>{t('prescriptions.title') || 'Prescriptions'}</span>
-                  <Chip
-                    size="small"
-                    label={details.prescriptions.length}
-                    variant={details.currentTab === 1 ? 'filled' : 'soft'}
-                    color={details.currentTab === 1 ? 'primary' : 'default'}
-                    sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
-                  />
-                </Stack>
-              }
-            />
-            <Tab
-              icon={<Iconify icon="solar:wallet-money-bold" width={20} />}
-              iconPosition="start"
-              label={
-                <Stack direction="row" alignItems="center" spacing={1}>
-                  <span>{t('patients.statement.tabTitle') || 'Account Statement'}</span>
-                  <Chip
-                    size="small"
-                    label={details.statementTransactions.length}
-                    variant={details.currentTab === 2 ? 'filled' : 'soft'}
-                    color={details.currentTab === 2 ? 'primary' : 'default'}
-                    sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
-                  />
-                </Stack>
-              }
-            />
-          </Tabs>
+            <Tabs
+              value={details.currentTab}
+              onChange={(e, val) => details.setCurrentTab(val)}
+              sx={{
+                minHeight: 48,
+                '& .MuiTab-root': {
+                  minHeight: 48,
+                  fontSize: 15,
+                  fontWeight: 600,
+                  textTransform: 'none',
+                },
+              }}
+            >
+              {details.canViewMedicalRecords && (
+                <Tab
+                  value={0}
+                  icon={<Iconify icon="solar:clipboard-medical-bold" width={20} />}
+                  iconPosition="start"
+                  label={
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <span>{t('medical_records.title') || 'Medical Records'}</span>
+                      <Chip
+                        size="small"
+                        label={details.records.length}
+                        variant={details.currentTab === 0 ? 'filled' : 'soft'}
+                        color={details.currentTab === 0 ? 'primary' : 'default'}
+                        sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
+                      />
+                    </Stack>
+                  }
+                />
+              )}
+              {details.canViewPrescriptions && (
+                <Tab
+                  value={1}
+                  icon={<Iconify icon="solar:document-medicine-bold" width={20} />}
+                  iconPosition="start"
+                  label={
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <span>{t('prescriptions.title') || 'Prescriptions'}</span>
+                      <Chip
+                        size="small"
+                        label={details.prescriptions.length}
+                        variant={details.currentTab === 1 ? 'filled' : 'soft'}
+                        color={details.currentTab === 1 ? 'primary' : 'default'}
+                        sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
+                      />
+                    </Stack>
+                  }
+                />
+              )}
+              {details.canViewStatement && (
+                <Tab
+                  value={2}
+                  icon={<Iconify icon="solar:wallet-money-bold" width={20} />}
+                  iconPosition="start"
+                  label={
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <span>{t('patients.statement.tabTitle') || 'Account Statement'}</span>
+                      <Chip
+                        size="small"
+                        label={details.statementTransactions.length}
+                        variant={details.currentTab === 2 ? 'filled' : 'soft'}
+                        color={details.currentTab === 2 ? 'primary' : 'default'}
+                        sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
+                      />
+                    </Stack>
+                  }
+                />
+              )}
+            </Tabs>
 
-          <Box>
-            {details.currentTab === 0 && haveAccessMedicalRecords('create') && (
-              <Button
-                variant="outlined"
-                color="primary"
-                startIcon={<Iconify icon="line-md:plus" width={14} />}
-                onClick={details.handleCreateRecord}
-                size="small"
-              >
-                {t('medical_records.new_record') || 'Add Medical Record'}
-              </Button>
-            )}
-            {details.currentTab === 1 && haveAccessPrescriptions('create') && (
-              <Button
-                variant="outlined"
-                color="primary"
-                startIcon={<Iconify icon="line-md:plus" width={14} />}
-                onClick={details.handleCreatePrescription}
-                size="small"
-              >
-                {t('prescriptions.new_prescription') || 'Add Prescription'}
-              </Button>
-            )}
-          </Box>
-        </Stack>
+            <Box>
+              {details.currentTab === 0 && details.canViewMedicalRecords && haveAccessMedicalRecords('create') && (
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  startIcon={<Iconify icon="line-md:plus" width={14} />}
+                  onClick={details.handleCreateRecord}
+                  size="small"
+                >
+                  {t('medical_records.new_record') || 'Add Medical Record'}
+                </Button>
+              )}
+              {details.currentTab === 1 && details.canViewPrescriptions && haveAccessPrescriptions('create') && (
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  startIcon={<Iconify icon="line-md:plus" width={14} />}
+                  onClick={details.handleCreatePrescription}
+                  size="small"
+                >
+                  {t('prescriptions.new_prescription') || 'Add Prescription'}
+                </Button>
+              )}
+            </Box>
+          </Stack>
 
-        <Divider sx={{ mb: 3 }} />
+          <Divider sx={{ mb: 3 }} />
 
-        {/* Tab Content */}
-        {details.currentTab === 0 && (
-          <PatientMedicalRecordsTab
-            records={details.records}
-            isLoading={details.isLoadingRecords}
-            onCreate={details.handleCreateRecord}
-            onView={details.handleViewRecord}
-            onEdit={details.handleEditRecord}
-            onDelete={details.handleDeleteRecordConfirm}
-            onRestore={details.handleRestoreRecord}
-          />
-        )}
-        {details.currentTab === 1 && (
-          <PatientPrescriptionsTab
-            prescriptions={details.prescriptions}
-            isLoading={details.isLoadingPrescriptions}
-            onCreate={details.handleCreatePrescription}
-            onView={details.handleViewPrescription}
-            onEdit={details.handleEditPrescription}
-            onDelete={details.handleDeletePrescriptionConfirm}
-            onWhatsApp={details.handleOpenWhatsApp}
-          />
-        )}
-        {details.currentTab === 2 && (
-          <PatientAccountStatementTab
-            summary={details.statementSummary}
-            transactions={details.statementTransactions}
-            isLoading={details.isLoadingStatement}
-            error={details.statementError}
-          />
-        )}
-      </Card>
+          {/* Tab Content */}
+          {details.currentTab === 0 && details.canViewMedicalRecords && (
+            <PatientMedicalRecordsTab
+              records={details.records}
+              isLoading={details.isLoadingRecords}
+              onCreate={details.handleCreateRecord}
+              onView={details.handleViewRecord}
+              onEdit={details.handleEditRecord}
+              onDelete={details.handleDeleteRecordConfirm}
+              onRestore={details.handleRestoreRecord}
+            />
+          )}
+          {details.currentTab === 1 && details.canViewPrescriptions && (
+            <PatientPrescriptionsTab
+              prescriptions={details.prescriptions}
+              isLoading={details.isLoadingPrescriptions}
+              onCreate={details.handleCreatePrescription}
+              onView={details.handleViewPrescription}
+              onEdit={details.handleEditPrescription}
+              onDelete={details.handleDeletePrescriptionConfirm}
+              onWhatsApp={details.handleOpenWhatsApp}
+            />
+          )}
+          {details.currentTab === 2 && details.canViewStatement && (
+            <PatientAccountStatementTab
+              summary={details.statementSummary}
+              transactions={details.statementTransactions}
+              isLoading={details.isLoadingStatement}
+              error={details.statementError}
+            />
+          )}
+        </Card>
+      )}
 
       {/* 4. Modals & Dialogs */}
       <PatientDetailsDialogs

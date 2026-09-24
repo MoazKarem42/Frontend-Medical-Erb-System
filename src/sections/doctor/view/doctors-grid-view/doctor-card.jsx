@@ -11,8 +11,12 @@ import Iconify from 'src/components/iconify';
 
 import useDoctorCard from '../../hooks/use-doctor-card';
 import DoctorDropdownActions from '../../doctor-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 const DoctorCard = ({ row, onEdit, onViewDetails, onDelete }) => {
+  const { haveAccess } = usePermission('doctors');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -48,10 +52,10 @@ const DoctorCard = ({ row, onEdit, onViewDetails, onDelete }) => {
         {/* Header Section */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
           <Stack
-            onClick={() => onViewDetails(row)}
+            onClick={canViewDetails ? () => onViewDetails(row) : undefined}
             direction="row"
             spacing={1.5}
-            sx={{ flex: 1, cursor: 'pointer', minWidth: 0, alignItems: 'center' }}
+            sx={{ flex: 1, cursor: canViewDetails ? 'pointer' : 'default', minWidth: 0, alignItems: 'center' }}
           >
             <Box
               sx={{

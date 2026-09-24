@@ -12,8 +12,12 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import useServiceTableRow from '../../hooks/use-table-row';
 import ServiceDropdownActions from '../../service-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function ServiceTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
+  const { haveAccess } = usePermission('services');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     id,
     name,
@@ -34,7 +38,10 @@ export default function ServiceTableRow({ row, selected, onEdit, onViewDetails, 
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Service Name & ID */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{

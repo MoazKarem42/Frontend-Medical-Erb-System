@@ -14,11 +14,14 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import useExpenseTableRow from '../../hooks/use-table-row';
 import ExpenseDropdownActions from '../../expense-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 // ----------------------------------------------------------------------
 
 export default function ExpenseTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
   const theme = useTheme();
+  const { haveAccess } = usePermission('expenses');
+  const canViewDetails = haveAccess('viewDetails');
 
   const {
     t,
@@ -95,7 +98,10 @@ export default function ExpenseTableRow({ row, selected, onEdit, onViewDetails, 
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Title & Ref */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{
@@ -120,7 +126,10 @@ export default function ExpenseTableRow({ row, selected, onEdit, onViewDetails, 
         </TableCell>
 
         {/* Branch */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1}>
             <Iconify icon="fluent:branch-16-regular" width={16} sx={{ color: 'text.secondary' }} />
             <Typography variant="body2" noWrap>

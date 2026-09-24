@@ -12,6 +12,7 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import usePaymentTableRow from '../../hooks/use-table-row';
 import PaymentDropdownActions from '../../payment-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function PaymentTableRow({
   row,
@@ -20,6 +21,9 @@ export default function PaymentTableRow({
   onViewDetails,
   onDelete,
 }) {
+  const { haveAccess } = usePermission('payments');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     paymentRef,
@@ -58,7 +62,10 @@ export default function PaymentTableRow({
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         {/* Payment Ref & Date */}
-        <TableCell sx={{ cursor: 'pointer' }} onClick={() => onViewDetails(row)}>
+        <TableCell
+          sx={{ cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               sx={{

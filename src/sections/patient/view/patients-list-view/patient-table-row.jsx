@@ -12,8 +12,12 @@ import LoaderOverlay from 'src/components/shared/LoaderOverlay';
 
 import usePatientTableRow from '../../hooks/use-table-row';
 import PatientDropdownActions from '../../patient-dropdown-actions';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function PatientTableRow({ row, selected, onEdit, onViewDetails, onDelete }) {
+  const { haveAccess } = usePermission('patients');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -40,7 +44,10 @@ export default function PatientTableRow({ row, selected, onEdit, onViewDetails, 
         selected={selected}
       
       >
-        <TableCell sx={{ fontWeight: 600 }}>
+        <TableCell
+          sx={{ fontWeight: 600, cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
+        >
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Avatar
               src={typeof photo === 'string' ? photo : undefined}

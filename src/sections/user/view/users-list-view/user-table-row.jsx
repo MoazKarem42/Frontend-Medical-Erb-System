@@ -10,6 +10,7 @@ import Status from 'src/components/status/Status';
 import Iconify from 'src/components/iconify';
 import UseDropdownActions from '../../user-dropdown-actions';
 import useUserTableRow from '../../hooks/use-table-row';
+import { usePermission } from 'src/hooks/use-permission';
 
 export default function UserTableRow({
   row,
@@ -21,6 +22,9 @@ export default function UserTableRow({
   onDelete,
   onReactivate,
 }) {
+  const { haveAccess } = usePermission('users');
+  const canViewDetails = haveAccess('viewDetails');
+
   const {
     t,
     name,
@@ -43,8 +47,8 @@ export default function UserTableRow({
       {loading && <LoaderOverlay />}
       <TableRow onContextMenu={handleContextMenu} hover selected={selected}>
         <TableCell
-          sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
-          onClick={() => onViewDetails(row)}
+          sx={{ display: 'flex', alignItems: 'center', cursor: canViewDetails ? 'pointer' : 'default' }}
+          onClick={canViewDetails ? () => onViewDetails(row) : undefined}
         >
           <Avatar
             alt={name}

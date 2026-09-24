@@ -60,7 +60,8 @@ export default function ClinicInformationTab({ settings }) {
 
             <Box>
               <UploadBox
-                onDrop={handleDropLogo}
+                disabled={!canEdit}
+                onDrop={canEdit ? handleDropLogo : undefined}
                 accept={{ 'image/*': [] }}
                 multiple={false}
                 sx={{
@@ -94,7 +95,7 @@ export default function ClinicInformationTab({ settings }) {
                 }
               />
 
-              {logoPreview && (
+              {canEdit && logoPreview && (
                 <Button
                   color="error"
                   size="small"

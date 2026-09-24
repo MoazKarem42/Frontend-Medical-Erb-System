@@ -63,14 +63,16 @@ const ExpenseDropdownActions = ({
           sx: { minWidth: 160 },
         }}
       >
-        <MenuItem
-          onClick={() => {
-            handleClose();
-            onViewDetails(row);
-          }}
-        >
-          {t('expenses.actions.view_details') || 'View Details'}
-        </MenuItem>
+        {canView && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onViewDetails(row);
+            }}
+          >
+            {t('expenses.actions.view_details') || 'View Details'}
+          </MenuItem>
+        )}
 
         {canEdit && (
           <MenuItem

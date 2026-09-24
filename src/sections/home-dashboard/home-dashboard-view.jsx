@@ -21,6 +21,7 @@ import { useAuthContext } from 'src/auth/hooks';
 import Iconify from 'src/components/iconify';
 import PageHeader from 'src/components/shared/page-header';
 import { useSettingsContext } from 'src/components/settings';
+import { usePermission } from 'src/hooks/use-permission';
 import { ForbiddenIllustration } from 'src/assets/illustrations';
 
 import { dashboardFilterBarStyle } from './styles';
@@ -60,24 +61,31 @@ export default function HomeDashboardView() {
 
 
 
+  const { haveAccess: haveAccessBranches } = usePermission('branches');
+  const { haveAccess: haveAccessReminders } = usePermission('reminders');
+  const canViewBranches = haveAccessBranches('view');
+  const canViewReminders = haveAccessReminders('view');
+
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <PageHeader
         title={t('home_dashboard.title') || 'Home Dashboard'}
         rightSection={
           <Stack direction="row" spacing={1} alignItems="center">
-            <Button
-              size="small"
-              variant="contained"
-              color="primary"
-              startIcon={<Iconify icon="solar:bell-bing-bold-duotone" width={18} />}
-              onClick={() => router.push(paths.dashboard.reminders.root)}
-              sx={{
-                boxShadow: theme.customShadows.primary,
-              }}
-            >
-              {t('navigation.reminders') || 'Reminders & Follow-ups'}
-            </Button>
+            {canViewReminders && (
+              <Button
+                size="small"
+                variant="contained"
+                color="primary"
+                startIcon={<Iconify icon="solar:bell-bing-bold-duotone" width={18} />}
+                onClick={() => router.push(paths.dashboard.reminders.root)}
+                sx={{
+                  boxShadow: theme.customShadows.primary,
+                }}
+              >
+                {t('navigation.reminders') || 'Reminders & Follow-ups'}
+              </Button>
+            )}
 
             <Button
               size="small"
@@ -167,7 +175,7 @@ export default function HomeDashboardView() {
             </FormControl>
 
             {/* Branch Filter */}
-            <FormControl size="small" fullWidth sx={{ minWidth: 160 }}>
+            <FormControl size="small" fullWidth sx={{ minWidth: 160 }} disabled={!canViewBranches}>
               <InputLabel id="dashboard-filter-branch-label">
                 {t('home_dashboard.filters.branch') || 'Branch'}
               </InputLabel>
@@ -176,7 +184,7 @@ export default function HomeDashboardView() {
                 value={branch}
                 label={t('home_dashboard.filters.branch') || 'Branch'}
                 onChange={handleBranchChange}
-                disabled={isBranchesLoading}
+                disabled={!canViewBranches || isBranchesLoading}
               >
                 {branchOptions.map((opt) => (
                   <MenuItem key={opt.value} value={opt.value}>
